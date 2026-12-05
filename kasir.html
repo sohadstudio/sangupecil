@@ -668,7 +668,7 @@
         });
 
         sessionStorage.setItem(TRANSAKSI_SANTRI_KEY, sessionPayload);
-        localStorage.removeItem(TRANSAKSI_SANTRI_KEY);
+        localStorage.setItem(TRANSAKSI_SANTRI_KEY, sessionPayload);
 
         showAlert('Santri ditemukan! Mengalihkan ke transaksi...', 'ok');
         window.location.href = `transaksi.html?nis=${encodeURIComponent(nis)}`;
