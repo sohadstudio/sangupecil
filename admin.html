@@ -1277,14 +1277,24 @@
       showLogin();
     });
 
-    function showLogin() {
-      document.getElementById("mainDashboard").classList.add("hidden");
-      document.getElementById("loginScreen").classList.remove("hidden");
+function showLogin() {
+      const mainEl = document.getElementById("mainDashboard");
+      const loginEl = document.getElementById("loginScreen");
+      if (mainEl) mainEl.classList.add("hidden");
+      if (loginEl) {
+        loginEl.classList.remove("hidden");
+        return;
+      }
+      if (!window.location.pathname.endsWith("login.html")) {
+        window.location.replace("login.html");
+      }
     }
 
     function showDashboard() {
-      document.getElementById("loginScreen").classList.add("hidden");
-      document.getElementById("mainDashboard").classList.remove("hidden");
+      const loginEl = document.getElementById("loginScreen");
+      const mainEl = document.getElementById("mainDashboard");
+      if (loginEl) loginEl.classList.add("hidden");
+      if (mainEl) mainEl.classList.remove("hidden");
       renderUserInfo();
       syncPengumumanPreview();
       refreshAllData();
