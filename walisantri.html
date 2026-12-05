@@ -2139,7 +2139,7 @@
       } catch (err) {
         showAlert('statusAlert', err.message || 'Gagal memperbarui data santri.', 'err');
       } finally {
-        statusBtn.textContent = (waliState.santri && waliState.santri.status) || prevText || 'AKTIF';
+        statusBtn.textContent = (waliState.santri && waliState.santri.status) || prevText || 'REFRESH';
       }
     }
 
