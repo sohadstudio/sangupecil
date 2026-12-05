@@ -2128,18 +2128,19 @@
       window.open(`https://wa.me/${PENGURUS_WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
     });
 
-    // ================= SINKRONISASI KETIKA PILL AKTIF DIKETUK =================
+// ================= SINKRONISASI KETIKA TOMBOL REFRESH DIKETUK =================
     async function syncDataNow() {
       if (!currentSession) return;
       const statusBtn = document.getElementById('waliStatusKartu');
-      const prevText = statusBtn.textContent;
+      statusBtn.disabled = true;
       statusBtn.textContent = 'MEMUAT...';
       try {
         await fetchWaliAccount();
       } catch (err) {
         showAlert('statusAlert', err.message || 'Gagal memperbarui data santri.', 'err');
       } finally {
-        statusBtn.textContent = (waliState.santri && waliState.santri.status) || prevText || 'REFRESH';
+        statusBtn.disabled = false;
+        statusBtn.textContent = 'REFRESH';
       }
     }
 
