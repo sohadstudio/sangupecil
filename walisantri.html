@@ -2361,9 +2361,19 @@
         return;
       }
 
+      const statusMap = {
+        DISETUJUI: { label: 'BERHASIL', cls: 'ok' },
+        BERHASIL: { label: 'BERHASIL', cls: 'ok' },
+        DITOLAK: { label: 'GAGAL', cls: 'err' },
+        GAGAL: { label: 'GAGAL', cls: 'err' },
+        MENUNGGU: { label: 'PROSES', cls: 'warn' },
+        PROSES: { label: 'PROSES', cls: 'warn' }
+      };
+
       el.innerHTML = list.map(tp => {
-        const st = String(tp.status || 'MENUNGGU').toUpperCase();
-        const cls = st === 'DISETUJUI' ? 'ok' : st === 'DITOLAK' ? 'err' : 'warn';
+        const stUpper = String(tp.status || 'MENUNGGU').trim().toUpperCase();
+        const mapped = statusMap[stUpper] || { label: 'PROSES', cls: 'warn' };
+
         return `
           <div class="list-row">
             <div>
@@ -2372,7 +2382,7 @@
               ${tp.catatan_admin ? `<div class="row-sub" style="color:var(--green-mid); font-weight:600;">Catatan: ${tp.catatan_admin}</div>` : ''}
             </div>
             <div class="row-right">
-              <span class="pill ${cls}">${st}</span>
+              <span class="pill ${mapped.cls}">${mapped.label}</span>
             </div>
           </div>
         `;
