@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#7dd39c" />
+<meta name="theme-color" content="#dff6ea" />
 <title>Masuk - Sangu Pecil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,7 +46,7 @@ body {
   width: 100%;
   font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--ink);
-  background: #ffffff;
+  background: #e6f8ee;
   overflow-x: hidden;
 }
 
@@ -57,7 +57,6 @@ textarea {
   font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* FULL ATAS BAWAH MEMENUHI LAYAR */
 .auth-page {
   min-height: 100dvh;
   width: 100%;
@@ -76,11 +75,11 @@ textarea {
   background: #ffffff;
 }
 
-/* ================= TOP HERO AREA FULL ================= */
+/* ================= TOP HERO AREA ================= */
 .hero-banner {
   width: 100%;
-  min-height: 315px;
-  padding: calc(18px + env(safe-area-inset-top)) 20px 44px;
+  min-height: 300px;
+  padding: calc(18px + env(safe-area-inset-top)) 20px 40px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -89,7 +88,7 @@ textarea {
   position: relative;
   flex-shrink: 0;
   overflow: hidden;
-  background-color: #9be7b6;
+  background-color: #dcf6e7;
   background-image: url('https://raw.githubusercontent.com/sohadstudio/asetsangupecil/main/uiloginpolos.png');
   background-size: cover;
   background-position: center bottom;
@@ -97,7 +96,7 @@ textarea {
 }
 
 .brand-logo-wrap {
-  min-height: 70px;
+  min-height: 68px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -107,16 +106,16 @@ textarea {
 }
 
 .brand-logo-img {
-  max-height: 82px;
+  max-height: 78px;
   width: auto;
-  max-width: 240px;
+  max-width: 230px;
   object-fit: contain;
   display: block;
   filter: drop-shadow(0 6px 14px rgba(6, 78, 59, 0.14));
 }
 
 .hero-subtitle {
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.45;
   color: #064e3b;
   font-weight: 600;
@@ -126,14 +125,14 @@ textarea {
   z-index: 2;
 }
 
-/* ================= BOTTOM WHITE SHEET FULL ================= */
+/* ================= BOTTOM WHITE CARD + WAVE ================= */
 .login-sheet {
   width: 100%;
   flex: 1;
   background: #ffffff;
   border-radius: 26px 26px 0 0;
-  padding: 20px 22px calc(36px + env(safe-area-inset-bottom));
-  margin-top: -24px;
+  padding: 20px 22px calc(62px + env(safe-area-inset-bottom));
+  margin-top: -22px;
   position: relative;
   z-index: 3;
   box-shadow: 0 -10px 24px rgba(6, 78, 59, 0.08);
@@ -148,6 +147,17 @@ textarea {
   margin: 0 auto;
   position: relative;
   z-index: 2;
+}
+
+.bottom-wave-accent {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 54px;
+  pointer-events: none;
+  z-index: 1;
 }
 
 /* ================= ROLE SWITCHER ================= */
@@ -165,7 +175,7 @@ textarea {
 .role-tab {
   border: none;
   background: transparent;
-  padding: 8px 10px;
+  padding: 7px 10px;
   border-radius: 11px;
   font-size: 12px;
   font-weight: 600;
@@ -376,28 +386,32 @@ textarea {
 /* ================= LAYAR LEBAR / TABLET / DESKTOP FULL ================= */
 @media (min-width: 768px) {
   .hero-banner {
-    min-height: 340px;
-    padding-top: 24px;
-    padding-bottom: 52px;
+    min-height: 325px;
+    padding-top: 22px;
+    padding-bottom: 48px;
   }
 
   .brand-logo-img {
-    max-height: 92px;
-    max-width: 270px;
+    max-height: 88px;
+    max-width: 260px;
   }
 
   .hero-subtitle {
-    font-size: 13.5px;
+    font-size: 13px;
     max-width: 460px;
   }
 
   .login-sheet {
-    padding: 24px 32px 44px;
-    border-radius: 30px 30px 0 0;
+    padding: 22px 32px 72px;
+    border-radius: 28px 28px 0 0;
   }
 
   .sheet-content {
     max-width: 460px;
+  }
+
+  .bottom-wave-accent {
+    height: 62px;
   }
 }
 
@@ -556,7 +570,7 @@ textarea {
 <body>
 <main class="auth-page">
   <div class="mobile-frame">
-    <!-- BAGIAN ATAS FULL -->
+    <!-- BAGIAN ATAS -->
     <header class="hero-banner">
       <div class="brand-logo-wrap">
         <img
@@ -572,7 +586,7 @@ textarea {
       </p>
     </header>
 
-    <!-- KARTU PUTIH MELENGKUNG BAWAH FULL -->
+    <!-- KARTU PUTIH MELENGKUNG BAWAH + ORNAMEN GELOMBANG -->
     <section class="login-sheet">
       <div class="sheet-content">
         <div class="role-switch" role="tablist" aria-label="Pilih Jenis Akun">
@@ -730,6 +744,24 @@ textarea {
           </button>
         </div>
       </div>
+
+      <!-- GELOMBANG BAWAH -->
+      <svg class="bottom-wave-accent" viewBox="0 0 480 86" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="waveLeftGrad" x1="0%" y1="35%" x2="72%" y2="100%">
+            <stop offset="0%" stop-color="#22c55e" />
+            <stop offset="55%" stop-color="#16a34a" />
+            <stop offset="100%" stop-color="#059669" />
+          </linearGradient>
+          <linearGradient id="waveRightFrontGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#16a34a" />
+            <stop offset="100%" stop-color="#059669" />
+          </linearGradient>
+        </defs>
+        <path d="M210,86 C295,72 395,24 480,14 L480,86 Z" fill="#a7f3d0" />
+        <path d="M342,86 C392,62 435,44 480,42 L480,86 Z" fill="url(#waveRightFrontGrad)" />
+        <path d="M0,44 C78,30 175,68 272,86 L0,86 Z" fill="url(#waveLeftGrad)" />
+      </svg>
     </section>
   </div>
 </main>
