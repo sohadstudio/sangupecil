@@ -1245,7 +1245,7 @@
       }
     }
 
-    // =========================================================================
+// =========================================================================
     // 2. SESSION & INIT
     // =========================================================================
     document.addEventListener("DOMContentLoaded", () => {
@@ -1264,7 +1264,7 @@
         }
       });
 
-      const saved = sessionStorage.getItem(SESSION_KEY);
+      const saved = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY);
       if (saved) {
         try {
           state.user = JSON.parse(saved);
@@ -1272,102 +1272,35 @@
           return;
         } catch (e) {
           sessionStorage.removeItem(SESSION_KEY);
+          localStorage.removeItem(SESSION_KEY);
         }
       }
-      showLogin();
-    });
 
-function showLogin() {
-      const mainEl = document.getElementById("mainDashboard");
-      const loginEl = document.getElementById("loginScreen");
-      if (mainEl) mainEl.classList.add("hidden");
-      if (loginEl) {
-        loginEl.classList.remove("hidden");
-        return;
-      }
       if (!window.location.pathname.endsWith("login.html")) {
         window.location.replace("login.html");
       }
-    }
+    });
 
     function showDashboard() {
-      const loginEl = document.getElementById("loginScreen");
       const mainEl = document.getElementById("mainDashboard");
-      if (loginEl) loginEl.classList.add("hidden");
       if (mainEl) mainEl.classList.remove("hidden");
       renderUserInfo();
       syncPengumumanPreview();
       refreshAllData();
     }
 
-    async function handleLogin(e) {
-      e.preventDefault();
-      await unlockAudioContext();
-      if ("Notification" in window && Notification.permission === "default") {
-        try { await Notification.requestPermission(); } catch (err) {}
-      }
-      updateNotifStatusUI();
-
-      const username = document.getElementById("loginUsername").value.trim();
-      const password = document.getElementById("loginPassword").value;
-      const btn = document.getElementById("btnLogin");
-      const errBox = document.getElementById("loginError");
-
-      errBox.classList.add("hidden");
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Memverifikasi...</span>';
-
-      try {
-        const res = await apiPost("loginAdmin", { username, password });
-        if (res.success || res.status === "success" || res.user) {
-          const u = res.user || { username, nama: res.nama || username, role: res.role || "ADMIN", foto: res.foto || "" };
-          state.user = u;
-          sessionStorage.setItem(SESSION_KEY, JSON.stringify(u));
-          showToast("Login berhasil! Selamat datang.");
-          showDashboard();
-        } else {
-          errBox.textContent = res.message || "Username atau password salah.";
-          errBox.classList.remove("hidden");
-        }
-      } catch (err) {
-        errBox.textContent = "Gagal menghubungi server: " + err.message;
-        errBox.classList.remove("hidden");
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<span>Masuk ke Dashboard</span> <i class="fa-solid fa-arrow-right"></i>';
-      }
-    }
-
     function handleLogout() {
       stopRingtoneAlert();
       sessionStorage.removeItem(SESSION_KEY);
+      localStorage.removeItem(SESSION_KEY);
       state.user = null;
       state.topupInitialized = false;
       state.pendingTopupIds.clear();
-      showLogin();
-    }
-
-    function getAvatarHtml(foto, nama, sizeClass = "w-9 h-9", iconClass = "text-sm") {
-      const cleanFoto = String(foto || "").trim();
-      if (cleanFoto) {
-        return `<img src="${escapeHtml(cleanFoto)}" alt="${escapeHtml(nama || "Admin")}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <span class="hidden w-full h-full items-center justify-center"><i class="fa-solid fa-user ${iconClass}"></i></span>`;
+      if (!window.location.pathname.endsWith("login.html")) {
+        window.location.replace("login.html");
       }
-      return `<span class="w-full h-full flex items-center justify-center"><i class="fa-solid fa-user ${iconClass}"></i></span>`;
     }
-
-    function renderUserInfo() {
-      const u = state.user || {};
-      const nama = u.nama || u.username || "Admin";
-      const role = u.role || "ADMIN";
-      const foto = u.foto || "";
-
-      document.getElementById("headerUserName").textContent = nama;
-      document.getElementById("headerUserRole").textContent = role;
-      document.getElementById("headerUserAvatarWrap").innerHTML = getAvatarHtml(foto, nama, "w-9 h-9", "text-sm");
-      updateGreeting();
-    }
-
+    
     // =========================================================================
     // 2B. EDIT PROFIL ADMIN (NAMA & FOTO)
     // =========================================================================
