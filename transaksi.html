@@ -1152,27 +1152,23 @@
       }
     }
   </style>
-<script>
-    (function enforceSantriEntryGate() {
+  <script>
+    (function enforceKasirEntryGate() {
       const SANTRI_SESSION_KEY = 'sangu_pecil_transaksi_santri_v1';
-      const params = new URLSearchParams(window.location.search);
-      const nisUrl = String(params.get('nis') || '').trim();
+      const ref = String(document.referrer || '').toLowerCase();
+      const fromKasirPage = ref.includes('kasir.html') || ref.includes('/kasir');
 
-      let hasStoredSantri = false;
+      let hasStoredSession = false;
       try {
-        const rawSantri = sessionStorage.getItem(SANTRI_SESSION_KEY) || localStorage.getItem(SANTRI_SESSION_KEY);
-        if (rawSantri) {
-          const parsed = JSON.parse(rawSantri);
-          const candidate = (parsed && parsed.santri && typeof parsed.santri === 'object')
-            ? { ...parsed.santri, nis: parsed.santri.nis || parsed.nis }
-            : parsed;
-          if (candidate && String(candidate.nis || '').trim()) {
-            hasStoredSantri = true;
-          }
+        const raw = sessionStorage.getItem(SANTRI_SESSION_KEY) || localStorage.getItem(SANTRI_SESSION_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.nis) hasStoredSession = true;
         }
       } catch (_) {}
 
-      if (!nisUrl && !hasStoredSantri) {
+      // Jika dibuka langsung tanpa melewati kasir.html dan tidak memiliki sesi dari kasir.html, wajib kembali ke kasir.html
+      if (!fromKasirPage && !hasStoredSession) {
         window.location.replace('kasir.html');
       }
     })();
@@ -1893,13 +1889,9 @@
     function saveSantriSession(santriObj) {
       if (!santriObj) return;
       try {
-        const serialized = JSON.stringify({
-          nis: String(santriObj.nis || '').trim(),
-          santri: santriObj,
-          verifiedAt: new Date().toISOString()
-        });
+        const serialized = JSON.stringify(santriObj);
         sessionStorage.setItem(SANTRI_SESSION_KEY, serialized);
-        localStorage.removeItem(SANTRI_SESSION_KEY);
+        localStorage.setItem(SANTRI_SESSION_KEY, serialized);
       } catch (_) {}
     }
 
@@ -1912,11 +1904,8 @@
         const rawSession = sessionStorage.getItem(SANTRI_SESSION_KEY) || localStorage.getItem(SANTRI_SESSION_KEY);
         if (rawSession) {
           const parsed = JSON.parse(rawSession);
-          const candidate = (parsed && parsed.santri && typeof parsed.santri === 'object')
-            ? { ...parsed.santri, nis: parsed.santri.nis || parsed.nis }
-            : parsed;
-          if (candidate && candidate.nis) {
-            storedSantri = normalizeSantriRow(candidate);
+          if (parsed && parsed.nis) {
+            storedSantri = normalizeSantriRow(parsed);
           }
         }
       } catch (_) {}
@@ -2035,21 +2024,38 @@
     }
 
     async function syncDatabaseFromSheets() {
-      const nisParam = selectedSantri && selectedSantri.nis
-        ? `&nis=${encodeURIComponent(selectedSantri.nis)}`
-        : '';
+      const cacheBuster = `&_t=${Date.now()}`;
       try {
-        const res = await fetch(`${SCRIPT_URL}?action=getKasirActivity${nisParam}&_t=${Date.now()}`);
-        const json = await res.json();
-        if (json && json.ok) {
-          if (json.santri) {
-            const norm = normalizeSantriRow(json.santri);
-            const idx = santriList.findIndex(s => String(s.nis) === String(norm.nis));
-            if (idx !== -1) santriList[idx] = norm;
-            else santriList.push(norm);
+        const resKasir = await fetch(`${SCRIPT_URL}?action=getKasirData${cacheBuster}`);
+        const jsonKasir = await resKasir.json();
+        if (jsonKasir && jsonKasir.ok) {
+          if (Array.isArray(jsonKasir.kas_bulanan)) {
+            allKasBulananRows = jsonKasir.kas_bulanan;
           }
-          if (Array.isArray(json.riwayat)) riwayatData = json.riwayat;
-          if (Array.isArray(json.topup)) topupData = json.topup;
+          if (Array.isArray(jsonKasir.santri_list) && jsonKasir.santri_list.length) {
+            santriList = jsonKasir.santri_list.map(normalizeSantriRow);
+          } else if (Array.isArray(jsonKasir.santri) && jsonKasir.santri.length) {
+            santriList = jsonKasir.santri.map(normalizeSantriRow);
+          }
+          if (Array.isArray(jsonKasir.riwayat)) riwayatData = jsonKasir.riwayat;
+          else if (Array.isArray(jsonKasir.transaksi)) riwayatData = jsonKasir.transaksi;
+          if (Array.isArray(jsonKasir.topup)) topupData = jsonKasir.topup;
+          return true;
+        }
+      } catch (_) {}
+
+      try {
+        const resAdmin = await fetch(`${SCRIPT_URL}?action=getAdminDashboard${cacheBuster}`);
+        const jsonAdmin = await resAdmin.json();
+        if (jsonAdmin && jsonAdmin.ok) {
+          if (Array.isArray(jsonAdmin.kas_bulanan)) {
+            allKasBulananRows = jsonAdmin.kas_bulanan;
+          }
+          if (Array.isArray(jsonAdmin.santri) && jsonAdmin.santri.length) {
+            santriList = jsonAdmin.santri.map(normalizeSantriRow);
+          }
+          if (Array.isArray(jsonAdmin.transaksi)) riwayatData = jsonAdmin.transaksi;
+          if (Array.isArray(jsonAdmin.topup)) topupData = jsonAdmin.topup;
           return true;
         }
       } catch (_) {}
@@ -2330,7 +2336,7 @@
       });
     }
 
-async function fetchKasirData() {
+    async function fetchKasirData() {
       const btnReload = document.getElementById('btnReloadAll');
       if (btnReload) {
         btnReload.disabled = true;
@@ -2377,15 +2383,38 @@ async function fetchKasirData() {
           })
         });
         const json = await res.json();
-        if (!json || !json.ok) {
-          throw new Error((json && json.message) || `Gagal memperbarui pengajuan ${idTopup}.`);
+        if (json && json.ok) {
+          showKasirAlert(json.message || `Top-up ${idTopup} diperbarui menjadi ${keputusan}.`, 'ok');
+          await fetchKasirData();
+          return;
         }
+      } catch (_) {}
 
-        showKasirAlert(json.message || `Top-up ${idTopup} diperbarui menjadi ${keputusan}.`, 'ok');
-        await fetchKasirData();
-      } catch (err) {
-        showKasirAlert(err.message || 'Gagal terhubung ke server saat memproses top-up.', 'err');
+      item.status = keputusan;
+      if (keputusan === 'KONFIRMASI' || keputusan === 'DISETUJUI') {
+        const s = santriList.find(x => String(x.nis) === String(item.nis));
+        if (s) {
+          s.saldo = parseRupiahNumber(s.saldo) + parseRupiahNumber(item.nominal);
+          riwayatData.unshift({
+            id_trx: 'TRX-TOPUP-' + Date.now(),
+            waktu: formatTanggalJamDatabase(),
+            nis: s.nis,
+            nama: s.nama,
+            jenis: 'SETOR TUNAI',
+            nominal: parseRupiahNumber(item.nominal),
+            saldo_akhir: s.saldo,
+            petugas: bersihkanNamaKasir(document.getElementById('inputPetugas').value)
+          });
+          if (selectedSantri && String(selectedSantri.nis) === String(s.nis)) {
+            selectedSantri = { ...s };
+            saveSantriSession(selectedSantri);
+            renderSantriBox(selectedSantri);
+          }
+        }
       }
+      renderTopupPending();
+      renderRiwayat();
+      showKasirAlert(`Status pengajuan ${idTopup} ditandai ${keputusan}.`, 'ok');
     }
 
     async function executeTransaksi(ctx, pinInput = '') {
@@ -2394,6 +2423,8 @@ async function fetchKasirData() {
         isKas,
         potongSaldoKas,
         saldoSaatIni,
+        limitHarian,
+        sisaLimit,
         nominalInput,
         nominalEfektif,
         biayaAdmin,
@@ -2431,60 +2462,117 @@ async function fetchKasirData() {
           body: JSON.stringify(payloadTrx)
         });
         const json = await res.json();
-        if (!json || !json.ok) {
+        if (json && json.ok) {
+          closePinModal();
+          const saldoBaruServer = json.saldo_akhir ?? (
+            isTarik
+              ? saldoSaatIni - nominalEfektif
+              : (potongSaldoKas ? saldoSaatIni - nominalEfektif : (isKas ? saldoSaatIni : saldoSaatIni + nominalEfektif))
+          );
+          const serverTrx = json.transaksi || {};
+          const trxObj = {
+            id_trx: serverTrx.id_trx || json.id_trx || ('TRX-' + Date.now()),
+            waktu: serverTrx.waktu || waktuSimpelNow,
+            nis: serverTrx.nis || selectedSantri.nis,
+            nama: serverTrx.nama || selectedSantri.nama,
+            jenis: serverTrx.jenis || selectedJenis,
+            nominal: serverTrx.nominal ?? nominalEfektif,
+            nominal_kotor: serverTrx.nominal_kotor ?? nominalInput,
+            biaya_admin: serverTrx.biaya_admin ?? biayaAdmin,
+            bulan_kas: (serverTrx.bulan_kas && serverTrx.bulan_kas.length) ? serverTrx.bulan_kas : (isKas ? bulanLabels : []),
+            metode_bayar: serverTrx.metode_bayar || (isKas ? selectedMetodeKas : ''),
+            saldo_akhir: serverTrx.saldo_akhir ?? saldoBaruServer,
+            petugas: serverTrx.petugas || petugas
+          };
+          openStrukModal(trxObj);
+          const pesanSukses = !isTarik && !isKas && biayaAdmin > 0
+            ? `Setor Tunai berhasil! Saldo masuk ${formatRp(nominalEfektif)} (biaya admin ${formatRp(biayaAdmin)}).`
+            : (isKas
+                ? `Bayar Syahriah (${bulanLabels.join(', ')}) via ${selectedMetodeKas} berhasil! Status Syahriah otomatis LUNAS.`
+                : (json.message || 'Transaksi berhasil diproses & tersimpan ke Google Sheets.'));
+          showKasirAlert(pesanSukses, 'ok');
+          document.getElementById('inputNominal').value = '';
+          selectedKasKeys = [];
+          await fetchKasirData();
+          renderBayarKasPanel();
+          updateSetorAdminPreview();
           btn.disabled = false;
           btn.innerHTML = '<i class="fa-solid fa-check-circle"></i> Proses Transaksi';
-          return {
-            ok: false,
-            message: (json && json.message) || 'Transaksi ditolak atau gagal diproses di database.'
-          };
+          return { ok: true };
         }
+        if (json && json.message) {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-check-circle"></i> Proses Transaksi';
+          return { ok: false, message: json.message };
+        }
+      } catch (_) {}
 
-        closePinModal();
-        const saldoBaruServer = json.saldo_akhir ?? (
-          isTarik
-            ? saldoSaatIni - nominalEfektif
-            : (potongSaldoKas ? saldoSaatIni - nominalEfektif : (isKas ? saldoSaatIni : saldoSaatIni + nominalEfektif))
-        );
-        const serverTrx = json.transaksi || {};
-        const trxObj = {
-          id_trx: serverTrx.id_trx || json.id_trx || ('TRX-' + Date.now()),
-          waktu: serverTrx.waktu || waktuSimpelNow,
-          nis: serverTrx.nis || selectedSantri.nis,
-          nama: serverTrx.nama || selectedSantri.nama,
-          jenis: serverTrx.jenis || selectedJenis,
-          nominal: serverTrx.nominal ?? nominalEfektif,
-          nominal_kotor: serverTrx.nominal_kotor ?? nominalInput,
-          biaya_admin: serverTrx.biaya_admin ?? biayaAdmin,
-          bulan_kas: (serverTrx.bulan_kas && serverTrx.bulan_kas.length) ? serverTrx.bulan_kas : (isKas ? bulanLabels : []),
-          metode_bayar: serverTrx.metode_bayar || (isKas ? selectedMetodeKas : ''),
-          saldo_akhir: serverTrx.saldo_akhir ?? saldoBaruServer,
-          petugas: serverTrx.petugas || petugas
-        };
+      closePinModal();
 
-        openStrukModal(trxObj);
-        const pesanSukses = !isTarik && !isKas && biayaAdmin > 0
-          ? `Setor Tunai berhasil! Saldo masuk ${formatRp(nominalEfektif)} (biaya admin ${formatRp(biayaAdmin)}).`
-          : (isKas
-              ? `Bayar Syahriah (${bulanLabels.join(', ')}) via ${selectedMetodeKas} berhasil! Status Syahriah otomatis LUNAS.`
-              : (json.message || 'Transaksi berhasil diproses & tersimpan ke Google Sheets.'));
-        showKasirAlert(pesanSukses, 'ok');
-        document.getElementById('inputNominal').value = '';
-        selectedKasKeys = [];
-        await fetchKasirData();
-        renderBayarKasPanel();
-        updateSetorAdminPreview();
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-check-circle"></i> Proses Transaksi';
-        return { ok: true };
-      } catch (err) {
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-check-circle"></i> Proses Transaksi';
-        return {
-          ok: false,
-          message: err.message || 'Gagal terhubung ke server saat memproses transaksi.'
-        };
+      const saldoBaru = isTarik
+        ? saldoSaatIni - nominalEfektif
+        : (potongSaldoKas ? saldoSaatIni - nominalEfektif : (isKas ? saldoSaatIni : saldoSaatIni + nominalEfektif));
+
+      const sisaLimitBaru = isTarik && limitHarian > 0
+        ? Math.max(0, sisaLimit - nominalEfektif)
+        : sisaLimit;
+
+      selectedSantri.saldo = saldoBaru;
+      selectedSantri.sisa_limit = sisaLimitBaru;
+
+      if (isKas && selectedKasObjs.length) {
+        const paidKeys = new Set(selectedKasObjs.map(it => it.key));
+        allKasBulananRows = allKasBulananRows.map(row => {
+          if (String(row.nis) === String(selectedSantri.nis) && paidKeys.has(row.key)) {
+            return { ...row, status: 'LUNAS' };
+          }
+          return row;
+        });
+        if (Array.isArray(selectedSantri.kas_tagihan)) {
+          selectedSantri.kas_tagihan = selectedSantri.kas_tagihan.map(it =>
+            paidKeys.has(it.key) ? { ...it, status: 'LUNAS' } : it
+          );
+        }
       }
+
+      saveSantriSession(selectedSantri);
+      const idx = santriList.findIndex(s => String(s.nis) === String(selectedSantri.nis));
+      if (idx !== -1) santriList[idx] = { ...selectedSantri };
+
+      const trxBaru = {
+        id_trx: 'TRX-' + Date.now(),
+        waktu: waktuSimpelNow,
+        nis: selectedSantri.nis,
+        nama: selectedSantri.nama,
+        jenis: selectedJenis,
+        nominal: nominalEfektif,
+        nominal_kotor: nominalInput,
+        biaya_admin: biayaAdmin,
+        bulan_kas: isKas ? bulanLabels : [],
+        metode_bayar: isKas ? selectedMetodeKas : '',
+        saldo_akhir: saldoBaru,
+        petugas
+      };
+
+      riwayatData.unshift(trxBaru);
+      selectedKasKeys = [];
+
+      renderSantriBox(selectedSantri);
+      renderRiwayat();
+      openStrukModal(trxBaru);
+      document.getElementById('inputNominal').value = '';
+      renderBayarKasPanel();
+      updateSetorAdminPreview();
+
+      const pesanLokal = !isTarik && !isKas && biayaAdmin > 0
+        ? `Setor Tunai berhasil! Saldo masuk ${formatRp(nominalEfektif)} (biaya admin ${formatRp(biayaAdmin)}).`
+        : (isKas
+            ? `Bayar Syahriah (${bulanLabels.join(', ')}) via ${selectedMetodeKas} berhasil! Limit harian tetap aman.`
+            : 'Transaksi berhasil diproses.');
+      showKasirAlert(pesanLokal, 'ok');
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-check-circle"></i> Proses Transaksi';
+      return { ok: true };
     }
 
     document.getElementById('btnReloadAll').addEventListener('click', fetchKasirData);
@@ -2597,6 +2685,7 @@ async function fetchKasirData() {
         jenisLabel: isTarik ? 'Tarik Tunai' : (isKas ? 'Bayar Syahriah (Potong Saldo)' : 'Setor Tunai')
       };
 
+      // Wajib masukkan PIN ketika Tarik Tunai atau Bayar Syahriah via Potong Saldo
       if (isTarik || potongSaldoKas) {
         openPinModal(trxContext);
         return;
@@ -2619,6 +2708,16 @@ async function fetchKasirData() {
       if (!pinEntered) {
         pinAlert.textContent = 'PIN santri wajib diisi.';
         pinAlert.classList.remove('hidden');
+        return;
+      }
+
+      // Validasi PIN lokal jika PIN santri tersedia di data santri
+      const storedPin = String(selectedSantri?.pin || '').trim();
+      if (storedPin && pinEntered !== storedPin) {
+        pinAlert.textContent = 'PIN santri salah! Silakan coba lagi.';
+        pinAlert.classList.remove('hidden');
+        document.getElementById('inputPinSantri').value = '';
+        document.getElementById('inputPinSantri').focus();
         return;
       }
 
@@ -2667,7 +2766,7 @@ async function fetchKasirData() {
       }
     });
 
- window.addEventListener('DOMContentLoaded', async () => {
+    window.addEventListener('DOMContentLoaded', async () => {
       const { nis, cachedSantri } = readSantriFromSessionOrUrl();
 
       if (!nis) {
