@@ -7,7 +7,7 @@
   <title>Transaksi Kasir - Sangu Pecil</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600;700;800&family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <script>
     (function enforceKasirEntryGate() {
@@ -1012,7 +1012,15 @@
     .nota-ponpes-name { text-align: center; font-size: 12px; font-weight: 800; margin-top: 3px; }
     .nota-dash { border-top: 1px dashed #94a3b8; margin: 10px 0; }
     .nota-receipt-label { text-align: center; font-size: 11px; color: var(--muted); }
-    .nota-trx-code { text-align: center; font-size: 12px; font-weight: 800; margin-top: 2px; word-break: break-all; }
+    .nota-trx-code {
+      text-align: center;
+      font-family: 'Geist Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-top: 2px;
+      word-break: break-all;
+    }
     .nota-meta-grid { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; }
     .nota-meta-right { text-align: right; }
     .nota-santri-box { text-align: center; margin-top: 8px; }
@@ -1378,12 +1386,12 @@
       <div id="strukContent" class="nota-paper"></div>
     </div>
   </div>
-
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec';
     const SANTRI_SESSION_KEY = 'sangu_pecil_transaksi_santri_v1';
 
     const DEFAULT_KAS_TARIF = 25000;
+    const HARI_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     const BULAN_ID = [
       'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
       'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
@@ -1459,13 +1467,18 @@
       return cleaned || 'Pengurus';
     }
 
+    function isSumberAplikasi(rawPetugas) {
+      const u = bersihkanNamaKasir(rawPetugas).toLowerCase();
+      return u === 'aplikasi' || u.includes('via aplikasi') || u.includes('apps');
+    }
+
     function parseFlexibleDate(rawVal) {
       if (!rawVal) return null;
       if (rawVal instanceof Date && !isNaN(rawVal.getTime())) return rawVal;
       const str = String(rawVal).trim();
       if (!str) return null;
 
-      const slashMatch = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2})[:.](\d{2}))?/);
+      const slashMatch = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+\(?(\d{1,2})[:.](\d{2})(?::\d{2})?\)?)?/);
       if (slashMatch) {
         const d = new Date(
           Number(slashMatch[3]),
@@ -1478,7 +1491,7 @@
         if (!isNaN(d.getTime())) return d;
       }
 
-      const indoMatch = str.match(/^(?:[A-Za-z]+,\s*)?(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})(?:\s+\(?(\d{1,2})[:.](\d{2}))?/i);
+      const indoMatch = str.match(/^(?:[A-Za-z]+,\s*)?(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})(?:\s+\(?(\d{1,2})[:.](\d{2})(?::\d{2})?\)?)?/i);
       if (indoMatch) {
         const day = Number(indoMatch[1]);
         const monIdx = BULAN_EN_MAP[indoMatch[2].toLowerCase()];
@@ -1508,43 +1521,110 @@
       return isNaN(fallbackDate.getTime()) ? null : fallbackDate;
     }
 
-    function formatTanggalSimpel(rawVal) {
-      const str = String(rawVal || '').trim();
-      const slashMatch = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-      if (slashMatch) return `${Number(slashMatch[1])}/${Number(slashMatch[2])}/${slashMatch[3]}`;
-      const d = parseFlexibleDate(str) || new Date();
+    // Format lengkap: Minggu, 6 Desember 2026
+    function formatTanggalLengkap(rawVal) {
+      const d = parseFlexibleDate(rawVal) || new Date();
+      const hari = HARI_ID[d.getDay()];
+      const tgl = d.getDate();
+      const bulan = BULAN_ID[d.getMonth()];
+      const tahun = d.getFullYear();
+      return `${hari}, ${tgl} ${bulan} ${tahun}`;
+    }
+
+    // Format singkat khusus Nota: 6/12/2026
+    function formatTanggalNota(rawVal) {
+      const d = parseFlexibleDate(rawVal) || new Date();
       return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
     }
 
-    function formatJamSimpel(rawVal) {
+    // Jam polos: 07.12
+    function formatJamPolos(rawVal) {
       const str = String(rawVal || '').trim();
-      const wibMatch = str.match(/\(?\b(\d{1,2})[:.](\d{2})(?::\d{2})?\s*WIB\b\)?/i);
-      if (wibMatch) {
-        return `${String(wibMatch[1]).padStart(2, '0')}.${String(wibMatch[2]).padStart(2, '0')} WIB`;
+      const jamMatch = str.match(/\(?\b(\d{1,2})[:.](\d{2})(?::\d{2})?\s*(?:WIB|WITA|WIT)?\)?/i);
+      if (jamMatch) {
+        return `${String(jamMatch[1]).padStart(2, '0')}.${String(jamMatch[2]).padStart(2, '0')}`;
       }
       const d = parseFlexibleDate(str);
       if (d) {
-        return `${String(d.getHours()).padStart(2, '0')}.${String(d.getMinutes()).padStart(2, '0')} WIB`;
+        return `${String(d.getHours()).padStart(2, '0')}.${String(d.getMinutes()).padStart(2, '0')}`;
       }
       const now = new Date();
-      return `${String(now.getHours()).padStart(2, '0')}.${String(now.getMinutes()).padStart(2, '0')} WIB`;
+      return `${String(now.getHours()).padStart(2, '0')}.${String(now.getMinutes()).padStart(2, '0')}`;
+    }
+
+    // Jam dengan kurung: (07.12)
+    function formatJamKurung(rawVal) {
+      return `(${formatJamPolos(rawVal)})`;
     }
 
     function formatTanggalJamDatabase() {
       const now = new Date();
-      return `${formatTanggalSimpel(now)} ${formatJamSimpel(now)}`;
+      return `${formatTanggalLengkap(now)} ${formatJamKurung(now)}`;
     }
 
     function buildKasKey(tahun, bulan) {
       return `${String(tahun || '').trim()}|${String(bulan || '').trim().toLowerCase()}`;
     }
 
+    function bersihkanItemBulanKas(rawItem) {
+      if (rawItem instanceof Date && !isNaN(rawItem.getTime())) {
+        return `${BULAN_ID[rawItem.getMonth()]} ${rawItem.getFullYear()}`;
+      }
+
+      let clean = String(rawItem || '').trim();
+      if (!clean) return '';
+
+      clean = clean
+        .replace(/\(?\s*(?:Waktu\s+Indonesia\s+(?:Barat|Tengah|Timur)|WIB|WITA|WIT|GMT[+-]\d{2,4}|UTC[+-]\d{2,4})\s*\)?/gi, ' ')
+        .replace(/\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),?\s+/gi, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+
+      const jsDateMatch = clean.match(/^([A-Za-z]{3,12})\s+\d{1,2}\s+(\d{4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?$/i);
+      if (jsDateMatch) {
+        const monIdx = BULAN_EN_MAP[jsDateMatch[1].toLowerCase()];
+        const year = jsDateMatch[2];
+        if (monIdx !== undefined) return `${BULAN_ID[monIdx]} ${year}`;
+        return `${jsDateMatch[1]} ${year}`;
+      }
+
+      const isoDateMatch = clean.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s].*)?$/);
+      if (isoDateMatch) {
+        const year = isoDateMatch[1];
+        const monIdx = Number(isoDateMatch[2]) - 1;
+        if (monIdx >= 0 && monIdx < 12) return `${BULAN_ID[monIdx]} ${year}`;
+      }
+
+      const dmySlashMatch = clean.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+.*)?$/);
+      if (dmySlashMatch) {
+        const monIdx = Number(dmySlashMatch[2]) - 1;
+        const year = dmySlashMatch[3];
+        if (monIdx >= 0 && monIdx < 12) return `${BULAN_ID[monIdx]} ${year}`;
+      }
+
+      const indoMonthYearMatch = clean.match(/^([A-Za-z]+)(?:\s+\d{1,2})?\s+(\d{4})$/i);
+      if (indoMonthYearMatch) {
+        const rawMonth = indoMonthYearMatch[1].toLowerCase();
+        const year = indoMonthYearMatch[2];
+        const monIdx = BULAN_EN_MAP[rawMonth];
+        if (monIdx !== undefined) return `${BULAN_ID[monIdx]} ${year}`;
+        return `${indoMonthYearMatch[1]} ${year}`;
+      }
+
+      const currentYear = String(new Date().getFullYear());
+      const monOnlyIdx = BULAN_EN_MAP[clean.toLowerCase()];
+      if (monOnlyIdx !== undefined) return `${BULAN_ID[monOnlyIdx]} ${currentYear}`;
+      if (/\b\d{4}\b/.test(clean)) return clean;
+      return `${clean} ${currentYear}`;
+    }
+
     function formatKasLabel(bulan, tahun) {
-      const bln = bersihkanItemBulanKas(bulan).replace(/\s+\d{4}$/, '').trim() || String(bulan || '').trim();
+      const blnBersih = bersihkanItemBulanKas(bulan);
+      const blnTanpaTahun = blnBersih.replace(/\s+\d{4}$/, '').trim();
       const thn = String(tahun || '').trim();
-      if (!bln) return thn;
-      if (!thn) return bln;
-      return bln.toLowerCase().includes(thn.toLowerCase()) ? bln : `${bln} ${thn}`;
+      if (!blnTanpaTahun) return bersihkanItemBulanKas(thn);
+      if (!thn) return blnBersih;
+      return blnTanpaTahun.toLowerCase().includes(thn.toLowerCase()) ? blnTanpaTahun + ' ' + thn : `${blnTanpaTahun} ${thn}`;
     }
 
     function parseBulanArray(rawVal) {
@@ -1585,7 +1665,7 @@
             tahun,
             nominal,
             status: lunas ? 'LUNAS' : 'BELUM',
-            label: r.label || formatKasLabel(bulan, tahun)
+            label: r.label ? bersihkanItemBulanKas(r.label) : formatKasLabel(bulan, tahun)
           };
         });
         const tarifAktif = (items.find(x => x.nominal > 0) || {}).nominal || tarifDefault;
@@ -1604,7 +1684,7 @@
             tahun,
             nominal,
             status: lunas ? 'LUNAS' : 'BELUM',
-            label: item.label || formatKasLabel(bulan, tahun)
+            label: item.label ? bersihkanItemBulanKas(item.label) : formatKasLabel(bulan, tahun)
           };
         });
         const tarifAktif = (items.find(x => x.nominal > 0) || {}).nominal || tarifDefault;
@@ -1999,35 +2079,6 @@
       return jenis || 'TRANSAKSI';
     }
 
-    function bersihkanItemBulanKas(rawItem) {
-      let clean = String(rawItem || '').trim();
-      if (!clean) return '';
-
-      clean = clean
-        .replace(/\(?\s*(?:Waktu\s+Indonesia\s+(?:Barat|Tengah|Timur)|WIB|WITA|WIT|GMT[+-]\d{4}|UTC[+-]\d{4})\s*\)?/gi, ' ')
-        .replace(/\s{2,}/g, ' ')
-        .trim();
-
-      const jsDateMatch = clean.match(/^(?:[A-Za-z]{3}\s+)?([A-Za-z]{3,12})\s+\d{1,2}\s+(\d{4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?$/i);
-      if (jsDateMatch) {
-        const monIdx = BULAN_EN_MAP[jsDateMatch[1].toLowerCase()];
-        const year = jsDateMatch[2];
-        if (monIdx !== undefined) return `${BULAN_ID[monIdx]} ${year}`;
-        return `${jsDateMatch[1]} ${year}`;
-      }
-
-      const isoDateMatch = clean.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s].*)?$/);
-      if (isoDateMatch) {
-        const year = isoDateMatch[1];
-        const monIdx = Number(isoDateMatch[2]) - 1;
-        if (monIdx >= 0 && monIdx < 12) return `${BULAN_ID[monIdx]} ${year}`;
-      }
-
-      const currentYear = String(new Date().getFullYear());
-      if (/\b\d{4}\b/.test(clean)) return clean;
-      return `${clean} ${currentYear}`;
-    }
-
     function formatBulanKasDisplay(rawBulanKas) {
       const arr = parseBulanArray(rawBulanKas);
       if (!arr.length) return '-';
@@ -2041,11 +2092,15 @@
       const isSetor = isSetorType(trx.jenis);
       const isKas = isKasType(trx.jenis);
       const jenisLabel = formatJenisDisplay(trx.jenis);
-      const tgl = formatTanggalSimpel(trx.waktu);
-      const jam = formatJamSimpel(trx.waktu);
+      const tgl = formatTanggalNota(trx.waktu);
+      const jam = formatJamPolos(trx.waktu);
       const nominalEfektif = parseRupiahNumber(trx.nominal);
       const saldoAkhir = parseRupiahNumber(trx.saldo_akhir);
-      const namaKasirBersih = bersihkanNamaKasir(trx.petugas);
+      const namaPetugasBersih = bersihkanNamaKasir(trx.petugas);
+      const viaAplikasi = isSumberAplikasi(trx.petugas);
+      const labelSumberOrKasir = viaAplikasi
+        ? `Sumber : <strong>Aplikasi</strong>`
+        : `Kasir : <strong>${namaPetugasBersih}</strong>`;
 
       let biayaAdmin = parseRupiahNumber(trx.biaya_admin || 0);
       if (!biayaAdmin && isSetor) {
@@ -2088,7 +2143,7 @@
             <div>Waktu : <strong>${jam}</strong></div>
           </div>
           <div class="nota-meta-right">
-            <div>Kasir : <strong>${namaKasirBersih}</strong></div>
+            <div>${labelSumberOrKasir}</div>
             <div>NIS : <strong>${trx.nis || '-'}</strong></div>
           </div>
         </div>
@@ -2179,9 +2234,9 @@
         const badgeClass = isKas ? 'kas' : (isSetor ? 'in' : 'out');
         const iconClass = isKas ? 'fa-calendar-check' : (isSetor ? 'fa-arrow-down' : 'fa-arrow-up');
         const amountColor = isKas ? 'var(--blue)' : (isSetor ? 'var(--green-mid)' : 'var(--danger)');
-        const waktuSimpel = `${formatTanggalSimpel(t.waktu)} • ${formatJamSimpel(t.waktu)}`;
+        const waktuLengkap = `${formatTanggalLengkap(t.waktu)} ${formatJamKurung(t.waktu)}`;
         const bulanKasRapi = formatBulanKasDisplay(t.bulan_kas);
-        const extraKas = isKas ? ` • ${bulanKasRapi}` : '';
+        const extraKas = isKas ? ` • Bulan Syahriah: ${bulanKasRapi}` : '';
         const tanda = isSetor ? '+' : (isKas && String(t.metode_bayar || '').toUpperCase().includes('CASH') ? '' : '-');
 
         return `
@@ -2192,7 +2247,7 @@
               </span>
               <div>
                 <div class="row-title">${t.nama || '-'} • ${jenisDisplay}</div>
-                <div class="row-sub">${waktuSimpel} • Kasir: ${kasirBersih}${extraKas}</div>
+                <div class="row-sub">${waktuLengkap} • Kasir: ${kasirBersih}${extraKas}</div>
               </div>
             </div>
             <div class="row-right">
@@ -2236,7 +2291,7 @@
         <div class="list-row">
           <div>
             <div class="row-title">${item.nama || '-'} (${item.nis || '-'}) • ${formatRp(item.nominal)}</div>
-            <div class="row-sub">${item.metode || '-'} • ${formatTanggalSimpel(item.waktu)} ${formatJamSimpel(item.waktu)}${item.catatan ? ' • ' + item.catatan : ''}</div>
+            <div class="row-sub">${item.metode || '-'} • ${formatTanggalLengkap(item.waktu)} ${formatJamKurung(item.waktu)}${item.catatan ? ' • ' + item.catatan : ''}</div>
           </div>
           <div style="display:flex; gap:6px; flex-shrink:0;">
             <button type="button" class="btn-mini btn-approve" data-topup-id="${item.id_topup}" data-keputusan="KONFIRMASI">Konfirmasi</button>
