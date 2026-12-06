@@ -381,7 +381,7 @@
       line-height: 1.2;
     }
 
-    /* ================= SECTION CARD & MENU CEPAT ================= */
+    /* ================= SECTION CARD ================= */
     .section-card {
       background: var(--card);
       border: 1px solid #edf0f4;
@@ -416,54 +416,6 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-    }
-
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px 8px;
-    }
-
-    .menu-item {
-      border: none;
-      background: transparent;
-      font-family: inherit;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 7px;
-      padding: 2px;
-      text-decoration: none;
-    }
-
-    .menu-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      font-size: 17px;
-      transition: transform 0.15s;
-    }
-
-    .menu-item:hover .menu-icon {
-      transform: translateY(-2px);
-    }
-
-    .ic-rose   { background: #ffe4e6; color: #be123c; }
-    .ic-green  { background: #dcfce7; color: #15803d; }
-    .ic-amber  { background: #fef3c7; color: #b45309; }
-    .ic-blue   { background: #e0f2fe; color: #0369a1; }
-    .ic-purple { background: #f3e8ff; color: #7e22ce; }
-    .ic-teal   { background: #ccfbf1; color: #0f766e; }
-
-    .menu-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: #374151;
-      line-height: 1.25;
     }
 
     /* ================= FORM INPUT TRANSAKSI ================= */
@@ -1089,7 +1041,7 @@
       max-width: 540px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       padding: 8px 10px;
       gap: 6px;
     }
@@ -1151,7 +1103,7 @@
     <header class="top-header">
       <img
         class="header-brand-logo"
-        src="https://raw.githubusercontent.com/sohadstudio/asetsangupecil/main/sangupecilputih.png"
+        src="https://raw.githubusercontent.com/sohadstudio/asetsangupecil/main/kasirpecilputih.png"
         alt="Sangu Pecil"
       />
       <div class="header-actions">
@@ -1239,33 +1191,90 @@
         </div>
       </div>
 
-      <!-- MENU CEPAT KASIR -->
-      <div class="section-card">
+      <!-- INPUT TRANSAKSI SANTRI -->
+      <div id="cardInputTransaksi" class="section-card">
         <div class="section-head">
-          <span class="section-title">Menu Cepat Kasir</span>
+          <span class="section-title"><i class="fa-solid fa-cash-register" style="color:var(--green-main);"></i> Input Transaksi Santri</span>
         </div>
 
-        <div class="menu-grid">
-          <button type="button" class="menu-item" data-open-jenis="TARIK TUNAI">
-            <span class="menu-icon ic-rose"><i class="fa-solid fa-money-bill-transfer"></i></span>
-            <span class="menu-label">Tarik Tunai</span>
-          </button>
+        <div id="kasirAlert" class="alert-box ok hidden"></div>
 
-          <button type="button" class="menu-item" data-open-jenis="SETOR TUNAI">
-            <span class="menu-icon ic-green"><i class="fa-solid fa-circle-plus"></i></span>
-            <span class="menu-label">Setor Tunai</span>
-          </button>
+        <form id="kasirForm">
+          <div class="f-group">
+            <label class="f-label">Jenis Transaksi</label>
+            <div class="type-grid">
+              <button type="button" class="type-btn active" data-jenis="TARIK TUNAI">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                <span>Tarik Tunai</span>
+              </button>
+              <button type="button" class="type-btn" data-jenis="SETOR TUNAI">
+                <i class="fa-solid fa-piggy-bank"></i>
+                <span>Setor Tunai</span>
+              </button>
+              <button type="button" class="type-btn" data-jenis="BAYAR SYAHRIAH">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Bayar Syahriah</span>
+              </button>
+            </div>
+          </div>
 
-          <button type="button" class="menu-item" data-open-jenis="BAYAR SYAHRIAH">
-            <span class="menu-icon ic-amber"><i class="fa-solid fa-calendar-check"></i></span>
-            <span class="menu-label">Bayar Syahriah</span>
-          </button>
+          <div id="bayarKasPanel" class="kas-panel hidden">
+            <div class="kas-panel-head">
+              <span class="f-label" style="margin:0;"><i class="fa-solid fa-list-check"></i> Pilih Bulan Syahriah</span>
+              <span id="kasTarifBadge" class="kas-tarif-badge">Nominal: Rp 25.000 / bln</span>
+            </div>
 
-          <button type="button" class="menu-item" data-jump-tab="topup">
-            <span class="menu-icon ic-blue"><i class="fa-solid fa-inbox"></i></span>
-            <span class="menu-label">Top-Up Masuk</span>
+            <div id="kasBulanList" class="kas-bulan-grid"></div>
+
+            <div>
+              <label class="f-label">Metode Pembayaran Syahriah</label>
+              <div class="metode-kas-row">
+                <button type="button" class="metode-btn active" data-metode="POTONG SALDO">
+                  <i class="fa-solid fa-wallet"></i> Potong Saldo
+                </button>
+                <button type="button" class="metode-btn" data-metode="CASH">
+                  <i class="fa-solid fa-money-bill-wave"></i> Cash
+                </button>
+              </div>
+              <div id="metodeKasNote" class="row-sub" style="margin-top:6px;"></div>
+            </div>
+
+            <div class="kas-summary-box">
+              <div class="kas-summary-line">
+                <span class="row-sub" style="margin:0;">Bulan dipilih:</span>
+                <strong id="kasBulanTerpilihText">Belum ada bulan dipilih</strong>
+              </div>
+              <div class="kas-summary-line">
+                <span class="row-sub" style="margin:0;">Total Tagihan:</span>
+                <strong id="kasTotalTagihanText" style="color:var(--green-dark);">Rp 0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div id="nominalFieldGroup" class="f-group">
+            <label id="labelNominalTrx" for="inputNominal" class="f-label">Nominal Transaksi (Rp)</label>
+            <input type="number" id="inputNominal" class="f-input" placeholder="Masukkan nominal" min="0" step="500" />
+            <div id="quickAmountsBox" class="quick-chips"></div>
+          </div>
+
+          <div id="setorAdminNotice" class="notice-box hidden">
+            <div>Biaya admin setor tunai: <strong>Rp 2.500</strong> per kelipatan Rp 50.000.</div>
+            <div id="setorAdminCalc" class="hidden">
+              <div class="calc-line"><span>Nominal Setor:</span><strong id="calcNominalSetor">Rp 0</strong></div>
+              <div class="calc-line"><span>Biaya Admin:</span><strong id="calcBiayaAdmin">Rp 0</strong></div>
+              <div class="calc-line"><span>Saldo Masuk Bersih:</span><strong id="calcSaldoMasuk">Rp 0</strong></div>
+            </div>
+          </div>
+
+          <div class="f-group">
+            <label for="inputPetugas" class="f-label">Nama Petugas / Kasir</label>
+            <input type="text" id="inputPetugas" class="f-input" value="Pengurus" />
+          </div>
+
+          <button type="submit" id="btnSubmitTrx" class="btn-primary">
+            <i class="fa-solid fa-check-circle"></i> Proses Transaksi
           </button>
-        </div>
+        </form>
       </div>
 
       <!-- AKTIVITAS TRANSAKSI TERBARU -->
@@ -1280,93 +1289,7 @@
       </div>
     </section>
 
-    <!-- TAB 2: INPUT TRANSAKSI -->
-    <section id="tabTransaksi" class="section-card hidden">
-      <div class="section-head">
-        <span class="section-title"><i class="fa-solid fa-cash-register" style="color:var(--green-main);"></i> Input Transaksi Santri</span>
-      </div>
-
-      <div id="kasirAlert" class="alert-box ok hidden"></div>
-
-      <form id="kasirForm">
-        <div class="f-group">
-          <label class="f-label">Jenis Transaksi</label>
-          <div class="type-grid">
-            <button type="button" class="type-btn active" data-jenis="TARIK TUNAI">
-              <i class="fa-solid fa-money-bill-transfer"></i>
-              <span>Tarik Tunai</span>
-            </button>
-            <button type="button" class="type-btn" data-jenis="SETOR TUNAI">
-              <i class="fa-solid fa-piggy-bank"></i>
-              <span>Setor Tunai</span>
-            </button>
-            <button type="button" class="type-btn" data-jenis="BAYAR SYAHRIAH">
-              <i class="fa-solid fa-calendar-check"></i>
-              <span>Bayar Syahriah</span>
-            </button>
-          </div>
-        </div>
-
-        <div id="bayarKasPanel" class="kas-panel hidden">
-          <div class="kas-panel-head">
-            <span class="f-label" style="margin:0;"><i class="fa-solid fa-list-check"></i> Pilih Bulan Syahriah</span>
-            <span id="kasTarifBadge" class="kas-tarif-badge">Nominal: Rp 25.000 / bln</span>
-          </div>
-
-          <div id="kasBulanList" class="kas-bulan-grid"></div>
-
-          <div>
-            <label class="f-label">Metode Pembayaran Syahriah</label>
-            <div class="metode-kas-row">
-              <button type="button" class="metode-btn active" data-metode="POTONG SALDO">
-                <i class="fa-solid fa-wallet"></i> Potong Saldo
-              </button>
-              <button type="button" class="metode-btn" data-metode="CASH">
-                <i class="fa-solid fa-money-bill-wave"></i> Cash
-              </button>
-            </div>
-            <div id="metodeKasNote" class="row-sub" style="margin-top:6px;"></div>
-          </div>
-
-          <div class="kas-summary-box">
-            <div class="kas-summary-line">
-              <span class="row-sub" style="margin:0;">Bulan dipilih:</span>
-              <strong id="kasBulanTerpilihText">Belum ada bulan dipilih</strong>
-            </div>
-            <div class="kas-summary-line">
-              <span class="row-sub" style="margin:0;">Total Tagihan:</span>
-              <strong id="kasTotalTagihanText" style="color:var(--green-dark);">Rp 0</strong>
-            </div>
-          </div>
-        </div>
-
-        <div id="nominalFieldGroup" class="f-group">
-          <label id="labelNominalTrx" for="inputNominal" class="f-label">Nominal Transaksi (Rp)</label>
-          <input type="number" id="inputNominal" class="f-input" placeholder="Masukkan nominal" min="0" step="500" />
-          <div id="quickAmountsBox" class="quick-chips"></div>
-        </div>
-
-        <div id="setorAdminNotice" class="notice-box hidden">
-          <div>Biaya admin setor tunai: <strong>Rp 2.500</strong> per kelipatan Rp 50.000.</div>
-          <div id="setorAdminCalc" class="hidden">
-            <div class="calc-line"><span>Nominal Setor:</span><strong id="calcNominalSetor">Rp 0</strong></div>
-            <div class="calc-line"><span>Biaya Admin:</span><strong id="calcBiayaAdmin">Rp 0</strong></div>
-            <div class="calc-line"><span>Saldo Masuk Bersih:</span><strong id="calcSaldoMasuk">Rp 0</strong></div>
-          </div>
-        </div>
-
-        <div class="f-group">
-          <label for="inputPetugas" class="f-label">Nama Petugas / Kasir</label>
-          <input type="text" id="inputPetugas" class="f-input" value="Pengurus" />
-        </div>
-
-        <button type="submit" id="btnSubmitTrx" class="btn-primary">
-          <i class="fa-solid fa-check-circle"></i> Proses Transaksi
-        </button>
-      </form>
-    </section>
-
-    <!-- TAB 3: PENGAJUAN TOP-UP MASUK -->
+    <!-- TAB 2: PENGAJUAN TOP-UP MASUK -->
     <section id="tabTopup" class="section-card hidden">
       <div class="section-head">
         <span class="section-title"><i class="fa-solid fa-inbox" style="color:var(--green-main);"></i> Pengajuan Setor Tunai Masuk</span>
@@ -1375,7 +1298,7 @@
       <div id="listTopupKasir"></div>
     </section>
 
-    <!-- TAB 4: RIWAYAT TRANSAKSI -->
+    <!-- TAB 3: RIWAYAT TRANSAKSI -->
     <section id="tabRiwayat" class="section-card hidden">
       <div class="section-head">
         <span class="section-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--green-main);"></i> Riwayat Transaksi Terbaru</span>
@@ -1390,10 +1313,6 @@
         <button type="button" class="nav-btn active" data-tab="beranda">
           <i class="fa-solid fa-house"></i>
           <span>Beranda</span>
-        </button>
-        <button type="button" class="nav-btn" data-tab="transaksi">
-          <i class="fa-solid fa-cash-register"></i>
-          <span>Transaksi</span>
         </button>
         <button type="button" class="nav-btn" data-tab="topup">
           <i class="fa-solid fa-inbox"></i>
@@ -1499,7 +1418,6 @@
         b.classList.toggle('active', b.dataset.tab === target);
       });
       document.getElementById('tabBeranda').classList.toggle('hidden', target !== 'beranda');
-      document.getElementById('tabTransaksi').classList.toggle('hidden', target !== 'transaksi');
       document.getElementById('tabTopup').classList.toggle('hidden', target !== 'topup');
       document.getElementById('tabRiwayat').classList.toggle('hidden', target !== 'riwayat');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1524,13 +1442,6 @@
 
     document.querySelectorAll('[data-jump-tab]').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.jumpTab));
-    });
-
-    document.querySelectorAll('[data-open-jenis]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectJenisTransaksi(btn.dataset.openJenis);
-        switchTab('transaksi');
-      });
     });
 
     function parseRupiahNumber(val) {
