@@ -1386,7 +1386,7 @@
       <div id="strukContent" class="nota-paper"></div>
     </div>
   </div>
-  <script>
+ <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec';
     const SANTRI_SESSION_KEY = 'sangu_pecil_transaksi_santri_v1';
 
@@ -1574,12 +1574,15 @@
       let clean = String(rawItem || '').trim();
       if (!clean) return '';
 
+      // Buang info zona waktu (termasuk "(Western Indonesia Time)") & nama hari
       clean = clean
-        .replace(/\(?\s*(?:Waktu\s+Indonesia\s+(?:Barat|Tengah|Timur)|WIB|WITA|WIT|GMT[+-]\d{2,4}|UTC[+-]\d{2,4})\s*\)?/gi, ' ')
+        .replace(/\([^)]*\)/g, ' ')
+        .replace(/\b(?:Waktu\s+Indonesia\s+(?:Barat|Tengah|Timur)|WIB|WITA|WIT|GMT[+-]\d{2,4}|UTC[+-]\d{2,4})\b/gi, ' ')
         .replace(/\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),?\s+/gi, '')
         .replace(/\s{2,}/g, ' ')
         .trim();
 
+      // Tangkap pola: "Jan 01 2027 00:00:00" atau "Jan 01 2027"
       const jsDateMatch = clean.match(/^([A-Za-z]{3,12})\s+\d{1,2}\s+(\d{4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?$/i);
       if (jsDateMatch) {
         const monIdx = BULAN_EN_MAP[jsDateMatch[1].toLowerCase()];
@@ -1588,6 +1591,7 @@
         return `${jsDateMatch[1]} ${year}`;
       }
 
+      // Tangkap pola ISO: "2027-01-01..."
       const isoDateMatch = clean.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s].*)?$/);
       if (isoDateMatch) {
         const year = isoDateMatch[1];
@@ -1595,13 +1599,15 @@
         if (monIdx >= 0 && monIdx < 12) return `${BULAN_ID[monIdx]} ${year}`;
       }
 
-      const dmySlashMatch = clean.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+.*)?$/);
-      if (dmySlashMatch) {
-        const monIdx = Number(dmySlashMatch[2]) - 1;
-        const year = dmySlashMatch[3];
+      // Tangkap pola tanggal slash: "01/01/2027" atau "1/1/2027"
+      const slashDateMatch = clean.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+.*)?$/);
+      if (slashDateMatch) {
+        const monIdx = Number(slashDateMatch[2]) - 1;
+        const year = slashDateMatch[3];
         if (monIdx >= 0 && monIdx < 12) return `${BULAN_ID[monIdx]} ${year}`;
       }
 
+      // Tangkap pola: "Januari 2027" atau "January 1 2027"
       const indoMonthYearMatch = clean.match(/^([A-Za-z]+)(?:\s+\d{1,2})?\s+(\d{4})$/i);
       if (indoMonthYearMatch) {
         const rawMonth = indoMonthYearMatch[1].toLowerCase();
@@ -1624,7 +1630,7 @@
       const thn = String(tahun || '').trim();
       if (!blnTanpaTahun) return bersihkanItemBulanKas(thn);
       if (!thn) return blnBersih;
-      return blnTanpaTahun.toLowerCase().includes(thn.toLowerCase()) ? blnTanpaTahun + ' ' + thn : `${blnTanpaTahun} ${thn}`;
+      return blnTanpaTahun.toLowerCase().includes(thn.toLowerCase()) ? `${blnTanpaTahun} ${thn}` : `${blnTanpaTahun} ${thn}`;
     }
 
     function parseBulanArray(rawVal) {
@@ -1637,6 +1643,26 @@
         if (Array.isArray(parsed)) return parsed.map(x => String(x || '').trim()).filter(Boolean);
       } catch (_) {}
       return str.split(/[,;|]+/).map(x => x.trim()).filter(Boolean);
+    }
+
+    function formatBulanKasDisplay(rawBulanKas) {
+      if (!rawBulanKas) return '-';
+      const str = String(rawBulanKas).trim();
+
+      // Jika berisi beberapa timestamp Date lengkap yang digabung koma, pisahkan per entri tanggal
+      if (/\b(?:GMT|UTC|\(Western Indonesia Time\)|\(WIB\))\b/i.test(str) && str.includes(',')) {
+        const parts = str
+          .split(/\b(?:GMT[+-]\d{2,4}|UTC[+-]\d{2,4}|\([^)]*\))\s*,?\s*/gi)
+          .map(s => s.trim())
+          .filter(Boolean);
+        if (parts.length > 1) {
+          return parts.map(bersihkanItemBulanKas).filter(Boolean).join(', ');
+        }
+      }
+
+      const arr = parseBulanArray(rawBulanKas);
+      if (!arr.length) return '-';
+      return arr.map(bersihkanItemBulanKas).filter(Boolean).join(', ');
     }
 
     function isLunasStatus(st) {
@@ -2077,12 +2103,6 @@
       if (u.includes('KAS') || u.includes('SYAHRIAH')) return 'BAYAR SYAHRIAH';
       if (u.includes('TARIK')) return 'TARIK TUNAI';
       return jenis || 'TRANSAKSI';
-    }
-
-    function formatBulanKasDisplay(rawBulanKas) {
-      const arr = parseBulanArray(rawBulanKas);
-      if (!arr.length) return '-';
-      return arr.map(bersihkanItemBulanKas).filter(Boolean).join(', ');
     }
 
     function openStrukModal(trx) {
