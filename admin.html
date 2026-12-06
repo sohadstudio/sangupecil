@@ -403,7 +403,6 @@
             </div>
           </div>
         </div>
-
         <!-- ==================== SECTION: DATA SANTRI ==================== -->
         <div id="section-santri" class="hidden bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -466,6 +465,7 @@
                   <th class="py-3 px-3 font-bold">Jenis / Keterangan</th>
                   <th class="py-3 px-3 font-bold">Nominal</th>
                   <th class="py-3 px-3 font-bold">Metode</th>
+                  <th class="py-3 px-3 font-bold">Bukti</th>
                   <th class="py-3 px-3 font-bold">Status</th>
                   <th class="py-3 px-3 font-bold text-right">Aksi</th>
                 </tr>
@@ -506,6 +506,7 @@
                     <th class="py-2.5 px-3 font-bold">Periode / Catatan</th>
                     <th class="py-2.5 px-3 font-bold">Nominal</th>
                     <th class="py-2.5 px-3 font-bold">Metode</th>
+                    <th class="py-2.5 px-3 font-bold">Bukti</th>
                     <th class="py-2.5 px-3 font-bold">Status</th>
                     <th class="py-2.5 px-3 font-bold text-right">Aksi</th>
                   </tr>
@@ -556,7 +557,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL PRATINJAU BUKTI PEMBAYARAN SYAHRIAH ==================== -->
+  <!-- ==================== MODAL PRATINJAU BUKTI TRANSFER & PEMBAYARAN ==================== -->
   <div id="modalBukti" onclick="if(event.target===this) closeBuktiModal()" class="fixed inset-0 bg-black/65 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -565,7 +566,7 @@
             <i class="fa-solid fa-image"></i>
           </div>
           <div class="truncate">
-            <h3 class="text-sm font-extrabold text-slate-900 truncate" id="buktiModalTitle">Bukti Pembayaran Syahriah</h3>
+            <h3 class="text-sm font-extrabold text-slate-900 truncate" id="buktiModalTitle">Bukti Transfer</h3>
             <p class="text-[11px] text-slate-400 truncate" id="buktiModalSub">Pratinjau gambar lampiran</p>
           </div>
         </div>
@@ -578,7 +579,7 @@
         <img 
           id="buktiPreviewImg" 
           src="" 
-          alt="Bukti Transfer Syahriah" 
+          alt="Bukti Transfer" 
           class="max-w-full max-h-[58vh] rounded-2xl object-contain shadow-md border border-slate-200 bg-white"
           onerror="handleBuktiImageError()"
         />
@@ -602,8 +603,7 @@
       </div>
     </div>
   </div>
-
-<!-- ==================== MODAL STRUK BUKTI TRANSAKSI / SYAHRIAH ==================== -->
+  <!-- ==================== MODAL STRUK BUKTI TRANSAKSI / SYAHRIAH ==================== -->
   <div id="modalStrukAdmin" onclick="if(event.target===this) closeStrukAdminModal()" class="fixed inset-0 bg-black/65 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border border-slate-100">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
@@ -676,6 +676,7 @@
       </div>
     </div>
   </div>  
+
   <!-- ==================== MODAL PENGATURAN PROFIL ADMIN ==================== -->
   <div id="modalAdmin" onclick="if(event.target===this) closeAdminModal()" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
@@ -875,7 +876,7 @@
       </form>
     </div>
   </div>
-<!-- ==================== SCRIPT UTAMA ==================== -->
+  <!-- ==================== SCRIPT UTAMA ==================== -->
   <script>
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec";
     const SESSION_KEY = "sangu_pecil_admin_session_v1";
@@ -927,7 +928,7 @@
     function isKonfirmasiSyahriahItem(tp) {
       const idUpper = String(tp?.id_topup || "").toUpperCase().trim();
       const catatanStr = String(tp?.catatan || "").trim();
-      return idUpper.startsWith("KAS-") || /\[(BAYAR KAS|SYAHRIAH)\s+/i.test(catatanStr);
+      return idUpper.startsWith("KAS-") || /\[(BAYAR KAS|BAYAR SYAHRIAH|SYAHRIAH)\s+/i.test(catatanStr);
     }
 
     function formatCatatanSyahriah(catatan) {
@@ -1313,28 +1314,6 @@
       }
     }
 
-    function enterDashboard(userObj) {
-      currentUser = userObj;
-      document.getElementById("mainDashboard").classList.remove("hidden");
-
-      unlockAudioContext();
-      if ("Notification" in window && Notification.permission === "default") {
-        Notification.requestPermission().then(() => updateNotifStatusIcon()).catch(() => {});
-      }
-      updateNotifStatusIcon();
-
-      updateHeaderProfileUI();
-      refreshAllData();
-
-      if (!autoSyncTimer) {
-        autoSyncTimer = setInterval(() => {
-          if (!document.getElementById("mainDashboard").classList.contains("hidden")) {
-            refreshAllData();
-          }
-        }, 15000);
-      }
-    }
-
     function updateHeaderProfileUI() {
       if (!currentUser) return;
       document.getElementById("headerUserName").textContent = currentUser.nama_lengkap || currentUser.username || "Admin";
@@ -1359,7 +1338,7 @@
       window.location.replace("login.html");
     }
 
-    // --- POP-UP PRATINJAU BUKTI PEMBAYARAN SYAHRIAH ---
+    // --- POP-UP PRATINJAU BUKTI TRANSFER & PEMBAYARAN ---
     function convertDriveUrlToDirectImage(url) {
       const cleanUrl = String(url || "").trim();
       const fileIdMatch = cleanUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || cleanUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
@@ -1369,13 +1348,13 @@
       return cleanUrl;
     }
 
-    function openBuktiModal(url, nama, periode) {
+    function openBuktiModal(url, nama, keterangan, judulCustom = "Bukti Transfer") {
       const img = document.getElementById("buktiPreviewImg");
       const fallback = document.getElementById("buktiFallbackBox");
       const origLink = document.getElementById("buktiOriginalLink");
 
-      document.getElementById("buktiModalTitle").textContent = `Bukti Syahriah - ${nama}`;
-      document.getElementById("buktiModalSub").textContent = `Periode ${periode}`;
+      document.getElementById("buktiModalTitle").textContent = `${judulCustom} - ${nama}`;
+      document.getElementById("buktiModalSub").textContent = keterangan || "Pratinjau gambar lampiran";
       origLink.href = url;
 
       img.classList.remove("hidden");
@@ -1398,7 +1377,6 @@
       m.classList.remove("flex");
       document.getElementById("buktiPreviewImg").src = "";
     }
-
     // --- POP-UP PENGATURAN ADMIN ---
     function openAdminModal() {
       if (!currentUser) return;
@@ -1740,6 +1718,10 @@
         const isPending = st === "MENUNGGU" || st === "PROSES";
         const isOk = st === "DISETUJUI" || st === "KONFIRMASI";
         const isKas = isKonfirmasiSyahriahItem(tp);
+        const linkBukti = String(tp.link_bukti || "").trim();
+        const safeBukti = linkBukti.replace(/'/g, "\\'");
+        const safeNama = String(tp.nama || "").replace(/'/g, "\\'");
+        const safeKet = `${tp.metode || "Transfer"} • ${formatRp(tp.nominal)}`.replace(/'/g, "\\'");
         return `
           <div class="py-2.5 flex items-center justify-between gap-2">
             <div class="min-w-0">
@@ -1750,6 +1732,11 @@
               <div class="text-[11px] text-slate-400 truncate">${tp.metode} • ${formatRp(tp.nominal)}${tp.catatan ? " • " + tp.catatan : ""}</div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
+              ${linkBukti ? `
+                <button type="button" onclick="openBuktiModal('${safeBukti}', '${safeNama}', '${safeKet}', '${isKas ? "Bukti Syahriah" : "Bukti Setor Tunai"}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-nu-100 text-nu-800 font-bold text-[10px] cursor-pointer" title="Lihat Bukti Transfer">
+                  <i class="fa-solid fa-image"></i>
+                </button>
+              ` : ""}
               ${isPending ? `
                 <button onclick="aksiTopup('${tp.id_topup}', 'DISETUJUI')" class="px-2 py-1 rounded-lg bg-nu-700 hover:bg-nu-800 text-white font-bold text-[10px] cursor-pointer">Terima</button>
                 <button onclick="aksiTopup('${tp.id_topup}', 'DITOLAK')" class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold text-[10px] cursor-pointer">Tolak</button>
@@ -1811,6 +1798,10 @@
         const st = String(tp.status || "").toUpperCase();
         const isPending = st === "MENUNGGU" || st === "PROSES";
         const isOk = st === "DISETUJUI" || st === "KONFIRMASI";
+        const linkBukti = String(tp.link_bukti || "").trim();
+        const safeBukti = linkBukti.replace(/'/g, "\\'");
+        const safeNama = String(tp.nama || "").replace(/'/g, "\\'");
+        const safeKet = `${tp.id_topup} • ${tp.metode || "Transfer"} (${formatRp(tp.nominal)})`.replace(/'/g, "\\'");
         return `
           <tr class="hover:bg-nu-50/40">
             <td class="py-2.5 px-3 font-mono text-[11px]">${tp.id_topup}</td>
@@ -1826,6 +1817,14 @@
             </td>
             <td class="py-2.5 px-3 font-extrabold text-nu-700">${formatRp(tp.nominal)}</td>
             <td class="py-2.5 px-3">${tp.metode}</td>
+            <td class="py-2.5 px-3">
+              ${linkBukti ? `
+                <button type="button" onclick="openBuktiModal('${safeBukti}', '${safeNama}', '${safeKet}', 'Bukti Setor Tunai')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-nu-50 hover:bg-nu-100 text-nu-800 font-bold text-[11px] transition cursor-pointer">
+                  <i class="fa-solid fa-image text-[10px]"></i>
+                  <span>Lihat</span>
+                </button>
+              ` : `<span class="text-[11px] text-slate-400">-</span>`}
+            </td>
             <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isOk ? "bg-emerald-50 text-emerald-700" : isPending ? "bg-amber-50 text-amber-700" : "bg-red-50 text-red-600"}">${tp.status}</span></td>
             <td class="py-2.5 px-3 text-right">
               ${isPending ? `
@@ -1835,7 +1834,7 @@
             </td>
           </tr>
         `;
-      }).join("") || `<tr><td colspan="8" class="py-8 text-center text-slate-400">Tidak ada pengajuan setor tunai yang cocok dengan filter.</td></tr>`;
+      }).join("") || `<tr><td colspan="9" class="py-8 text-center text-slate-400">Tidak ada pengajuan setor tunai yang cocok dengan filter.</td></tr>`;
 
       // 3B. ANTREAN KONFIRMASI SYAHRIAH DARI WALI (DI TAB BAYAR SYAHRIAH)
       const kasKonfirmasiFiltered = topupFiltered.filter(tp => isKonfirmasiSyahriahItem(tp));
@@ -1856,6 +1855,10 @@
           const isOk = st === "DISETUJUI" || st === "KONFIRMASI";
           const catatanTampil = formatCatatanSyahriah(tp.catatan);
           const safeTitle = catatanTampil.replace(/"/g, "&quot;");
+          const linkBukti = String(tp.link_bukti || "").trim();
+          const safeBukti = linkBukti.replace(/'/g, "\\'");
+          const safeNama = String(tp.nama || "").replace(/'/g, "\\'");
+          const safeKet = `${catatanTampil || tp.id_topup} • ${tp.metode || "Transfer"}`.replace(/'/g, "\\'");
           return `
             <tr class="hover:bg-sky-50/40">
               <td class="py-2.5 px-3 font-mono text-[11px]">${tp.id_topup}</td>
@@ -1872,6 +1875,14 @@
               <td class="py-2.5 px-3 font-extrabold text-sky-700">${formatRp(tp.nominal)}</td>
               <td class="py-2.5 px-3">${tp.metode}</td>
               <td class="py-2.5 px-3">
+                ${linkBukti ? `
+                  <button type="button" onclick="openBuktiModal('${safeBukti}', '${safeNama}', '${safeKet}', 'Bukti Syahriah')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 font-bold text-[11px] transition cursor-pointer">
+                    <i class="fa-solid fa-image text-[10px]"></i>
+                    <span>Lihat</span>
+                  </button>
+                ` : `<span class="text-[11px] text-slate-400">-</span>`}
+              </td>
+              <td class="py-2.5 px-3">
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isOk ? "bg-emerald-50 text-emerald-700" : isPending ? "bg-amber-50 text-amber-700" : "bg-red-50 text-red-600"}">
                   ${tp.status}
                 </span>
@@ -1884,9 +1895,8 @@
               </td>
             </tr>
           `;
-        }).join("") || `<tr><td colspan="8" class="py-6 text-center text-slate-400">Belum ada konfirmasi pembayaran syahriah dari wali.</td></tr>`;
+        }).join("") || `<tr><td colspan="9" class="py-6 text-center text-slate-400">Belum ada konfirmasi pembayaran syahriah dari wali.</td></tr>`;
       }
-
       // 4. TABLE SYAHRIAH
       document.getElementById("tableKasBody").innerHTML = santriFiltered.map(s => {
         const nisStr = String(s.nis || "").trim();
@@ -1948,7 +1958,7 @@
                         <td class="py-2 px-3 text-slate-500">${k.tanggal_bayar || "-"}</td>
                         <td class="py-2 px-3">
                           ${k.bukti_url ? `
-                            <button type="button" onclick="event.stopPropagation(); openBuktiModal('${safeUrl}', '${safeNama}', '${periode}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-nu-50 hover:bg-nu-100 text-nu-700 font-bold text-[11px] transition cursor-pointer">
+                            <button type="button" onclick="event.stopPropagation(); openBuktiModal('${safeUrl}', '${safeNama}', 'Periode ${periode}', 'Bukti Syahriah')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-nu-50 hover:bg-nu-100 text-nu-700 font-bold text-[11px] transition cursor-pointer">
                               <i class="fa-solid fa-eye text-[10px]"></i>
                               <span>Lihat</span>
                             </button>
