@@ -818,6 +818,9 @@
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .btn-approve {
@@ -831,7 +834,17 @@
       border: 1px solid #fecaca;
     }
 
-    /* ================= MODAL PIN & STRUK ================= */
+    .btn-bukti {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+    }
+
+    .btn-bukti:hover {
+      background: #dbeafe;
+    }
+
+    /* ================= MODAL PIN, BUKTI TRANSFER & STRUK ================= */
     .struk-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -860,6 +873,80 @@
       margin: auto;
     }
 
+    .bukti-modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.45);
+      margin: auto;
+    }
+
+    .bukti-modal-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bukti-modal-body {
+      padding: 16px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+      max-height: 68vh;
+      overflow: auto;
+    }
+
+    .bukti-preview-img {
+      max-width: 100%;
+      max-height: 56vh;
+      border-radius: 14px;
+      object-fit: contain;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    .bukti-fallback-box {
+      text-align: center;
+      padding: 20px 12px;
+    }
+
+    .bukti-modal-foot {
+      padding: 12px 16px;
+      border-top: 1px solid var(--line);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bukti-orig-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green-main);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bukti-orig-link:hover {
+      text-decoration: underline;
+    }
+
     .pin-modal-head {
       display: flex;
       align-items: center;
@@ -886,6 +973,7 @@
       cursor: pointer;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
 
     .pin-summary-card {
@@ -1082,7 +1170,7 @@
 
     @media print {
       body { background: #ffffff !important; padding: 0 !important; }
-      .sticky-header-wrap, #kasirDashboard, #emptySantriState, .bottom-nav, .struk-top-bar, #pinModal {
+      .sticky-header-wrap, #kasirDashboard, #emptySantriState, .bottom-nav, .struk-top-bar, #pinModal, #buktiModal {
         display: none !important;
       }
       .struk-modal-backdrop,
@@ -1104,7 +1192,7 @@
     }
   </style>
 </head>
-<body>
+  <body>
 
   <!-- ================= STICKY TOP HEADER (LOGO PUTIH + GANTI SANTRI + REFRESH) ================= -->
   <div class="sticky-header-wrap">
@@ -1334,6 +1422,43 @@
     </nav>
   </main>
 
+  <!-- Modal Pratinjau Bukti Transfer -->
+  <div id="buktiModal" class="struk-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="buktiModalTitle">
+    <div class="bukti-modal-box">
+      <div class="bukti-modal-head">
+        <div style="min-width:0;">
+          <div id="buktiModalTitle" class="pin-modal-title" style="font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+            <i class="fa-solid fa-image"></i> Bukti Transfer
+          </div>
+          <div id="buktiModalSub" class="row-sub" style="margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+            Pratinjau gambar lampiran
+          </div>
+        </div>
+        <button type="button" id="btnCloseBuktiModal" class="btn-close-pin" title="Tutup">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="bukti-modal-body">
+        <img id="buktiPreviewImg" class="bukti-preview-img" src="" alt="Bukti Transfer" />
+        <div id="buktiFallbackBox" class="bukti-fallback-box hidden">
+          <div style="width:44px; height:44px; border-radius:14px; background:var(--warn-soft); color:var(--warn); display:grid; place-items:center; font-size:18px; margin:0 auto 10px;">
+            <i class="fa-solid fa-file-image"></i>
+          </div>
+          <div style="font-size:13px; font-weight:700; color:var(--ink);">Pratinjau gambar tidak dapat dimuat langsung</div>
+          <div class="row-sub" style="margin-top:4px;">Silakan klik tautan asli di bawah untuk membuka file bukti transfer.</div>
+        </div>
+      </div>
+      <div class="bukti-modal-foot">
+        <a id="buktiOriginalLink" href="#" target="_blank" rel="noopener noreferrer" class="bukti-orig-link">
+          <i class="fa-solid fa-up-right-from-square"></i> Buka Tautan Asli
+        </a>
+        <button type="button" id="btnCloseBuktiFoot" class="btn-mini btn-approve" style="padding:7px 14px;">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Verifikasi PIN -->
   <div id="pinModal" class="struk-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
     <div class="pin-modal-box">
@@ -1386,7 +1511,7 @@
       <div id="strukContent" class="nota-paper"></div>
     </div>
   </div>
- <script>
+    <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec';
     const SANTRI_SESSION_KEY = 'sangu_pecil_transaksi_santri_v1';
 
@@ -1574,7 +1699,6 @@
       let clean = String(rawItem || '').trim();
       if (!clean) return '';
 
-      // Buang info zona waktu (termasuk "(Western Indonesia Time)") & nama hari
       clean = clean
         .replace(/\([^)]*\)/g, ' ')
         .replace(/\b(?:Waktu\s+Indonesia\s+(?:Barat|Tengah|Timur)|WIB|WITA|WIT|GMT[+-]\d{2,4}|UTC[+-]\d{2,4})\b/gi, ' ')
@@ -1582,7 +1706,6 @@
         .replace(/\s{2,}/g, ' ')
         .trim();
 
-      // Tangkap pola: "Jan 01 2027 00:00:00" atau "Jan 01 2027"
       const jsDateMatch = clean.match(/^([A-Za-z]{3,12})\s+\d{1,2}\s+(\d{4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?$/i);
       if (jsDateMatch) {
         const monIdx = BULAN_EN_MAP[jsDateMatch[1].toLowerCase()];
@@ -1591,7 +1714,6 @@
         return `${jsDateMatch[1]} ${year}`;
       }
 
-      // Tangkap pola ISO: "2027-01-01..."
       const isoDateMatch = clean.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s].*)?$/);
       if (isoDateMatch) {
         const year = isoDateMatch[1];
@@ -1599,7 +1721,6 @@
         if (monIdx >= 0 && monIdx < 12) return `${BULAN_ID[monIdx]} ${year}`;
       }
 
-      // Tangkap pola tanggal slash: "01/01/2027" atau "1/1/2027"
       const slashDateMatch = clean.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+.*)?$/);
       if (slashDateMatch) {
         const monIdx = Number(slashDateMatch[2]) - 1;
@@ -1607,7 +1728,6 @@
         if (monIdx >= 0 && monIdx < 12) return `${BULAN_ID[monIdx]} ${year}`;
       }
 
-      // Tangkap pola: "Januari 2027" atau "January 1 2027"
       const indoMonthYearMatch = clean.match(/^([A-Za-z]+)(?:\s+\d{1,2})?\s+(\d{4})$/i);
       if (indoMonthYearMatch) {
         const rawMonth = indoMonthYearMatch[1].toLowerCase();
@@ -1649,7 +1769,6 @@
       if (!rawBulanKas) return '-';
       const str = String(rawBulanKas).trim();
 
-      // Jika berisi beberapa timestamp Date lengkap yang digabung koma, pisahkan per entri tanggal
       if (/\b(?:GMT|UTC|\(Western Indonesia Time\)|\(WIB\))\b/i.test(str) && str.includes(',')) {
         const parts = str
           .split(/\b(?:GMT[+-]\d{2,4}|UTC[+-]\d{2,4}|\([^)]*\))\s*,?\s*/gi)
@@ -2087,8 +2206,7 @@
 
       return false;
     }
-
-    function isSetorType(jenis) {
+      function isSetorType(jenis) {
       return String(jenis || '').toUpperCase().includes('SETOR');
     }
 
@@ -2103,6 +2221,38 @@
       if (u.includes('KAS') || u.includes('SYAHRIAH')) return 'BAYAR SYAHRIAH';
       if (u.includes('TARIK')) return 'TARIK TUNAI';
       return jenis || 'TRANSAKSI';
+    }
+
+    // --- POP-UP PRATINJAU BUKTI TRANSFER ---
+    function openBuktiModal(url, nama, keterangan) {
+      const modal = document.getElementById('buktiModal');
+      const img = document.getElementById('buktiPreviewImg');
+      const fallback = document.getElementById('buktiFallbackBox');
+      const origLink = document.getElementById('buktiOriginalLink');
+
+      document.getElementById('buktiModalTitle').innerHTML = `<i class="fa-solid fa-image"></i> Bukti Transfer - ${nama || 'Santri'}`;
+      document.getElementById('buktiModalSub').textContent = keterangan || 'Pratinjau gambar lampiran';
+      origLink.href = url;
+
+      img.classList.remove('hidden');
+      fallback.classList.add('hidden');
+      img.onload = () => {
+        img.classList.remove('hidden');
+        fallback.classList.add('hidden');
+      };
+      img.onerror = () => {
+        img.classList.add('hidden');
+        fallback.classList.remove('hidden');
+      };
+      img.src = normalizePhotoUrl(url);
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeBuktiModal() {
+      const modal = document.getElementById('buktiModal');
+      modal.classList.add('hidden');
+      document.getElementById('buktiPreviewImg').src = '';
     }
 
     function openStrukModal(trx) {
@@ -2307,18 +2457,38 @@
         return;
       }
 
-      el.innerHTML = pendingList.map(item => `
-        <div class="list-row">
-          <div>
-            <div class="row-title">${item.nama || '-'} (${item.nis || '-'}) • ${formatRp(item.nominal)}</div>
-            <div class="row-sub">${item.metode || '-'} • ${formatTanggalLengkap(item.waktu)} ${formatJamKurung(item.waktu)}${item.catatan ? ' • ' + item.catatan : ''}</div>
+      el.innerHTML = pendingList.map((item, idx) => {
+        const linkBukti = String(item.link_bukti || item.bukti_url || '').trim();
+        return `
+          <div class="list-row">
+            <div style="min-width:0;">
+              <div class="row-title">${item.nama || '-'} (${item.nis || '-'}) • ${formatRp(item.nominal)}</div>
+              <div class="row-sub">${item.metode || '-'} • ${formatTanggalLengkap(item.waktu)} ${formatJamKurung(item.waktu)}${item.catatan ? ' • ' + item.catatan : ''}</div>
+              ${linkBukti ? `
+                <div style="margin-top:6px;">
+                  <button type="button" class="btn-mini btn-bukti" data-bukti-idx="${idx}">
+                    <i class="fa-solid fa-image"></i> Lihat Bukti Transfer
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+            <div style="display:flex; flex-direction:column; gap:5px; flex-shrink:0;">
+              <button type="button" class="btn-mini btn-approve" data-topup-id="${item.id_topup}" data-keputusan="KONFIRMASI">Konfirmasi</button>
+              <button type="button" class="btn-mini btn-reject" data-topup-id="${item.id_topup}" data-keputusan="BATALKAN">Batalkan</button>
+            </div>
           </div>
-          <div style="display:flex; gap:6px; flex-shrink:0;">
-            <button type="button" class="btn-mini btn-approve" data-topup-id="${item.id_topup}" data-keputusan="KONFIRMASI">Konfirmasi</button>
-            <button type="button" class="btn-mini btn-reject" data-topup-id="${item.id_topup}" data-keputusan="BATALKAN">Batalkan</button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
+
+      el.querySelectorAll('[data-bukti-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = pendingList[Number(btn.dataset.buktiIdx)];
+          if (!item) return;
+          const linkBukti = String(item.link_bukti || item.bukti_url || '').trim();
+          const ket = `${item.id_topup || ''} • ${item.metode || 'Transfer'} (${formatRp(item.nominal)})`;
+          openBuktiModal(linkBukti, `${item.nama || '-'} (${item.nis || '-'})`, ket);
+        });
+      });
 
       el.querySelectorAll('[data-topup-id]').forEach(btn => {
         btn.addEventListener('click', () => handleKeputusanTopup(btn.dataset.topupId, btn.dataset.keputusan));
@@ -2714,6 +2884,12 @@
       }
     });
 
+    document.getElementById('btnCloseBuktiModal').addEventListener('click', closeBuktiModal);
+    document.getElementById('btnCloseBuktiFoot').addEventListener('click', closeBuktiModal);
+    document.getElementById('buktiModal').addEventListener('click', (e) => {
+      if (e.target.id === 'buktiModal') closeBuktiModal();
+    });
+
     document.getElementById('btnClosePinModal').addEventListener('click', closePinModal);
     document.getElementById('btnCancelPin').addEventListener('click', closePinModal);
     document.getElementById('pinModal').addEventListener('click', (e) => {
@@ -2728,6 +2904,7 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        if (!document.getElementById('buktiModal').classList.contains('hidden')) closeBuktiModal();
         if (!document.getElementById('pinModal').classList.contains('hidden')) closePinModal();
         if (!document.getElementById('strukModal').classList.contains('hidden')) closeStrukModal();
       }
