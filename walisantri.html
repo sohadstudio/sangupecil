@@ -1806,7 +1806,19 @@
       november: 11, nov: 11,
       desember: 12, des: 12
     };
+    function formatTanggalPendek(rawStr) {
+      const teks = String(rawStr || '').trim();
+      if (!teks || teks === '-') return '-';
 
+      return teks.replace(
+        /(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/g,
+        (match, tgl, namaBulan, thn) => {
+          const blnAngka = BULAN_MAP[String(namaBulan).toLowerCase()];
+          if (!blnAngka) return match;
+          return `${Number(tgl)}/${blnAngka}/${thn}`;
+        }
+      );
+    }
     function readWaliSession() {
       try {
         const rawLocal = localStorage.getItem(WALI_SESSION_KEY);
@@ -3207,7 +3219,7 @@
                 <span class="pill ${isLunas ? 'ok' : 'warn'}">${isLunas ? 'Lunas' : 'Belum Dibayar'}</span>
               </div>
               ${isLunas
-                ? `<div class="row-sub" style="margin-top:4px;">${k.tanggal_bayar || '-'}</div>
+                ? `<div class="row-sub" style="margin-top:4px;">${formatTanggalPendek(k.tanggal_bayar)}</div>
                    <div class="row-sub" style="margin-top:2px;">Metode: <strong style="color:#334155;">${metodeText}</strong></div>`
                 : `<div class="row-sub" style="margin-top:4px;">Belum dibayar</div>`}
             </div>
