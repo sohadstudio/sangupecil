@@ -760,8 +760,11 @@
     }
 
     .row-right {
-      text-align: right;
-      white-space: nowrap;
+     display: flex;
+     flex-direction: column;
+     align-items: flex-end;
+     white-space: normal;
+     flex-shrink: 0;
     }
 
     .kas-status-actions {
@@ -3206,16 +3209,20 @@
                 : `<div class="row-sub">Belum dibayar</div>`}
             </div>
             <div class="row-right">
-              <div class="kas-nominal-row">
-                <span style="font-size:13px; font-weight:800;">${formatRp(k.nominal)}</span>
-                <span class="pill ${isLunas ? 'ok' : 'warn'}">${isLunas ? 'Lunas' : 'Belum'}</span>
-              </div>
-              <div class="kas-status-actions">
-                ${isLunas
-                  ? `<button type="button" class="btn-bukti-kas" data-bukti-kas-index="${idx}"><i class="fa-solid fa-receipt"></i> Bukti Bayar</button>
-                     <button type="button" class="btn-kwitansi-kas" data-kwitansi-kas-index="${idx}"><i class="fa-solid fa-file-invoice"></i> Kwitansi</button>`
-                  : `<button type="button" class="btn-bayar-kas" data-kas-index="${idx}"><i class="fa-solid fa-wallet"></i> Bayar</button>`}
-              </div>
+              ${isLunas
+                ? `<div class="kas-nominal-row">
+                     <span style="font-size:13px; font-weight:800;">${formatRp(k.nominal)}</span>
+                     <span class="pill ok">Lunas</span>
+                   </div>
+                   <div class="kas-status-actions">
+                     <button type="button" class="btn-bukti-kas" data-bukti-kas-index="${idx}"><i class="fa-solid fa-receipt"></i> Bukti Bayar</button>
+                     <button type="button" class="btn-kwitansi-kas" data-kwitansi-kas-index="${idx}"><i class="fa-solid fa-file-invoice"></i> Kwitansi</button>
+                   </div>`
+                : `<div class="kas-nominal-row">
+                     <span style="font-size:13px; font-weight:800;">${formatRp(k.nominal)}</span>
+                     <span class="pill warn">Belum</span>
+                     <button type="button" class="btn-bayar-kas" data-kas-index="${idx}"><i class="fa-solid fa-wallet"></i> Bayar</button>
+                   </div>`}
             </div>
           </div>
         `;
