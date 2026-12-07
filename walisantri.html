@@ -285,6 +285,7 @@
       color: var(--green-dark);
       border: 1px solid var(--green-border);
     }
+
     /* ================= INFO PEMBAYARAN & QRIS DINAMIS ================= */
     .payment-info-card {
       margin-top: 10px;
@@ -1480,9 +1481,24 @@
           <div id="kasQrisContainer" style="margin-top:10px;"></div>
         </div>
 
-        <div id="kasCatatanGroup" class="f-group">
-          <label class="f-label" for="kasCatatanBayar">Catatan / Link Bukti Transfer (Opsional)</label>
-          <input id="kasCatatanBayar" class="f-input" type="text" placeholder="Contoh: Pembayaran syahriah / link bukti" />
+        <!-- UNGGAH BUKTI TRANSFER SYAHRIAH (HANYA TAMPIL UNTUK SEABANK, DANA, QRIS) -->
+        <div id="kasBuktiGroup" class="f-group hidden">
+          <label class="f-label" for="kasBuktiFile">Unggah Bukti Transfer / Screenshot *</label>
+          <div id="kasUploadDropzone" class="upload-dropzone">
+            <input id="kasBuktiFile" type="file" accept="image/*" />
+            <div class="upload-icon-circle">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+            </div>
+            <div class="upload-title">Ketuk untuk pilih foto bukti transfer</div>
+            <div class="upload-sub">Format JPG, PNG, WEBP • Otomatis dikompres agar cepat</div>
+          </div>
+
+          <div id="kasBuktiPreviewBox" class="bukti-preview-box hidden">
+            <img id="kasBuktiPreviewImg" src="" alt="Preview Bukti Transfer Syahriah" />
+            <button type="button" id="btnHapusKasBukti" class="btn-hapus-bukti">
+              <i class="fa-solid fa-trash-can"></i> Hapus / Ganti Foto
+            </button>
+          </div>
         </div>
 
         <button id="btnProsesBayarKas" type="submit" class="btn-primary">
@@ -1561,6 +1577,7 @@
     let riwayatFilter = 'ALL';
     let selectedKasItem = null;
     let compressedBuktiBase64 = '';
+    let compressedKasBuktiBase64 = '';
     let waliState = {
       santri: null,
       riwayat: [],
@@ -2022,16 +2039,16 @@
       var metode = document.getElementById('kasMetodeBayar').value;
       var isPotongSaldo = (metode === 'Potong Saldo Sangu Pecil');
 
-      var catatanGroup = document.getElementById('kasCatatanGroup');
+      var buktiGroup = document.getElementById('kasBuktiGroup');
       var waHint = document.getElementById('kasWaHint');
       var waBtn = document.getElementById('btnWaKasPengurus');
 
-      if (catatanGroup) catatanGroup.classList.toggle('hidden', isPotongSaldo);
+      if (buktiGroup) buktiGroup.classList.toggle('hidden', isPotongSaldo);
       if (waHint) waHint.classList.toggle('hidden', isPotongSaldo);
       if (waBtn) waBtn.classList.toggle('hidden', isPotongSaldo);
 
       if (isPotongSaldo) {
-        document.getElementById('kasCatatanBayar').value = '';
+        resetKasBuktiUploadUI();
       }
 
       renderPaymentMethodDetail({
@@ -2056,7 +2073,7 @@
     document.getElementById('kasMetodeBayar').addEventListener('change', updateKasPaymentUI);
 
     /* =====================================================================
-       HANDLER INPUT & PREVIEW UPLOAD BUKTI TRANSFER
+       HANDLER INPUT & PREVIEW UPLOAD BUKTI TRANSFER (SETOR TUNAI)
     ===================================================================== */
     const inputBuktiFile = document.getElementById('topupBuktiFile');
     const uploadDropzone = document.getElementById('uploadDropzone');
@@ -2094,6 +2111,47 @@
 
     btnHapusBukti.addEventListener('click', () => {
       resetBuktiUploadUI();
+    });
+
+    /* =====================================================================
+       HANDLER INPUT & PREVIEW UPLOAD BUKTI TRANSFER (SYAHRIAH)
+    ===================================================================== */
+    const inputKasBuktiFile = document.getElementById('kasBuktiFile');
+    const kasUploadDropzone = document.getElementById('kasUploadDropzone');
+    const kasBuktiPreviewBox = document.getElementById('kasBuktiPreviewBox');
+    const kasBuktiPreviewImg = document.getElementById('kasBuktiPreviewImg');
+    const btnHapusKasBukti = document.getElementById('btnHapusKasBukti');
+
+    function resetKasBuktiUploadUI() {
+      compressedKasBuktiBase64 = '';
+      if (inputKasBuktiFile) inputKasBuktiFile.value = '';
+      if (kasBuktiPreviewImg) kasBuktiPreviewImg.src = '';
+      if (kasBuktiPreviewBox) kasBuktiPreviewBox.classList.add('hidden');
+      if (kasUploadDropzone) kasUploadDropzone.classList.remove('hidden');
+    }
+
+    inputKasBuktiFile.addEventListener('change', async (e) => {
+      hideAlert('kasBayarAlert');
+      const file = e.target.files && e.target.files[0];
+      if (!file) {
+        resetKasBuktiUploadUI();
+        return;
+      }
+
+      try {
+        const base64DataUrl = await compressImageFile(file, 900, 0.72);
+        compressedKasBuktiBase64 = base64DataUrl;
+        kasBuktiPreviewImg.src = base64DataUrl;
+        kasUploadDropzone.classList.add('hidden');
+        kasBuktiPreviewBox.classList.remove('hidden');
+      } catch (err) {
+        resetKasBuktiUploadUI();
+        showAlert('kasBayarAlert', err.message || 'Gagal memproses gambar bukti transfer.', 'err');
+      }
+    });
+
+    btnHapusKasBukti.addEventListener('click', () => {
+      resetKasBuktiUploadUI();
     });
 
     /* =====================================================================
@@ -2590,7 +2648,7 @@
       }).join('');
     }
 
-    // ================= SYAHRIAH BULANAN DENGAN MODAL BAYAR + QRIS DINAMIS (TANPA BIAYA ADMIN) =================
+    // ================= SYAHRIAH BULANAN DENGAN MODAL BAYAR + QRIS DINAMIS + UPLOAD BUKTI =================
     function renderKasList() {
       const el = document.getElementById('listKasWali');
       const list = waliState.kas_bulanan || [];
@@ -2630,9 +2688,9 @@
           if (!item) return;
           selectedKasItem = item;
           hideAlert('kasBayarAlert');
+          resetKasBuktiUploadUI();
           document.getElementById('kasModalPeriode').textContent = `${item.bulan || '-'} ${item.tahun || '2026'}`;
           document.getElementById('kasModalNominal').textContent = formatRp(item.nominal);
-          document.getElementById('kasCatatanBayar').value = '';
           updateKasPaymentUI();
           openModal('modalBayarKas');
         });
@@ -2645,18 +2703,25 @@
       hideAlert('kasBayarAlert');
 
       const metode = document.getElementById('kasMetodeBayar').value;
-      const catatan = document.getElementById('kasCatatanBayar').value.trim();
+      const isPotongSaldo = (metode === 'Potong Saldo Sangu Pecil');
       const nominalKas = Number(selectedKasItem.nominal || 0);
       const saldoSaatIni = Number((waliState.santri && waliState.santri.saldo) || 0);
 
-      if (metode === 'Potong Saldo Sangu Pecil' && saldoSaatIni < nominalKas) {
+      if (isPotongSaldo && saldoSaatIni < nominalKas) {
         showAlert('kasBayarAlert', `Saldo Sangu Pecil (${formatRp(saldoSaatIni)}) tidak mencukupi untuk membayar syahriah sebesar ${formatRp(nominalKas)}.`, 'err');
+        return;
+      }
+
+      if (!isPotongSaldo && !compressedKasBuktiBase64) {
+        showAlert('kasBayarAlert', 'Silakan unggah foto bukti transfer terlebih dahulu.', 'err');
         return;
       }
 
       const btn = document.getElementById('btnProsesBayarKas');
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memproses...';
+      btn.innerHTML = isPotongSaldo
+        ? '<i class="fa-solid fa-spinner fa-spin"></i> Memproses...'
+        : '<i class="fa-solid fa-spinner fa-spin"></i> Mengunggah Bukti & Memproses...';
 
       try {
         const res = await fetch(SCRIPT_URL, {
@@ -2671,7 +2736,7 @@
             tahun: selectedKasItem.tahun || '2026',
             nominal: nominalKas,
             metode,
-            catatan
+            bukti_base64: isPotongSaldo ? '' : compressedKasBuktiBase64
           })
         });
         const json = await res.json();
@@ -2680,6 +2745,7 @@
         }
 
         showAlert('kasBayarAlert', json.message || 'Pembayaran syahriah berhasil dikirim!', 'ok');
+        resetKasBuktiUploadUI();
         await fetchWaliAccount();
         setTimeout(() => closeModal('modalBayarKas'), 1000);
       } catch (err) {
@@ -2694,7 +2760,6 @@
       const s = waliState.santri || currentSession || {};
       const item = selectedKasItem || {};
       const metode = document.getElementById('kasMetodeBayar').value;
-      const catatan = document.getElementById('kasCatatanBayar').value.trim();
 
       const lines = [
         `Assalamu'alaikum Pengurus Pondok,`,
@@ -2704,7 +2769,6 @@
         `• Bulan / Tahun: ${item.bulan || '-'} ${item.tahun || '2026'}`,
         `• Nominal: ${formatRp(item.nominal || 0)}`,
         `• Metode: ${metode}`,
-        catatan ? `• Catatan / Bukti: ${catatan}` : null,
         `Mohon bantuannya untuk verifikasi. Terima kasih.`
       ].filter(Boolean);
 
