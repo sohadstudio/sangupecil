@@ -2757,7 +2757,9 @@
 
     function renderTopupList() {
       const el = document.getElementById('listTopupWali');
-      const list = waliState.topup || [];
+      const list = (waliState.topup || []).filter(tp =>
+  !/\[(?:BAYAR\s+SYAHRIAH|BAYAR\s+KAS|SYAHRIAH)/i.test(String(tp.catatan || ''))
+);
 
       if (!list.length) {
         el.innerHTML = '<p class="row-sub">Belum ada riwayat pengajuan setor tunai.</p>';
