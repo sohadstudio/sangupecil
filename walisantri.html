@@ -786,6 +786,32 @@
       background: var(--green-dark);
     }
 
+    .btn-bukti-kas {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-bukti-kas:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .btn-bukti-kas i {
+      color: var(--green-main);
+    }
+
     .btn-lihat-bukti {
       display: inline-flex;
       align-items: center;
@@ -924,7 +950,7 @@
       word-break: break-word;
     }
 
-    /* ================= MODAL PENGATURAN & BAYAR SYAHRIAH ================= */
+    /* ================= MODAL PENGATURAN, BAYAR & BUKTI SYAHRIAH ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1001,6 +1027,71 @@
       font-weight: 600;
       margin-bottom: 14px;
       line-height: 1.45;
+    }
+
+    /* STRUK / KWITANSI DIGITAL SYAHRIAH */
+    .receipt-box {
+      background: #ffffff;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      margin: 6px 0 14px;
+    }
+
+    .receipt-head {
+      text-align: center;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #e2e8f0;
+      margin-bottom: 12px;
+    }
+
+    .receipt-badge-lunas {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 12px;
+      padding: 5px 0;
+    }
+
+    .receipt-row span:first-child {
+      color: #64748b;
+    }
+
+    .receipt-row span:last-child {
+      color: #0f172a;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .receipt-img-wrap {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #e2e8f0;
+      text-align: center;
+    }
+
+    .receipt-img-wrap img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
     }
 
     /* ================= BOTTOM NAVIGATION ================= */
@@ -1513,6 +1604,63 @@
 
         <div id="kasBayarAlert" class="alert-box hidden"></div>
       </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL BUKTI BAYAR SYAHRIAH ================= -->
+  <div id="modalBuktiKas" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title"><i class="fa-solid fa-receipt" style="color:var(--green-main);"></i> Bukti Bayar Syahriah</span>
+        <button type="button" class="modal-close" data-close-modal="modalBuktiKas"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="receipt-box">
+        <div class="receipt-head">
+          <div class="receipt-badge-lunas"><i class="fa-solid fa-circle-check"></i> PEMBAYARAN LUNAS</div>
+          <div style="font-size:14px; font-weight:800; color:#0f172a;">Sangu Pecil • PPS. NU Raden Keunyeup</div>
+          <div id="buktiKasIdTrx" style="font-size:11px; color:#64748b; margin-top:2px;">ID: -</div>
+        </div>
+
+        <div class="receipt-row">
+          <span>Nama Santri</span>
+          <span id="buktiKasNama">-</span>
+        </div>
+        <div class="receipt-row">
+          <span>NIS</span>
+          <span id="buktiKasNis">-</span>
+        </div>
+        <div class="receipt-row">
+          <span>Periode Syahriah</span>
+          <span id="buktiKasPeriode">-</span>
+        </div>
+        <div class="receipt-row">
+          <span>Nominal Bayar</span>
+          <span id="buktiKasNominal" style="color:var(--green-main); font-size:13.5px;">Rp 0</span>
+        </div>
+        <div class="receipt-row">
+          <span>Metode Pembayaran</span>
+          <span id="buktiKasMetode">-</span>
+        </div>
+        <div class="receipt-row">
+          <span>Waktu Lunas</span>
+          <span id="buktiKasTanggal">-</span>
+        </div>
+
+        <div id="buktiKasFotoWrap" class="receipt-img-wrap hidden">
+          <div style="font-size:11.5px; font-weight:700; color:#334155; margin-bottom:8px;">Foto Bukti Transfer:</div>
+          <img id="buktiKasFotoImg" src="" alt="Bukti Transfer Syahriah" />
+          <div style="margin-top:8px;">
+            <a id="buktiKasDriveLink" href="#" target="_blank" rel="noopener" class="btn-lihat-bukti">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Gambar Penuh di Drive
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" data-close-modal="modalBuktiKas">
+        Tutup Bukti Bayar
+      </button>
     </div>
   </div>
     <script>
@@ -2648,7 +2796,7 @@
       }).join('');
     }
 
-    // ================= SYAHRIAH BULANAN DENGAN MODAL BAYAR + QRIS DINAMIS + UPLOAD BUKTI =================
+    // ================= SYAHRIAH BULANAN: METODE BAYAR & TOMBOL BUKTI BAYAR =================
     function renderKasList() {
       const el = document.getElementById('listKasWali');
       const list = waliState.kas_bulanan || [];
@@ -2662,20 +2810,23 @@
 
       el.innerHTML = list.map((k, idx) => {
         const isLunas = String(k.status || '').toLowerCase() === 'lunas';
+        const metodeText = k.metode_bayar || (k.bukti_url ? 'Transfer / E-Wallet' : 'Potong Saldo Sangu Pecil');
         return `
           <div class="list-row">
             <div>
               <div class="row-title">${k.bulan || '-'} ${k.tahun || '2026'}</div>
-              <div class="row-sub">
-                ${isLunas ? `Dibayar: ${k.tanggal_bayar || '-'}` : 'Belum dibayar'}
-                ${k.bukti_url ? ` • <a href="${k.bukti_url}" target="_blank" rel="noopener" style="color:var(--green-main); font-weight:700;">Lihat Bukti</a>` : ''}
-              </div>
+              ${isLunas
+                ? `<div class="row-sub">Dibayar: ${k.tanggal_bayar || '-'}</div>
+                   <div class="row-sub" style="margin-top:2px;">Dibayar via: <strong style="color:#334155;">${metodeText}</strong></div>`
+                : `<div class="row-sub">Belum dibayar</div>`}
             </div>
             <div class="row-right">
               <div style="font-size:13px; font-weight:800;">${formatRp(k.nominal)}</div>
               <div class="kas-status-actions">
                 <span class="pill ${isLunas ? 'ok' : 'warn'}">${isLunas ? 'Lunas' : 'Belum'}</span>
-                ${!isLunas ? `<button type="button" class="btn-bayar-kas" data-kas-index="${idx}"><i class="fa-solid fa-wallet"></i> Bayar</button>` : ''}
+                ${isLunas
+                  ? `<button type="button" class="btn-bukti-kas" data-bukti-kas-index="${idx}"><i class="fa-solid fa-receipt"></i> Bukti Bayar</button>`
+                  : `<button type="button" class="btn-bayar-kas" data-kas-index="${idx}"><i class="fa-solid fa-wallet"></i> Bayar</button>`}
               </div>
             </div>
           </div>
@@ -2693,6 +2844,38 @@
           document.getElementById('kasModalNominal').textContent = formatRp(item.nominal);
           updateKasPaymentUI();
           openModal('modalBayarKas');
+        });
+      });
+
+      el.querySelectorAll('.btn-bukti-kas').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = list[Number(btn.dataset.buktiKasIndex)];
+          if (!item) return;
+          const s = waliState.santri || currentSession || {};
+
+          document.getElementById('buktiKasIdTrx').textContent = item.id_trx ? `ID Transaksi: ${item.id_trx}` : 'Tercatat Lunas di Sistem';
+          document.getElementById('buktiKasNama').textContent = s.nama || '-';
+          document.getElementById('buktiKasNis').textContent = s.nis || '-';
+          document.getElementById('buktiKasPeriode').textContent = `${item.bulan || '-'} ${item.tahun || '2026'}`;
+          document.getElementById('buktiKasNominal').textContent = formatRp(item.nominal);
+          document.getElementById('buktiKasMetode').textContent = item.metode_bayar || (item.bukti_url ? 'Transfer / E-Wallet' : 'Potong Saldo Sangu Pecil');
+          document.getElementById('buktiKasTanggal').textContent = item.tanggal_bayar || '-';
+
+          const fotoWrap = document.getElementById('buktiKasFotoWrap');
+          const fotoImg = document.getElementById('buktiKasFotoImg');
+          const driveLink = document.getElementById('buktiKasDriveLink');
+
+          if (item.bukti_url) {
+            fotoImg.src = normalizePhotoUrl(item.bukti_url);
+            driveLink.href = item.bukti_url;
+            fotoWrap.classList.remove('hidden');
+          } else {
+            fotoImg.src = '';
+            driveLink.href = '#';
+            fotoWrap.classList.add('hidden');
+          }
+
+          openModal('modalBuktiKas');
         });
       });
     }
