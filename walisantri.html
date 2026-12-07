@@ -3204,8 +3204,8 @@
             <div>
               <div class="row-title">${k.bulan || '-'} ${k.tahun || '2026'}</div>
               ${isLunas
-                ? `<div class="row-sub">Dibayar: ${k.tanggal_bayar || '-'}</div>
-                   <div class="row-sub" style="margin-top:2px;">Dibayar via: <strong style="color:#334155;">${metodeText}</strong></div>`
+                ? `<div class="row-sub">${k.tanggal_bayar || '-'}</div>
+                   <div class="row-sub" style="margin-top:2px;">Metode: <strong style="color:#334155;">${metodeText}</strong></div>`
                 : `<div class="row-sub">Belum dibayar</div>`}
             </div>
             <div class="row-right">
