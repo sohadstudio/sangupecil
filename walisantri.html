@@ -3189,7 +3189,48 @@
       }).join('');
     }
 
-    // ================= SYAHRIAH BULANAN: METODE BAYAR, BUKTI BAYAR & KWITANSI =================
+ // ================= SYAHRIAH BULANAN: METODE BAYAR, BUKTI BAYAR & KWITANSI =================
+    function getAngkaBulanSyahriah(rawBulan) {
+      if (typeof rawBulan === 'number' && rawBulan >= 1 && rawBulan <= 12) return rawBulan;
+      const clean = String(rawBulan || '').trim().toLowerCase();
+      if (/^(1[0-2]|0?[1-9])$/.test(clean)) return Number(clean);
+
+      const petaBulan = {
+        januari: 1, jan: 1,
+        februari: 2, feb: 2,
+        maret: 3, mar: 3,
+        april: 4, apr: 4,
+        mei: 5, may: 5,
+        juni: 6, jun: 6,
+        juli: 7, jul: 7,
+        agustus: 8, agu: 8, ags: 8, aug: 8,
+        september: 9, sep: 9, sept: 9,
+        oktober: 10, okt: 10, oct: 10,
+        november: 11, nov: 11,
+        desember: 12, des: 12, dec: 12
+      };
+
+      if (petaBulan[clean]) return petaBulan[clean];
+      for (const [nama, angka] of Object.entries(petaBulan)) {
+        if (clean.startsWith(nama)) return angka;
+      }
+      return 0;
+    }
+
+    function bolehBayarPeriodeSyahriah(item) {
+      const sekarang = new Date();
+      const tahunIni = sekarang.getFullYear();
+      const bulanIni = sekarang.getMonth() + 1;
+
+      const tahunTagihan = Number(item && item.tahun ? item.tahun : tahunIni);
+      const bulanTagihan = getAngkaBulanSyahriah(item && item.bulan);
+
+      if (tahunTagihan < tahunIni) return true;
+      if (tahunTagihan > tahunIni) return false;
+      if (!bulanTagihan) return true;
+      return bulanTagihan <= bulanIni;
+    }
+
     function renderKasList() {
       const el = document.getElementById('listKasWali');
       const list = waliState.kas_bulanan || [];
@@ -3203,13 +3244,29 @@
 
       el.innerHTML = list.map((k, idx) => {
         const isLunas = String(k.status || '').toLowerCase() === 'lunas';
+        const bisaBayar = !isLunas && bolehBayarPeriodeSyahriah(k);
         const metodeText = k.metode_bayar || (k.bukti_url ? 'Transfer / E-Wallet' : 'Potong Saldo Sangu Pecil');
+
+        const badgeHtml = isLunas
+          ? `<span class="pill ok">Lunas</span>`
+          : (bisaBayar ? `<span class="pill warn">Belum Dibayar</span>` : '');
+
+        const aksiKananHtml = isLunas
+          ? `<div class="kas-status-actions" style="margin-top:0;">
+               <button type="button" class="btn-bukti-kas" data-bukti-kas-index="${idx}"><i class="fa-solid fa-receipt"></i> Bukti Bayar</button>
+               <button type="button" class="btn-kwitansi-kas" data-kwitansi-kas-index="${idx}"><i class="fa-solid fa-file-invoice"></i> Kwitansi</button>
+             </div>`
+          : (bisaBayar
+              ? `<span style="font-size:13.5px; font-weight:800; color:#111827;">${formatRp(k.nominal)}</span>
+                 <button type="button" class="btn-bayar-kas" data-kas-index="${idx}" style="margin-top:6px;"><i class="fa-solid fa-wallet"></i> Bayar</button>`
+              : `<span style="font-size:13.5px; font-weight:700; color:#6b7280;">${formatRp(k.nominal)}</span>`);
+
         return `
           <div class="list-row">
             <div>
               <div class="kas-title-row">
                 <span class="row-title">${k.bulan || '-'} ${k.tahun || '2026'}</span>
-                <span class="pill ${isLunas ? 'ok' : 'warn'}">${isLunas ? 'Lunas' : 'Belum Dibayar'}</span>
+                ${badgeHtml}
               </div>
               ${isLunas
                 ? `<div class="row-sub" style="margin-top:4px;">${formatTanggalPendek(k.tanggal_bayar)}</div>
@@ -3217,13 +3274,7 @@
                 : ''}
             </div>
             <div class="row-right">
-              ${isLunas
-                ? `<div class="kas-status-actions" style="margin-top:0;">
-                     <button type="button" class="btn-bukti-kas" data-bukti-kas-index="${idx}"><i class="fa-solid fa-receipt"></i> Bukti Bayar</button>
-                     <button type="button" class="btn-kwitansi-kas" data-kwitansi-kas-index="${idx}"><i class="fa-solid fa-file-invoice"></i> Kwitansi</button>
-                   </div>`
-                : `<span style="font-size:13.5px; font-weight:800; color:#111827;">${formatRp(k.nominal)}</span>
-                   <button type="button" class="btn-bayar-kas" data-kas-index="${idx}" style="margin-top:6px;"><i class="fa-solid fa-wallet"></i> Bayar</button>`}
+              ${aksiKananHtml}
             </div>
           </div>
         `;
@@ -3232,7 +3283,7 @@
       el.querySelectorAll('.btn-bayar-kas').forEach(btn => {
         btn.addEventListener('click', () => {
           const item = list[Number(btn.dataset.kasIndex)];
-          if (!item) return;
+          if (!item || !bolehBayarPeriodeSyahriah(item)) return;
           selectedKasItem = item;
           hideAlert('kasBayarAlert');
           resetKasBuktiUploadUI();
