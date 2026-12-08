@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#146c49" />
+  <title>Sangu Pecil — Sistem Keuangan &amp; Kartu Cashless Santri Modern</title>
+  <meta name="description" content="Portofolio resmi aplikasi Sangu Pecil: manajemen uang saku santri, kartu cashless, kontrol limit harian, setoran wali, dan pembayaran syahriah terintegrasi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --green-header: #18724f;
+      --green-dark: #0b4630;
+      --green-card: #116244;
+      --green-main: #1b7a58;
+      --green-bright: #16a34a;
+      --green-soft: #eaf6f1;
+      --green-border: #bfe5d5;
+      --ink: #111827;
+      --muted: #4b5563;
+      --muted-light: #6b7280;
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --line: #e5e7eb;
+      --charcoal: #141414;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --shadow-sm: 0 4px 16px rgba(17, 24, 39, 0.04);
+      --shadow-md: 0 14px 34px rgba(11, 70, 48, 0.12);
+      --shadow-hero: 0 24px 54px rgba(8, 59, 39, 0.24);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: 'Geist Mono', monospace;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      height: 34px;
+      width: auto;
+      border-radius: 9px;
+      background: var(--green-main);
+      padding: 4px 8px;
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid var(--green-border);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--green-main);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--green-main);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(27, 122, 88, 0.24);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-dark);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--green-border);
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .btn-dark {
+      background: var(--charcoal);
+      color: #ffffff;
+    }
+
+    .btn-dark:hover {
+      background: #27272a;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      padding: 44px 0 56px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(27, 122, 88, 0.12), transparent 42%),
+        radial-gradient(circle at 10% 80%, rgba(37, 99, 235, 0.06), transparent 45%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.6vw, 48px);
+      font-weight: 800;
+      line-height: 1.13;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--green-main);
+    }
+
+    .hero-desc {
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 560px;
+    }
+
+    .metric-pill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-pill strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .metric-pill span {
+      font-size: 12px;
+      color: var(--muted-light);
+    }
+
+    /* ================= HERO INTERACTIVE PREVIEW CARD ================= */
+    .preview-shell {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: var(--shadow-hero);
+    }
+
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .role-tabs {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .role-tab {
+      border: none;
+      background: transparent;
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .role-tab.active {
+      background: var(--surface);
+      color: var(--green-dark);
+      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.08);
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green-bright);
+    }
+
+    .card-santri-demo {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(52, 211, 153, 0.22), transparent 45%),
+        linear-gradient(135deg, #167550 0%, #0d5036 60%, #083b27 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .demo-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .demo-label {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .demo-name {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .demo-balance {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+
+    .demo-chip-card {
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .demo-stats-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .demo-mini {
+      background: rgba(6, 48, 32, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 11px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+
+    .demo-mini small {
+      display: block;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .demo-mini strong {
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .demo-activity {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fafafa;
+    }
+
+    .demo-activity-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .demo-tx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-top: 1px solid #eceff3;
+      font-size: 12px;
+    }
+
+    .demo-tx-item:first-of-type {
+      border-top: none;
+    }
+
+    .badge-pos {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .badge-neg {
+      background: var(--red-soft);
+      color: var(--red);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .badge-info {
+      background: var(--blue-soft);
+      color: var(--blue);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links,
+      .nav-actions .btn-ghost {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-grid;
+        place-items: center;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .hero-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-tag {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="https://raw.githubusercontent.com/sohadstudio/asetsangupecil/main/sangupecilputih.png" alt="Logo Sangu Pecil" />
+        <span>Sangu Pecil</span>
+        <span class="brand-tag">Portofolio</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#fitur">Fitur Utama</a></li>
+        <li><a href="#modul">Modul Aplikasi</a></li>
+        <li><a href="#arsitektur">Arsitektur</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#kontak" class="btn btn-ghost">Demo Lembaga</a>
+        <a href="#kontak" class="btn btn-primary"><i class="fa-brands fa-whatsapp"></i> Hubungi Kami</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <i class="fa-solid fa-shield-halved"></i> Solusi Finansial &amp; Cashless Pondok Pesantren
+        </div>
+        <h1>Kelola Uang Saku &amp; Syahriah Santri <span>Lebih Transparan</span></h1>
+        <p class="hero-desc">
+          <strong>Sangu Pecil</strong> menghubungkan wali santri, kasir/petugas pondok, dan pengurus dalam satu ekosistem digital—lengkap dengan limit tarik harian otomatis, setoran bukti transfer, kwitansi instan, dan rekap database terstruktur.
+        </p>
+        <div class="hero-cta">
+          <a href="#modul" class="btn btn-primary">
+            <i class="fa-solid fa-layer-group"></i> Jelajahi Modul Aplikasi
+          </a>
+          <a href="#arsitektur" class="btn btn-ghost">
+            <i class="fa-solid fa-code-branch"></i> Lihat Arsitektur Sistem
+          </a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-pill">
+            <strong>4 Portal</strong>
+            <span>Login, Wali, Kasir &amp; Admin</span>
+          </div>
+          <div class="metric-pill">
+            <strong>Limit Otomatis</strong>
+            <span>Kontrol harian &amp; sisa limit</span>
+          </div>
+          <div class="metric-pill">
+            <strong>QRIS &amp; Bukti</strong>
+            <span>Transfer, e-wallet &amp; drive</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE MOCKUP -->
+      <div class="preview-shell">
+        <div class="preview-top">
+          <div class="role-tabs" role="tablist">
+            <button type="button" class="role-tab active" data-demo-role="wali">Portal Wali</button>
+            <button type="button" class="role-tab" data-demo-role="kasir">Kasir / POS</button>
+          </div>
+          <span class="live-badge"><span class="live-dot"></span> Interaktif</span>
+        </div>
+
+        <div class="card-santri-demo">
+          <div class="demo-row-top">
+            <div>
+              <div class="demo-label" id="demoSubLabel">Santri Terdaftar • NIS 2026014</div>
+              <div class="demo-name" id="demoNama">Ahmad Fauzan</div>
+              <div class="demo-balance" id="demoSaldo">Rp 425.000</div>
+            </div>
+            <span class="demo-chip-card" id="demoBadgeRole"><i class="fa-solid fa-credit-card"></i> Kartu Aktif</span>
+          </div>
+
+          <div class="demo-stats-3">
+            <div class="demo-mini">
+              <small id="demoStat1Label">Limit Harian</small>
+              <strong id="demoStat1Val">Rp 25.000</strong>
+            </div>
+            <div class="demo-mini">
+              <small id="demoStat2Label">Sisa Limit</small>
+              <strong id="demoStat2Val">Rp 15.000</strong>
+            </div>
+            <div class="demo-mini">
+              <small id="demoStat3Label">Syahriah</small>
+              <strong id="demoStat3Val">Rp 0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-activity">
+          <div class="demo-activity-head">
+            <span id="demoFeedTitle">Aktivitas Terbaru</span>
+            <span class="mono" style="color:var(--green-main); font-size:11px;">SYNC OK</span>
+          </div>
+          <div id="demoFeedList">
+            <div class="demo-tx-item">
+              <span><strong>Tarik Tunai</strong> • Koperasi</span>
+              <span class="badge-neg">-Rp 10.000</span>
+            </div>
+            <div class="demo-tx-item">
+              <span><strong>Setor Tunai</strong> • SeaBank</span>
+              <span class="badge-pos">+Rp 200.000</span>
+            </div>
+            <div class="demo-tx-item">
+              <span><strong>Syahriah</strong> • Desember</span>
+              <span class="badge-info">Lunas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= FITUR UTAMA ================= -->
+  <section class="section" id="fitur">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker"><i class="fa-solid fa-sparkles"></i> Keunggulan Sistem</span>
+        <h2 class="section-title">Dirancang untuk Keamanan, Transparansi, dan Kemudahan Operasional</h2>
+        <p class="section-subtitle">
+          Mengurangi risiko uang tunai berlebih di pondok sambil memberi ketenangan bagi wali santri serta pencatatan rapi bagi pengurus.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon ic-green"><i class="fa-solid fa-gauge-high"></i></div>
+          <h3>Kontrol Limit Harian &amp; Sisa Limit</h3>
+          <p>
+            Wali santri dapat mengatur batas penarikan harian dan memantau sisa limit berjalan secara langsung agar pengeluaran santri tetap terukur.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon ic-blue"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+          <h3>Setor Tunai &amp; Syahriah Terintegrasi</h3>
+          <p>
+            Mendukung transfer bank, e-wallet, QRIS dinamis dengan nominal otomatis, unggah bukti transfer, hingga cetak kwitansi digital syahriah.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon ic-amber"><i class="fa-solid fa-cash-register"></i></div>
+          <h3>Transaksi Kasir Cepat &amp; Tervalidasi</h3>
+          <p>
+            Petugas kasir memproses penarikan atau pembayaran santri dengan verifikasi saldo, batas limit harian, dan update saldo otomatis.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon ic-slate"><i class="fa-solid fa-database"></i></div>
+          <h3>Rekap Terpusat &amp; Berbasis Cloud</h3>
+          <p>
+            Data santri, mutasi saldo, status setor tunai, dan rekap bulanan tersimpan terstruktur dan dapat diakses lintas perangkat tanpa instalasi rumit.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MODUL APLIKASI ================= -->
+  <section class="section section-alt" id="modul">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker"><i class="fa-solid fa-cubes"></i> Ekosistem 4 Modul</span>
+        <h2 class="section-title">Alur Kerja Terpisah Sesuai Peran Pengguna</h2>
+        <p class="section-subtitle">
+          Setiap peran memiliki antarmuka yang fokus pada tugasnya sehingga navigasi lebih cepat, aman, dan minim kesalahan input.
+        </p>
+      </div>
+
+      <div class="module-grid">
+        <article class="module-card">
+          <div class="module-top">
+            <span class="module-code mono">01 / LOGIN.HTML</span>
+            <span class="pill-soft">Autentikasi</span>
+          </div>
+          <h3>Portal Masuk Santri &amp; Wali</h3>
+          <p>
+            Halaman gerbang masuk berbasis NIS dan PIN/token sesi dengan opsi penyimpanan sesi aman serta proteksi akses langsung ke dashboard.
+          </p>
+          <ul class="module-points">
+            <li><i class="fa-solid fa-check"></i> Validasi NIS &amp; PIN santri</li>
+            <li><i class="fa-solid fa-check"></i> Redirect otomatis saat sesi aktif</li>
+            <li><i class="fa-solid fa-check"></i> Tampilan responsif mobile-first</li>
+          </ul>
+        </article>
+
+        <article class="module-card featured">
+          <div class="module-top">
+            <span class="module-code mono">02 / WALISANTRI.HTML</span>
+            <span class="pill-green">Utama Wali</span>
+          </div>
+          <h3>Dashboard Wali Santri</h3>
+          <p>
+            Pusat kendali wali untuk memantau saldo, limit harian, sisa limit, riwayat transaksi, pengajuan setor tunai, dan status syahriah bulanan.
+          </p>
+          <ul class="module-points">
+            <li><i class="fa-solid fa-check"></i> Ubah limit harian &amp; PIN santri</li>
+            <li><i class="fa-solid fa-check"></i> Setor tunai + kompresi bukti transfer</li>
+            <li><i class="fa-solid fa-check"></i> Kwitansi syahriah PNG siap unduh</li>
+          </ul>
+        </article>
+
+        <article class="module-card">
+          <div class="module-top">
+            <span class="module-code mono">03 / TRANSAKSI.HTML</span>
+            <span class="pill-soft">Petugas / Kasir</span>
+          </div>
+          <h3>Loket Transaksi Santri</h3>
+          <p>
+            Antarmuka kasir untuk mencari data santri, mengecek saldo dan sisa limit, serta mencatat transaksi penarikan dengan nominal cepat.
+          </p>
+          <ul class="module-points">
+            <li><i class="fa-solid fa-check"></i> Pencarian santri instan</li>
+            <li><i class="fa-solid fa-check"></i> Nominal cepat menyesuaikan sisa limit</li>
+            <li><i class="fa-solid fa-check"></i> Pencatatan mutasi langsung</li>
+          </ul>
+        </article>
+
+        <article class="module-card">
+          <div class="module-top">
+            <span class="module-code mono">04 / ADMIN.HTML</span>
+            <span class="pill-soft">Pengurus &amp; Bendahara</span>
+          </div>
+          <h3>Panel Pengelola &amp; Verifikasi</h3>
+          <p>
+            Panel manajemen untuk verifikasi pengajuan setor tunai, pemantauan data santri (kamar, kelas sekolah, saldo), serta rekap keuangan.
+          </p>
+          <ul class="module-points">
+            <li><i class="fa-solid fa-check"></i> Persetujuan &amp; penolakan setor tunai</li>
+            <li><i class="fa-solid fa-check"></i> Pemisahan data kamar &amp; kelas sekolah</li>
+            <li><i class="fa-solid fa-check"></i> Monitoring tagihan syahriah</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-alt {
+      background: #ffffff;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(24px, 3.4vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    .ic-green { background: var(--green-soft); color: var(--green-dark); }
+    .ic-blue  { background: var(--blue-soft); color: var(--blue); }
+    .ic-amber { background: var(--amber-soft); color: var(--amber); }
+    .ic-slate { background: #f1f5f9; color: var(--charcoal); }
+
+    .feature-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .feature-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .module-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .module-card.featured {
+      background: linear-gradient(180deg, #f4fbf8 0%, #ffffff 100%);
+      border-color: var(--green-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .module-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .module-code {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted-light);
+    }
+
+    .pill-soft {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      color: var(--ink);
+    }
+
+    .pill-green {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .module-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .module-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .module-points {
+      list-style: none;
+      margin-top: auto;
+      padding-top: 6px;
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .module-points i {
+      color: var(--green-bright);
+      margin-right: 6px;
+    }
+
+    @media (max-width: 960px) {
+      .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .feature-grid,
+      .module-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <!-- ================= ARSITEKTUR SISTEM ================= -->
+  <section class="section" id="arsitektur">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker"><i class="fa-solid fa-diagram-project"></i> Arsitektur &amp; Alur Data</span>
+        <h2 class="section-title">Ringan, Terukur, dan Mudah Dikembangkan</h2>
+        <p class="section-subtitle">
+          Dibangun menggunakan teknologi web standar agar bisa diakses langsung lewat browser HP maupun desktop tanpa instalasi aplikasi berat.
+        </p>
+      </div>
+
+      <div class="arch-grid">
+        <div class="arch-box">
+          <div class="arch-step mono">LAYER 01</div>
+          <h3>Antarmuka Web Responsif</h3>
+          <p>
+            HTML5, CSS3, dan Vanilla JavaScript dengan tata letak adaptif untuk layar ponsel wali santri maupun tablet/komputer kasir.
+          </p>
+          <div class="arch-tags">
+            <span>HTML / CSS / JS</span>
+            <span>Mobile-First</span>
+          </div>
+        </div>
+
+        <div class="arch-box">
+          <div class="arch-step mono">LAYER 02</div>
+          <h3>API &amp; Logika Bisnis</h3>
+          <p>
+            Google Apps Script sebagai penghubung aman untuk validasi sesi/PIN, perhitungan limit harian, setoran, dan pembayaran syahriah.
+          </p>
+          <div class="arch-tags">
+            <span>Apps Script API</span>
+            <span>Aturan Limit</span>
+          </div>
+        </div>
+
+        <div class="arch-box">
+          <div class="arch-step mono">LAYER 03</div>
+          <h3>Basis Data &amp; Arsip Bukti</h3>
+          <p>
+            Google Sheets untuk rekap santri, kamar, kelas sekolah, dan mutasi, dipadukan dengan penyimpanan arsip bukti transfer yang tertata.
+          </p>
+          <div class="arch-tags">
+            <span>Google Sheets</span>
+            <span>Arsip Bukti</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ INTERAKTIF ================= -->
+  <section class="section section-alt" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker"><i class="fa-solid fa-circle-question"></i> Pertanyaan Umum</span>
+        <h2 class="section-title">Hal yang Paling Sering Ditanyakan Lembaga &amp; Wali</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-q">
+            <span>Apakah aplikasi perlu diinstal di HP wali santri atau kasir?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-a">
+            Tidak perlu instalasi rumit. Pengguna cukup membuka tautan web melalui browser di HP atau komputer, atau menyimpannya ke layar utama (Home Screen) agar terasa seperti aplikasi native.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Bagaimana limit tarik harian bekerja?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-a">
+            Wali santri menentukan batas limit harian pada akun anak. Sistem memantau penarikan yang sudah dilakukan sehingga kasir maupun wali dapat melihat sisa limit berjalan secara jelas.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Apakah alur setor tunai dan pembayaran syahriah bisa disesuaikan dengan pondok?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-a">
+            Bisa. Metode pembayaran (seperti transfer bank, e-wallet, QRIS dinamis, atau potong saldo), nominal admin, serta format kwitansi dapat disesuaikan dengan kebijakan masing-masing lembaga.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA & KONTAK ================= -->
+  <section class="section" id="kontak">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <span class="cta-badge"><i class="fa-solid fa-rocket"></i> Implementasi &amp; Kustomisasi</span>
+          <h2>Siap Menerapkan Sangu Pecil di Pesantren atau Lembaga Anda?</h2>
+          <p>
+            Diskusikan kebutuhan alur kasir, setoran wali, tagihan syahriah, maupun kustomisasi tampilan sesuai sistem lembaga Anda.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a href="https://wa.me/6285111311421?text=Assalamu%27alaikum%2C%20saya%20tertarik%20mengetahui%20detail%20aplikasi%20Sangu%20Pecil." target="_blank" rel="noopener" class="btn btn-cta-light">
+            <i class="fa-brands fa-whatsapp"></i> Konsultasi via WhatsApp
+          </a>
+          <a href="#top" class="btn btn-cta-outline">
+            <i class="fa-solid fa-arrow-up"></i> Kembali ke Atas
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .arch-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .arch-step {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green-main);
+      background: var(--green-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .arch-box h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .arch-box p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .arch-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .arch-tags span {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 16px 18px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .faq-q i {
+      color: var(--muted-light);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item.open .faq-q i {
+      transform: rotate(180deg);
+      color: var(--green-main);
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    .cta-banner {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(52, 211, 153, 0.22), transparent 45%),
+        linear-gradient(135deg, #167550 0%, #0d5036 60%, #083b27 100%);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 36px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow-hero);
+    }
+
+    .cta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      margin-bottom: 10px;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      max-width: 580px;
+    }
+
+    .cta-banner p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 540px;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-cta-light {
+      background: #ffffff;
+      color: var(--green-dark);
+    }
+
+    .btn-cta-light:hover {
+      background: var(--green-soft);
+    }
+
+    .btn-cta-outline {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-cta-outline:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    @media (max-width: 900px) {
+      .arch-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px 22px;
+      }
+    }
+  </style>
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="https://raw.githubusercontent.com/sohadstudio/asetsangupecil/main/sangupecilputih.png" alt="Logo Sangu Pecil" />
+        <div>
+          <strong>Sangu Pecil</strong>
+          <p>Sistem Manajemen Keuangan &amp; Kartu Cashless Santri Modern</p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#fitur">Fitur</a>
+        <a href="#modul">Modul</a>
+        <a href="#arsitektur">Arsitektur</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+
+      <div class="footer-copy">
+        Dikembangkan oleh <strong>Sohad Studio</strong> &bull; &copy; 2026 Sangu Pecil
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MOBILE MENU DRAWER ================= -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-head">
+        <strong>Menu Navigasi</strong>
+        <button type="button" class="drawer-close" id="drawerClose" aria-label="Tutup menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <nav class="mobile-drawer-links">
+        <a href="#fitur">Fitur Utama</a>
+        <a href="#modul">Modul Aplikasi</a>
+        <a href="#arsitektur">Arsitektur Sistem</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontak" class="btn btn-primary" style="margin-top:8px;">
+          <i class="fa-brands fa-whatsapp"></i> Konsultasi Demo
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <style>
+    .footer {
+      background: var(--charcoal);
+      color: #e5e7eb;
+      padding: 36px 0 28px;
+      border-top: 1px solid #27272a;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-brand img {
+      height: 36px;
+      width: auto;
+      background: var(--green-main);
+      padding: 4px 8px;
+      border-radius: 9px;
+    }
+
+    .footer-brand strong {
+      display: block;
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .footer-brand p {
+      font-size: 12.5px;
+      color: #9ca3af;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: #d1d5db;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    .footer-copy {
+      width: 100%;
+      padding-top: 18px;
+      border-top: 1px solid #27272a;
+      font-size: 12.5px;
+      color: #9ca3af;
+      text-align: center;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(17, 24, 39, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer-panel {
+      width: 280px;
+      max-width: 85vw;
+      height: 100%;
+      background: #ffffff;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.16);
+    }
+
+    .mobile-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .drawer-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      cursor: pointer;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mobile-drawer-links a:not(.btn) {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 6px 4px;
+    }
+  </style>
+
+  <script>
+    (function () {
+      const demoPresets = {
+        wali: {
+          subLabel: 'Santri Terdaftar • NIS 2026014',
+          nama: 'Ahmad Fauzan',
+          saldo: 'Rp 425.000',
+          badge: '<i class="fa-solid fa-credit-card"></i> Kartu Aktif',
+          s1Label: 'Limit Harian',
+          s1Val: 'Rp 25.000',
+          s2Label: 'Sisa Limit',
+          s2Val: 'Rp 15.000',
+          s3Label: 'Syahriah',
+          s3Val: 'Rp 0',
+          feedTitle: 'Aktivitas Terbaru',
+          feed: [
+            { title: '<strong>Tarik Tunai</strong> • Koperasi', badgeClass: 'badge-neg', badgeText: '-Rp 10.000' },
+            { title: '<strong>Setor Tunai</strong> • SeaBank', badgeClass: 'badge-pos', badgeText: '+Rp 200.000' },
+            { title: '<strong>Syahriah</strong> • Desember', badgeClass: 'badge-info', badgeText: 'Lunas' }
+          ]
+        },
+        kasir: {
+          subLabel: 'Loket POS • Kamar Al-Ghazali / Kelas 2',
+          nama: 'Ahmad Fauzan',
+          saldo: 'Rp 425.000',
+          badge: '<i class="fa-solid fa-cash-register"></i> Mode Kasir',
+          s1Label: 'Maks. Tarik',
+          s1Val: 'Rp 15.000',
+          s2Label: 'Pilihan Cepat',
+          s2Val: '5rb • 10rb • 15rb',
+          s3Label: 'Status PIN',
+          s3Val: 'Terverifikasi',
+          feedTitle: 'Log Loket Hari Ini',
+          feed: [
+            { title: '<strong>Jajan Kantin</strong> • NIS 2026014', badgeClass: 'badge-neg', badgeText: '-Rp 10.000' },
+            { title: '<strong>Beli Kitab</strong> • NIS 2026021', badgeClass: 'badge-neg', badgeText: '-Rp 20.000' },
+            { title: '<strong>Cek Saldo</strong> • NIS 2026008', badgeClass: 'badge-info', badgeText: 'Valid' }
+          ]
+        }
+      };
+
+      const roleTabs = document.querySelectorAll('.role-tab');
+      roleTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const role = tab.dataset.demoRole;
+          const data = demoPresets[role];
+          if (!data) return;
+
+          roleTabs.forEach((t) => t.classList.toggle('active', t === tab));
+          document.getElementById('demoSubLabel').textContent = data.subLabel;
+          document.getElementById('demoNama').textContent = data.nama;
+          document.getElementById('demoSaldo').textContent = data.saldo;
+          document.getElementById('demoBadgeRole').innerHTML = data.badge;
+          document.getElementById('demoStat1Label').textContent = data.s1Label;
+          document.getElementById('demoStat1Val').textContent = data.s1Val;
+          document.getElementById('demoStat2Label').textContent = data.s2Label;
+          document.getElementById('demoStat2Val').textContent = data.s2Val;
+          document.getElementById('demoStat3Label').textContent = data.s3Label;
+          document.getElementById('demoStat3Val').textContent = data.s3Val;
+          document.getElementById('demoFeedTitle').textContent = data.feedTitle;
+
+          document.getElementById('demoFeedList').innerHTML = data.feed
+            .map((item) => `
+              <div class="demo-tx-item">
+                <span>${item.title}</span>
+                <span class="${item.badgeClass}">${item.badgeText}</span>
+              </div>
+            `)
+            .join('');
+        });
+      });
+
+      document.querySelectorAll('.faq-q').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const wasOpen = item.classList.contains('open');
+          document.querySelectorAll('.faq-item').forEach((el) => el.classList.remove('open'));
+          if (!wasOpen) item.classList.add('open');
+        });
+      });
+
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const menuToggle = document.getElementById('menuToggle');
+      const drawerClose = document.getElementById('drawerClose');
+
+      function closeDrawer() {
+        mobileDrawer.classList.remove('open');
+        mobileDrawer.setAttribute('aria-hidden', 'true');
+      }
+
+      menuToggle.addEventListener('click', () => {
+        mobileDrawer.classList.add('open');
+        mobileDrawer.setAttribute('aria-hidden', 'false');
+      });
+
+      drawerClose.addEventListener('click', closeDrawer);
+      mobileDrawer.addEventListener('click', (e) => {
+        if (e.target === mobileDrawer) closeDrawer();
+      });
+      mobileDrawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', closeDrawer);
+      });
+    })();
+  </script>
+</body>
+</html>  
