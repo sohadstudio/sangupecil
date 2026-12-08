@@ -1579,7 +1579,7 @@
 
       <div class="modal-info-pill">
         Limit harian saat ini: <strong id="modalLimitCurrent">Rp 0</strong><br />
-        Perubahan akan langsung diperbarui ke database santri.
+        Perubahan akan langsung diperbarui.
       </div>
 
       <form id="formUbahLimit">
@@ -2826,7 +2826,7 @@
         });
         const json = await res.json();
         if (!json || !json.ok) {
-          throw new Error((json && json.message) || 'Gagal memperbarui limit harian di database.');
+          throw new Error((json && json.message) || 'Gagal memperbarui limit harian.');
         }
 
         showAlert('limitAlert', json.message || 'Limit harian anak berhasil diperbarui!', 'ok');
@@ -2886,7 +2886,7 @@
         });
         const json = await res.json();
         if (!json || !json.ok) {
-          throw new Error((json && json.message) || 'Gagal memperbarui PIN di database.');
+          throw new Error((json && json.message) || 'Gagal memperbarui PIN.');
         }
 
         if (json.session_token) {
