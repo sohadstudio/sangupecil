@@ -26,6 +26,229 @@
     })();
   </script>
   <style>
+    .btn-struk-kas {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-struk-kas:hover {
+  background: #e2e8f0;
+}
+
+.struk-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 9999;
+}
+.struk-modal-backdrop.show {
+  display: flex;
+}
+.struk-shell {
+  width: 100%;
+  max-width: 410px;
+  background: #117a37;
+  border-radius: 22px;
+  padding: 14px 14px 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  max-height: 92vh;
+  overflow-y: auto;
+}
+.struk-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+.struk-topbar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+.struk-topbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-cetak-58mm {
+  background: #ffffff;
+  color: #0f172a;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.btn-cetak-58mm:hover {
+  background: #f1f5f9;
+}
+.btn-tutup-struk {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.struk-paper {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px 16px;
+  color: #0f172a;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.struk-header-center {
+  text-align: center;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #cbd5e1;
+}
+.struk-brand {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.struk-sub {
+  font-size: 11px;
+  color: #64748b;
+}
+.struk-ponpes {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-top: 2px;
+}
+.struk-trx-box {
+  text-align: center;
+  padding: 9px 0;
+  border-bottom: 1px dashed #cbd5e1;
+}
+.struk-trx-label {
+  font-size: 10.5px;
+  color: #64748b;
+}
+.struk-trx-code {
+  font-size: 12px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-top: 2px;
+}
+.struk-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 11px;
+}
+.struk-meta-right {
+  text-align: right;
+}
+.struk-santri-box {
+  text-align: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+.struk-santri-nama {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.struk-section-title {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: #0f172a;
+  margin-top: 10px;
+  margin-bottom: 6px;
+}
+.struk-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 11.5px;
+}
+.struk-divider {
+  border-top: 1px dashed #cbd5e1;
+  margin: 8px 0;
+}
+.struk-footer {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 11px;
+  color: #64748b;
+}
+.struk-footer strong {
+  display: block;
+  font-size: 12.5px;
+  color: #0f172a;
+  margin-top: 2px;
+}
+
+@media print {
+  body.printing-struk-58mm * {
+    visibility: hidden !important;
+  }
+  body.printing-struk-58mm #modalStrukSyahriah,
+  body.printing-struk-58mm #modalStrukSyahriah * {
+    visibility: visible !important;
+  }
+  body.printing-struk-58mm #modalStrukSyahriah {
+    position: static !important;
+    background: none !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  body.printing-struk-58mm .struk-shell {
+    max-width: 58mm !important;
+    width: 58mm !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+  body.printing-struk-58mm .struk-topbar {
+    display: none !important;
+  }
+  body.printing-struk-58mm .struk-paper {
+    padding: 2mm !important;
+    border-radius: 0 !important;
+    font-size: 9.5px !important;
+  }
+  @page {
+    size: 58mm auto;
+    margin: 2mm;
+  }
+}
     .kas-title-row {
   display: flex;
   align-items: center;
@@ -1819,6 +2042,93 @@
         }
       );
     }
+      function pisahTanggalDanWaktu(rawStr) {
+      const teks = String(formatTanggalPendek(rawStr) || '').trim();
+      if (!teks || teks === '-') {
+        return { tanggal: '-', waktu: '-' };
+      }
+      const matchJam = teks.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+      if (matchJam) {
+        return {
+          tanggal: matchJam[1].trim() || '-',
+          waktu: matchJam[2].trim() || '-'
+        };
+      }
+      return { tanggal: teks, waktu: '-' };
+    }
+
+    function bukaModalStrukKas(item, idx = 0) {
+      const modal = document.getElementById('modalStrukSyahriah');
+      if (!modal) return;
+
+      const stateAman = typeof waliState !== 'undefined' && waliState ? waliState : {};
+      const santri = stateAman.santri || stateAman.profil || stateAman.data || {};
+      const sesi = typeof readWaliSession === 'function' ? (readWaliSession() || {}) : {};
+
+      const namaSantri =
+        santri.nama || santri.nama_santri || stateAman.nama_santri || sesi.nama_santri || sesi.nama || '-';
+      const nisSantri =
+        santri.nis || stateAman.nis || sesi.nis || '-';
+      const namaPonpes =
+        santri.ponpes || santri.lembaga || stateAman.ponpes || 'PPS. NU Raden Keunyeup';
+
+      const { tanggal, waktu } = pisahTanggalDanWaktu(item.tanggal_bayar);
+      const periodeBulan = `${item.bulan || '-'} ${item.tahun || ''}`.trim();
+      const metode = item.metode_bayar || (item.bukti_url ? 'Transfer / E-Wallet' : 'Potong Saldo Sangu Pecil');
+      const nominalText = formatRp(item.nominal || 0);
+      const kodeTrx =
+        item.id_transaksi || item.no_trx || item.trx_id || item.kode_transaksi || `SYH-${String(idx + 1).padStart(3, '0')}`;
+      const kasir = item.kasir || item.petugas || item.admin || 'Pengurus';
+
+      const saldoTersedia =
+        typeof item.saldo_sesudah !== 'undefined' && item.saldo_sesudah !== null && item.saldo_sesudah !== ''
+          ? formatRp(item.saldo_sesudah)
+          : (typeof santri.saldo !== 'undefined' ? formatRp(santri.saldo) : '-');
+
+      document.getElementById('strukPonpesNama').textContent = namaPonpes;
+      document.getElementById('strukKodeTrx').textContent = kodeTrx;
+      document.getElementById('strukTanggal').textContent = tanggal;
+      document.getElementById('strukWaktu').textContent = waktu;
+      document.getElementById('strukKasir').textContent = kasir;
+      document.getElementById('strukNis').textContent = nisSantri;
+      document.getElementById('strukNamaSantri').textContent = namaSantri;
+      document.getElementById('strukBulan').textContent = periodeBulan;
+      document.getElementById('strukMetode').textContent = metode;
+      document.getElementById('strukBayarSyahriah').textContent = nominalText;
+      document.getElementById('strukNominal').textContent = nominalText;
+      document.getElementById('strukSaldoAkhir').textContent = saldoTersedia;
+
+      modal.classList.add('show');
+    }
+
+    function tutupModalStrukKas() {
+      const modal = document.getElementById('modalStrukSyahriah');
+      if (modal) modal.classList.remove('show');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const modal = document.getElementById('modalStrukSyahriah');
+      const btnTutup = document.getElementById('btnTutupStrukModal');
+      const btnCetak = document.getElementById('btnCetakStruk58mm');
+
+      if (btnTutup) {
+        btnTutup.addEventListener('click', tutupModalStrukKas);
+      }
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) tutupModalStrukKas();
+        });
+      }
+      if (btnCetak) {
+        btnCetak.addEventListener('click', () => {
+          document.body.classList.add('printing-struk-58mm');
+          window.print();
+          setTimeout(() => {
+            document.body.classList.remove('printing-struk-58mm');
+          }, 500);
+        });
+      }
+    });
     function readWaliSession() {
       try {
         const rawLocal = localStorage.getItem(WALI_SESSION_KEY);
@@ -3228,6 +3538,9 @@
                 ? `<div class="kas-status-actions" style="margin-top:0;">
                      <button type="button" class="btn-bukti-kas" data-bukti-kas-index="${idx}"><i class="fa-solid fa-receipt"></i> Bukti Bayar</button>
                      <button type="button" class="btn-kwitansi-kas" data-kwitansi-kas-index="${idx}"><i class="fa-solid fa-file-invoice"></i> Kwitansi</button>
+                   </div>
+                   <div class="kas-status-actions" style="margin-top:5px;">
+                     <button type="button" class="btn-struk-kas" data-struk-kas-index="${idx}"><i class="fa-solid fa-print"></i> Struk Transaksi</button>
                    </div>`
                 : `<span style="font-size:13.5px; font-weight:800; color:#111827;">${formatRp(k.nominal)}</span>
                    <button type="button" class="btn-bayar-kas" data-kas-index="${idx}" style="margin-top:6px;"><i class="fa-solid fa-wallet"></i> Bayar</button>`}
@@ -3249,7 +3562,15 @@
           openModal('modalBayarKas');
         });
       });
-
+el.querySelectorAll('.btn-struk-kas').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idx = Number(btn.getAttribute('data-struk-kas-index'));
+          const item = list[idx];
+          if (!item) return;
+          bukaModalStrukKas(item, idx);
+        });
+      });
       el.querySelectorAll('.btn-bukti-kas').forEach(btn => {
         btn.addEventListener('click', () => {
           const item = list[Number(btn.dataset.buktiKasIndex)];
@@ -3502,5 +3823,82 @@
       }
     })();
   </script>
+    <!-- Modal Struk Nota Syahriah -->
+<div id="modalStrukSyahriah" class="struk-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="strukModalTitle">
+  <div class="struk-shell">
+    <div class="struk-topbar">
+      <div id="strukModalTitle" class="struk-topbar-title">
+        <i class="fa-solid fa-receipt"></i> STRUK NOTA
+      </div>
+      <div class="struk-topbar-actions">
+        <button type="button" id="btnCetakStruk58mm" class="btn-cetak-58mm">
+          <i class="fa-solid fa-print"></i> Cetak 58mm
+        </button>
+        <button type="button" id="btnTutupStrukModal" class="btn-tutup-struk" aria-label="Tutup">
+          &times;
+        </button>
+      </div>
+    </div>
+
+    <div class="struk-paper">
+      <div class="struk-header-center">
+        <div class="struk-brand">Sangu Pecil</div>
+        <div class="struk-sub">Layanan Keuangan &amp; Pembayaran Syahriah Santri</div>
+        <div id="strukPonpesNama" class="struk-ponpes">PPS. NU Raden Keunyeup</div>
+      </div>
+
+      <div class="struk-trx-box">
+        <div class="struk-trx-label">Bukti Transaksi Resmi Santri</div>
+        <div id="strukKodeTrx" class="struk-trx-code">-</div>
+      </div>
+
+      <div class="struk-meta-grid">
+        <div>Tanggal : <strong id="strukTanggal">-</strong></div>
+        <div class="struk-meta-right">Kasir : <strong id="strukKasir">Pengurus</strong></div>
+        <div>Waktu : <strong id="strukWaktu">-</strong></div>
+        <div class="struk-meta-right">NIS : <strong id="strukNis">-</strong></div>
+      </div>
+
+      <div class="struk-santri-box">
+        <div class="struk-trx-label">Nama Santri:</div>
+        <div id="strukNamaSantri" class="struk-santri-nama">-</div>
+      </div>
+
+      <div class="struk-section-title">BAYAR SYAHRIAH</div>
+      <div class="struk-row">
+        <span>Bulan Syahriah</span>
+        <strong id="strukBulan">-</strong>
+      </div>
+      <div class="struk-row">
+        <span>Metode</span>
+        <span id="strukMetode">-</span>
+      </div>
+      <div class="struk-row">
+        <span>Bayar Syahriah</span>
+        <strong id="strukBayarSyahriah">Rp 0</strong>
+      </div>
+
+      <div class="struk-divider"></div>
+
+      <div class="struk-row" style="font-size:11px; color:#64748b;">
+        <span>Jenis Layanan</span>
+        <span>Bayar Syahriah</span>
+      </div>
+      <div class="struk-row">
+        <strong>Nominal</strong>
+        <strong id="strukNominal">Rp 0</strong>
+      </div>
+      <div class="struk-row">
+        <span>Saldo Akhir</span>
+        <strong id="strukSaldoAkhir">-</strong>
+      </div>
+
+      <div class="struk-footer">
+        Terima kasih telah mempercayai
+        <strong>Sangu Pecil</strong>
+      </div>
+    </div>
+  </div>
+</div>
 </body>
 </html>
