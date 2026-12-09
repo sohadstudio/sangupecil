@@ -473,7 +473,514 @@
       font-size: 11px;
     }
 
-    /* ================= SECTIONS & CARDS ================= */
+    /* ================= TRUST / SOCIAL PROOF SECTION ================= */
+    .trust-section {
+      padding: 36px 0;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .trust-label {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted-light);
+      margin-bottom: 18px;
+    }
+
+    .trust-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .trust-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .trust-card:hover {
+      border-color: var(--green-border);
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .trust-logo-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      padding: 5px;
+      flex-shrink: 0;
+    }
+
+    .trust-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .trust-meta {
+      text-align: left;
+    }
+
+    .trust-meta strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .trust-meta span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    @media (max-width: 1020px) {
+      .nav-links,
+      .nav-actions .btn-ghost {
+        display: none;
+      }
+      .menu-toggle {
+        display: inline-grid;
+        place-items: center;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .hero-metrics {
+        grid-template-columns: 1fr;
+      }
+      .brand-tag {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="https://raw.githubusercontent.com/sohadstudio/asetsangupecil/main/sangupecilhijau.png" alt="Logo Sangu Pecil" />
+        <span>Sangu Pecil</span>
+        <span class="brand-tag">Portofolio</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#dipercaya">Dipercaya</a></li>
+        <li><a href="#fitur">Fitur</a></li>
+        <li><a href="#modul">Modul</a></li>
+        <li><a href="#harga">Harga</a></li>
+        <li><a href="#simulasi">Simulasi</a></li>
+        <li><a href="#unduh">Unduh APK</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#simulasi" class="btn btn-ghost"><i class="fa-solid fa-flask"></i> Coba Simulasi</a>
+        <a href="#kontak" class="btn btn-primary"><i class="fa-brands fa-whatsapp"></i> Hubungi Kami</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <i class="fa-solid fa-shield-halved"></i> Solusi Finansial &amp; Cashless Pondok Pesantren
+        </div>
+        <h1>Kelola Uang Saku &amp; Syahriah Santri <span>Lebih Transparan</span></h1>
+        <p class="hero-desc">
+          <strong>Sangu Pecil</strong> menghubungkan wali santri, kasir/petugas pondok, dan pengurus dalam satu ekosistem digital—lengkap dengan limit tarik harian otomatis, setoran bukti transfer, kwitansi instan, simulasi interaktif, dan aplikasi Android wali santri.
+        </p>
+        <div class="hero-cta">
+          <a href="#harga" class="btn btn-primary">
+            <i class="fa-solid fa-tags"></i> Lihat Promo Paket
+          </a>
+          <a href="#simulasi" class="btn btn-ghost">
+            <i class="fa-solid fa-flask"></i> Coba Simulasi Interaktif
+          </a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-pill">
+            <strong>Hemat s.d. 44%</strong>
+            <span>Harga promo tahunan</span>
+          </div>
+          <div class="metric-pill">
+            <strong>Limit Otomatis</strong>
+            <span>Kontrol harian &amp; sisa limit</span>
+          </div>
+          <div class="metric-pill">
+            <strong>3 Tingkatan</strong>
+            <span>Classic, Excellent &amp; Royal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE MOCKUP -->
+      <div class="preview-shell">
+        <div class="preview-top">
+          <div class="role-tabs" role="tablist">
+            <button type="button" class="role-tab active" data-demo-role="wali">Portal Wali</button>
+            <button type="button" class="role-tab" data-demo-role="kasir">Kasir / POS</button>
+          </div>
+          <span class="live-badge"><span class="live-dot"></span> Cuplikan UI</span>
+        </div>
+
+        <div class="card-santri-demo">
+          <div class="demo-row-top">
+            <div>
+              <div class="demo-label" id="demoSubLabel">Santri Terdaftar • NIS 2026014</div>
+              <div class="demo-name" id="demoNama">Ahmad Fauzan</div>
+              <div class="demo-balance" id="demoSaldo">Rp 425.000</div>
+            </div>
+            <span class="demo-chip-card" id="demoBadgeRole"><i class="fa-solid fa-credit-card"></i> Kartu Aktif</span>
+          </div>
+
+          <div class="demo-stats-3">
+            <div class="demo-mini">
+              <small id="demoStat1Label">Limit Harian</small>
+              <strong id="demoStat1Val">Rp 25.000</strong>
+            </div>
+            <div class="demo-mini">
+              <small id="demoStat2Label">Sisa Limit</small>
+              <strong id="demoStat2Val">Rp 15.000</strong>
+            </div>
+            <div class="demo-mini">
+              <small id="demoStat3Label">Syahriah</small>
+              <strong id="demoStat3Val">Rp 0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-activity">
+          <div class="demo-activity-head">
+            <span id="demoFeedTitle">Aktivitas Terbaru</span>
+            <span class="mono" style="color:var(--green-main); font-size:11px;">SYNC OK</span>
+          </div>
+          <div id="demoFeedList">
+            <div class="demo-tx-item">
+              <span><strong>Tarik Tunai</strong> • Koperasi</span>
+              <span class="badge-neg">-Rp 10.000</span>
+            </div>
+            <div class="demo-tx-item">
+              <span><strong>Setor Tunai</strong> • SeaBank</span>
+              <span class="badge-pos">+Rp 200.000</span>
+            </div>
+            <div class="demo-tx-item">
+              <span><strong>Syahriah</strong> • Desember</span>
+              <span class="badge-info">Lunas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TELAH DIPERCAYAI ================= -->
+  <section class="trust-section" id="dipercaya">
+    <div class="container">
+      <div class="trust-label">
+        Telah Dipercaya &amp; Digunakan oleh Lembaga Pesantren
+      </div>
+
+      <div class="trust-list">
+        <div class="trust-card">
+          <div class="trust-logo-wrap">
+            <img
+              src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Logo%20NU%20Raden%20Keunyeup%20Transparan.png"
+              alt="Logo PPS. NU Raden Keunyeup"
+            />
+          </div>
+          <div class="trust-meta">
+            <strong>PPS. NU Raden Keunyeup</strong>
+            <span>Kab. Tangerang - Banten</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= FITUR UTAMA ================= -->
+  <section class="section" id="fitur">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker"><i class="fa-solid fa-sparkles"></i> Keunggulan Sistem</span>
+        <h2 class="section-title">Dirancang untuk Keamanan, Transparansi, dan Kemudahan Operasional</h2>
+        <p class="section-subtitle">
+          Mengurangi risiko uang tunai berlebih di pondok sambil memberi ketenangan bagi wali santri serta pencatatan rapi bagi pengurus.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon ic-green"><i class="fa-solid fa-gauge-high"></i></div>
+          <h3>Kontrol Limit Harian &amp; Sisa Limit</h3>
+          <p>
+            Wali santri dapat mengatur batas penarikan harian dan memantau sisa limit berjalan secara langsung agar pengeluaran santri tetap terukur.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon ic-blue"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+          <h3>Setor Tunai &amp; Syahriah Terintegrasi</h3>
+          <p>
+            Mendukung transfer bank, e-wallet, QRIS dinamis dengan nominal otomatis, unggah bukti transfer, hingga cetak kwitansi digital syahriah.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon ic-amber"><i class="fa-solid fa-cash-register"></i></div>
+          <h3>Transaksi Kasir Cepat &amp; Tervalidasi</h3>
+          <p>
+            Petugas kasir memproses penarikan atau pembayaran santri dengan verifikasi saldo, batas limit harian, dan update saldo otomatis.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon ic-slate"><i class="fa-solid fa-database"></i></div>
+          <h3>Rekap Terpusat &amp; Berbasis Cloud</h3>
+          <p>
+            Data santri, mutasi saldo, status setor tunai, dan rekap bulanan tersimpan terstruktur dan dapat diakses lintas perangkat tanpa instalasi rumit.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MODUL APLIKASI ================= -->
+  <section class="section section-alt" id="modul">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker"><i class="fa-solid fa-cubes"></i> Ekosistem 4 Modul</span>
+        <h2 class="section-title">Alur Kerja Terpisah Sesuai Peran Pengguna</h2>
+        <p class="section-subtitle">
+          Setiap peran memiliki antarmuka yang fokus pada tugasnya sehingga navigasi lebih cepat, aman, dan minim kesalahan input.
+        </p>
+      </div>
+
+      <div class="module-grid">
+        <article class="module-card">
+          <div class="module-top">
+            <span class="module-code mono">01 / LOGIN.HTML</span>
+            <span class="pill-soft">Autentikasi</span>
+          </div>
+          <h3>Portal Masuk Santri &amp; Wali</h3>
+          <p>
+            Halaman gerbang masuk berbasis NIS dan PIN/token sesi dengan opsi penyimpanan sesi aman serta proteksi akses langsung ke dashboard.
+          </p>
+          <ul class="module-points">
+            <li><i class="fa-solid fa-check"></i> Validasi NIS &amp; PIN santri</li>
+            <li><i class="fa-solid fa-check"></i> Redirect otomatis saat sesi aktif</li>
+            <li><i class="fa-solid fa-check"></i> Tampilan responsif mobile-first</li>
+          </ul>
+        </article>
+
+        <article class="module-card featured">
+          <div class="module-top">
+            <span class="module-code mono">02 / WALISANTRI.HTML</span>
+            <span class="pill-green">Utama Wali</span>
+          </div>
+          <h3>Dashboard Wali Santri</h3>
+          <p>
+            Pusat kendali wali untuk memantau saldo, limit harian, sisa limit, riwayat transaksi, pengajuan setor tunai, dan status syahriah bulanan.
+          </p>
+          <ul class="module-points">
+            <li><i class="fa-solid fa-check"></i> Ubah limit harian &amp; PIN santri</li>
+            <li><i class="fa-solid fa-check"></i> Setor tunai + kompresi bukti transfer</li>
+            <li><i class="fa-solid fa-check"></i> Kwitansi syahriah PNG siap unduh</li>
+          </ul>
+        </article>
+
+        <article class="module-card">
+          <div class="module-top">
+            <span class="module-code mono">03 / TRANSAKSI.HTML</span>
+            <span class="pill-soft">Petugas / Kasir</span>
+          </div>
+          <h3>Loket Transaksi Santri</h3>
+          <p>
+            Antarmuka kasir untuk mencari data santri, mengecek saldo dan sisa limit, serta mencatat transaksi penarikan dengan nominal cepat.
+          </p>
+          <ul class="module-points">
+            <li><i class="fa-solid fa-check"></i> Pencarian santri instan</li>
+            <li><i class="fa-solid fa-check"></i> Nominal cepat menyesuaikan sisa limit</li>
+            <li><i class="fa-solid fa-check"></i> Pencatatan mutasi langsung</li>
+          </ul>
+        </article>
+
+        <article class="module-card">
+          <div class="module-top">
+            <span class="module-code mono">04 / ADMIN.HTML</span>
+            <span class="pill-soft">Pengurus &amp; Bendahara</span>
+          </div>
+          <h3>Panel Pengelola &amp; Verifikasi</h3>
+          <p>
+            Panel manajemen untuk verifikasi pengajuan setor tunai, pemantauan data santri (kamar, kelas sekolah, saldo), serta rekap keuangan.
+          </p>
+          <ul class="module-points">
+            <li><i class="fa-solid fa-check"></i> Persetujuan &amp; penolakan setor tunai</li>
+            <li><i class="fa-solid fa-check"></i> Pemisahan data kamar &amp; kelas sekolah</li>
+            <li><i class="fa-solid fa-check"></i> Monitoring tagihan syahriah</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICELIST / PAKET LAYANAN ================= -->
+  <section class="section" id="harga">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker"><i class="fa-solid fa-crown"></i> Penawaran Spesial Pesantren</span>
+        <h2 class="section-title">Paket Eksklusif Sangu Pecil dengan Diskon Tahunan</h2>
+        <p class="section-subtitle">
+          Pilih paket sesuai kebutuhan operasional lembaga Anda—mulai dari penitipan uang saku, pembayaran syahriah / KAS pesantren, hingga edisi lengkap yang segera terbit.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- 1. CLASSIC -->
+        <article class="price-card">
+          <div class="price-top">
+            <span class="price-tier">Classic</span>
+            <span class="discount-pill">DISKON 33%</span>
+          </div>
+
+          <div class="price-box">
+            <div class="price-strike">Rp1.499.000</div>
+            <div class="price-amount">Rp999.000</div>
+            <div class="price-saving-row">
+              <span class="price-period">per tahun</span>
+              <span class="saving-tag"><i class="fa-solid fa-sparkles"></i> Hemat Rp500.000</span>
+            </div>
+          </div>
+
+          <p class="price-desc">
+            Fokus pada penitipan dan pengelolaan uang saku santri secara praktis dan terkontrol tanpa fitur bayar syahriah.
+          </p>
+
+          <ul class="price-features">
+            <li><i class="fa-solid fa-check ic-ok"></i> Penitipan &amp; mutasi saldo uang saku santri</li>
+            <li><i class="fa-solid fa-check ic-ok"></i> Kontrol limit harian &amp; sisa limit berjalan</li>
+            <li><i class="fa-solid fa-check ic-ok"></i> Pengajuan setor tunai &amp; portal wali, kasir, admin</li>
+            <li class="muted-item"><i class="fa-solid fa-xmark ic-off"></i> Tanpa fitur pembayaran syahriah / KAS pesantren</li>
+          </ul>
+
+          <div class="price-cta">
+            <a href="https://wa.me/6285111311421?text=Assalamu%27alaikum%2C%20saya%20tertarik%20promo%20paket%20Sangu%20Pecil%20Classic%20Rp999.000%2Ftahun." target="_blank" rel="noopener" class="btn btn-ghost" style="width:100%;">
+              <i class="fa-brands fa-whatsapp"></i> Ambil Promo Classic
+            </a>
+          </div>
+        </article>
+
+        <!-- 2. EXCELLENT -->
+        <article class="price-card recommended">
+          <div class="price-top">
+            <div>
+              <span class="price-tier">Excellent</span>
+              <div class="tier-sublabel">Paling Diminati Lembaga</div>
+            </div>
+            <span class="discount-pill hot">DISKON 38%</span>
+          </div>
+
+          <div class="price-box">
+            <div class="price-strike">Rp3.999.000</div>
+            <div class="price-amount">Rp2.499.000</div>
+            <div class="price-saving-row">
+              <span class="price-period">per tahun</span>
+              <span class="saving-tag gold"><i class="fa-solid fa-gem"></i> Hemat Rp1.500.000</span>
+            </div>
+          </div>
+
+          <p class="price-desc">
+            Solusi finansial menyeluruh dengan fitur penitipan uang saku sekaligus pembayaran syahriah / KAS pesantren.
+          </p>
+
+          <ul class="price-features">
+            <li><i class="fa-solid fa-check ic-ok"></i> Semua fitur paket <strong>Classic</strong></li>
+            <li><i class="fa-solid fa-check ic-ok"></i> Fitur pembayaran syahriah / KAS pesantren</li>
+            <li><i class="fa-solid fa-check ic-ok"></i> Rekap status tagihan &amp; kwitansi digital bulanan</li>
+            <li><i class="fa-solid fa-check ic-ok"></i> Ideal untuk manajemen keuangan pesantren terpadu</li>
+          </ul>
+
+          <div class="price-cta">
+            <a href="https://wa.me/6285111311421?text=Assalamu%27alaikum%2C%20saya%20tertarik%20promo%20paket%20Sangu%20Pecil%20Excellent%20Rp2.499.000%2Ftahun." target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">
+              <i class="fa-brands fa-whatsapp"></i> Ambil Promo Excellent
+            </a>
+          </div>
+        </article>
+
+        <!-- 3. ROYAL (SEGERA TERBIT) -->
+        <article class="price-card royal">
+          <div class="price-top">
+            <div>
+              <span class="price-tier">Royal</span>
+              <div class="tier-sublabel soon-text"><i class="fa-solid fa-hourglass-half"></i> Segera Terbit</div>
+            </div>
+            <span class="discount-pill royal-pill">DISKON 44%</span>
+          </div>
+
+          <div class="price-box">
+            <div class="price-strike">Rp8.999.000</div>
+            <div class="price-amount">Rp4.999.000</div>
+            <div class="price-saving-row">
+              <span class="price-period">per tahun • Segera Terbit</span>
+              <span class="saving-tag gold"><i class="fa-solid fa-crown"></i> Hemat Rp4.000.000</span>
+            </div>
+          </div>
+
+          <p class="price-desc">
+            Edisi terlengkap yang segera terbit untuk pemantauan keseharian santri seperti absen ngaji dan progres santri.
+          </p>
+
+          <ul class="price-features">
+            <li><i class="fa-solid fa-clock ic-soon"></i> Semua keunggulan sistem keuangan santri</li>
+            <li><i class="fa-solid fa-clock ic-soon"></i> Fitur absen ngaji santri (Segera Terbit)</li>
+            <li><i class="fa-solid fa-clock ic-soon"></i> Pencatatan &amp; pantauan progres santri (Segera Terbit)</li>
+            <li><i class="fa-solid fa-clock ic-soon"></i> Prioritas info &amp; akses edisi lanjutan</li>
+          </ul>
+
+          <div class="price-cta">
+            <a href="https://wa.me/6285111311421?text=Assalamu%27alaikum%2C%20saya%20ingin%20booking%20info%20promo%20paket%20Sangu%20Pecil%20Royal%20Rp4.999.000%2Ftahun%20(Segera%20Terbit)." target="_blank" rel="noopener" class="btn btn-dark" style="width:100%;">
+              <i class="fa-regular fa-bell"></i> Info Rilis Paket Royal
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <style>
     .section {
       padding: 64px 0;
     }
@@ -638,546 +1145,6 @@
       margin-right: 6px;
     }
 
-    @media (max-width: 1020px) {
-      .nav-links,
-      .nav-actions .btn-ghost {
-        display: none;
-      }
-      .menu-toggle {
-        display: inline-grid;
-        place-items: center;
-      }
-    }
-
-    @media (max-width: 960px) {
-      .feature-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 900px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .feature-grid,
-      .module-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 540px) {
-      .hero-metrics {
-        grid-template-columns: 1fr;
-      }
-      .brand-tag {
-        display: none;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- ================= NAVBAR ================= -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#top" class="brand">
-        <img src="https://raw.githubusercontent.com/sohadstudio/asetsangupecil/main/sangupecilhijau.png" alt="Logo Sangu Pecil" />
-        <span>Sangu Pecil</span>
-        <span class="brand-tag">Portofolio</span>
-      </a>
-
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#fitur">Fitur</a></li>
-        <li><a href="#modul">Modul</a></li>
-        <li><a href="#harga">Harga</a></li>
-        <li><a href="#simulasi">Simulasi</a></li>
-        <li><a href="#unduh">Unduh APK</a></li>
-        <li><a href="#faq">FAQ</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="#simulasi" class="btn btn-ghost"><i class="fa-solid fa-flask"></i> Coba Simulasi</a>
-        <a href="#kontak" class="btn btn-primary"><i class="fa-brands fa-whatsapp"></i> Hubungi Kami</a>
-        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi">
-          <i class="fa-solid fa-bars"></i>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- ================= HERO SECTION ================= -->
-  <section class="hero" id="top">
-    <div class="container hero-grid">
-      <div>
-        <div class="eyebrow">
-          <i class="fa-solid fa-shield-halved"></i> Solusi Finansial &amp; Cashless Pondok Pesantren
-        </div>
-        <h1>Kelola Uang Saku &amp; Syahriah Santri <span>Lebih Transparan</span></h1>
-        <p class="hero-desc">
-          <strong>Sangu Pecil</strong> menghubungkan wali santri, kasir/petugas pondok, dan pengurus dalam satu ekosistem digital—lengkap dengan limit tarik harian otomatis, setoran bukti transfer, kwitansi instan, simulasi interaktif, dan aplikasi Android wali santri.
-        </p>
-        <div class="hero-cta">
-          <a href="#harga" class="btn btn-primary">
-            <i class="fa-solid fa-tags"></i> Lihat Promo Paket
-          </a>
-          <a href="#simulasi" class="btn btn-ghost">
-            <i class="fa-solid fa-flask"></i> Coba Simulasi Interaktif
-          </a>
-        </div>
-
-        <div class="hero-metrics">
-          <div class="metric-pill">
-            <strong>Hemat s.d. 44%</strong>
-            <span>Harga promo tahunan</span>
-          </div>
-          <div class="metric-pill">
-            <strong>Limit Otomatis</strong>
-            <span>Kontrol harian &amp; sisa limit</span>
-          </div>
-          <div class="metric-pill">
-            <strong>3 Tingkatan</strong>
-            <span>Classic, Excellent &amp; Royal</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- INTERACTIVE MOCKUP -->
-      <div class="preview-shell">
-        <div class="preview-top">
-          <div class="role-tabs" role="tablist">
-            <button type="button" class="role-tab active" data-demo-role="wali">Portal Wali</button>
-            <button type="button" class="role-tab" data-demo-role="kasir">Kasir / POS</button>
-          </div>
-          <span class="live-badge"><span class="live-dot"></span> Cuplikan UI</span>
-        </div>
-
-        <div class="card-santri-demo">
-          <div class="demo-row-top">
-            <div>
-              <div class="demo-label" id="demoSubLabel">Santri Terdaftar • NIS 2026014</div>
-              <div class="demo-name" id="demoNama">Ahmad Fauzan</div>
-              <div class="demo-balance" id="demoSaldo">Rp 425.000</div>
-            </div>
-            <span class="demo-chip-card" id="demoBadgeRole"><i class="fa-solid fa-credit-card"></i> Kartu Aktif</span>
-          </div>
-
-          <div class="demo-stats-3">
-            <div class="demo-mini">
-              <small id="demoStat1Label">Limit Harian</small>
-              <strong id="demoStat1Val">Rp 25.000</strong>
-            </div>
-            <div class="demo-mini">
-              <small id="demoStat2Label">Sisa Limit</small>
-              <strong id="demoStat2Val">Rp 15.000</strong>
-            </div>
-            <div class="demo-mini">
-              <small id="demoStat3Label">Syahriah</small>
-              <strong id="demoStat3Val">Rp 0</strong>
-            </div>
-          </div>
-        </div>
-
-        <div class="demo-activity">
-          <div class="demo-activity-head">
-            <span id="demoFeedTitle">Aktivitas Terbaru</span>
-            <span class="mono" style="color:var(--green-main); font-size:11px;">SYNC OK</span>
-          </div>
-          <div id="demoFeedList">
-            <div class="demo-tx-item">
-              <span><strong>Tarik Tunai</strong> • Koperasi</span>
-              <span class="badge-neg">-Rp 10.000</span>
-            </div>
-            <div class="demo-tx-item">
-              <span><strong>Setor Tunai</strong> • SeaBank</span>
-              <span class="badge-pos">+Rp 200.000</span>
-            </div>
-            <div class="demo-tx-item">
-              <span><strong>Syahriah</strong> • Desember</span>
-              <span class="badge-info">Lunas</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= FITUR UTAMA ================= -->
-  <section class="section" id="fitur">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-kicker"><i class="fa-solid fa-sparkles"></i> Keunggulan Sistem</span>
-        <h2 class="section-title">Dirancang untuk Keamanan, Transparansi, dan Kemudahan Operasional</h2>
-        <p class="section-subtitle">
-          Mengurangi risiko uang tunai berlebih di pondok sambil memberi ketenangan bagi wali santri serta pencatatan rapi bagi pengurus.
-        </p>
-      </div>
-
-      <div class="feature-grid">
-        <article class="feature-card">
-          <div class="feature-icon ic-green"><i class="fa-solid fa-gauge-high"></i></div>
-          <h3>Kontrol Limit Harian &amp; Sisa Limit</h3>
-          <p>
-            Wali santri dapat mengatur batas penarikan harian dan memantau sisa limit berjalan secara langsung agar pengeluaran santri tetap terukur.
-          </p>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon ic-blue"><i class="fa-solid fa-file-invoice-dollar"></i></div>
-          <h3>Setor Tunai &amp; Syahriah Terintegrasi</h3>
-          <p>
-            Mendukung transfer bank, e-wallet, QRIS dinamis dengan nominal otomatis, unggah bukti transfer, hingga cetak kwitansi digital syahriah.
-          </p>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon ic-amber"><i class="fa-solid fa-cash-register"></i></div>
-          <h3>Transaksi Kasir Cepat &amp; Tervalidasi</h3>
-          <p>
-            Petugas kasir memproses penarikan atau pembayaran santri dengan verifikasi saldo, batas limit harian, dan update saldo otomatis.
-          </p>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon ic-slate"><i class="fa-solid fa-database"></i></div>
-          <h3>Rekap Terpusat &amp; Berbasis Cloud</h3>
-          <p>
-            Data santri, mutasi saldo, status setor tunai, dan rekap bulanan tersimpan terstruktur dan dapat diakses lintas perangkat tanpa instalasi rumit.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= MODUL APLIKASI ================= -->
-  <section class="section section-alt" id="modul">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-kicker"><i class="fa-solid fa-cubes"></i> Ekosistem 4 Modul</span>
-        <h2 class="section-title">Alur Kerja Terpisah Sesuai Peran Pengguna</h2>
-        <p class="section-subtitle">
-          Setiap peran memiliki antarmuka yang fokus pada tugasnya sehingga navigasi lebih cepat, aman, dan minim kesalahan input.
-        </p>
-      </div>
-
-      <div class="module-grid">
-        <article class="module-card">
-          <div class="module-top">
-            <span class="module-code mono">01 / LOGIN.HTML</span>
-            <span class="pill-soft">Autentikasi</span>
-          </div>
-          <h3>Portal Masuk Santri &amp; Wali</h3>
-          <p>
-            Halaman gerbang masuk berbasis NIS dan PIN/token sesi dengan opsi penyimpanan sesi aman serta proteksi akses langsung ke dashboard.
-          </p>
-          <ul class="module-points">
-            <li><i class="fa-solid fa-check"></i> Validasi NIS &amp; PIN santri</li>
-            <li><i class="fa-solid fa-check"></i> Redirect otomatis saat sesi aktif</li>
-            <li><i class="fa-solid fa-check"></i> Tampilan responsif mobile-first</li>
-          </ul>
-        </article>
-
-        <article class="module-card featured">
-          <div class="module-top">
-            <span class="module-code mono">02 / WALISANTRI.HTML</span>
-            <span class="pill-green">Utama Wali</span>
-          </div>
-          <h3>Dashboard Wali Santri</h3>
-          <p>
-            Pusat kendali wali untuk memantau saldo, limit harian, sisa limit, riwayat transaksi, pengajuan setor tunai, dan status syahriah bulanan.
-          </p>
-          <ul class="module-points">
-            <li><i class="fa-solid fa-check"></i> Ubah limit harian &amp; PIN santri</li>
-            <li><i class="fa-solid fa-check"></i> Setor tunai + kompresi bukti transfer</li>
-            <li><i class="fa-solid fa-check"></i> Kwitansi syahriah PNG siap unduh</li>
-          </ul>
-        </article>
-
-        <article class="module-card">
-          <div class="module-top">
-            <span class="module-code mono">03 / TRANSAKSI.HTML</span>
-            <span class="pill-soft">Petugas / Kasir</span>
-          </div>
-          <h3>Loket Transaksi Santri</h3>
-          <p>
-            Antarmuka kasir untuk mencari data santri, mengecek saldo dan sisa limit, serta mencatat transaksi penarikan dengan nominal cepat.
-          </p>
-          <ul class="module-points">
-            <li><i class="fa-solid fa-check"></i> Pencarian santri instan</li>
-            <li><i class="fa-solid fa-check"></i> Nominal cepat menyesuaikan sisa limit</li>
-            <li><i class="fa-solid fa-check"></i> Pencatatan mutasi langsung</li>
-          </ul>
-        </article>
-
-        <article class="module-card">
-          <div class="module-top">
-            <span class="module-code mono">04 / ADMIN.HTML</span>
-            <span class="pill-soft">Pengurus &amp; Bendahara</span>
-          </div>
-          <h3>Panel Pengelola &amp; Verifikasi</h3>
-          <p>
-            Panel manajemen untuk verifikasi pengajuan setor tunai, pemantauan data santri (kamar, kelas sekolah, saldo), serta rekap keuangan.
-          </p>
-          <ul class="module-points">
-            <li><i class="fa-solid fa-check"></i> Persetujuan &amp; penolakan setor tunai</li>
-            <li><i class="fa-solid fa-check"></i> Pemisahan data kamar &amp; kelas sekolah</li>
-            <li><i class="fa-solid fa-check"></i> Monitoring tagihan syahriah</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-  <!-- ================= PRICELIST / PAKET LAYANAN ================= -->
-  <section class="section" id="harga">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-kicker"><i class="fa-solid fa-crown"></i> Penawaran Spesial Pesantren</span>
-        <h2 class="section-title">Paket Eksklusif Sangu Pecil dengan Diskon Tahunan</h2>
-        <p class="section-subtitle">
-          Pilih paket sesuai kebutuhan operasional lembaga Anda—mulai dari penitipan uang saku, pembayaran syahriah / KAS pesantren, hingga edisi lengkap yang segera terbit.
-        </p>
-      </div>
-
-      <div class="pricing-grid">
-        <!-- 1. CLASSIC -->
-        <article class="price-card">
-          <div class="price-top">
-            <span class="price-tier">Classic</span>
-            <span class="discount-pill">DISKON 33%</span>
-          </div>
-
-          <div class="price-box">
-            <div class="price-strike">Rp1.499.000</div>
-            <div class="price-amount">Rp999.000</div>
-            <div class="price-saving-row">
-              <span class="price-period">per tahun</span>
-              <span class="saving-tag"><i class="fa-solid fa-sparkles"></i> Hemat Rp500.000</span>
-            </div>
-          </div>
-
-          <p class="price-desc">
-            Fokus pada penitipan dan pengelolaan uang saku santri secara praktis dan terkontrol tanpa fitur bayar syahriah.
-          </p>
-
-          <ul class="price-features">
-            <li><i class="fa-solid fa-check ic-ok"></i> Penitipan &amp; mutasi saldo uang saku santri</li>
-            <li><i class="fa-solid fa-check ic-ok"></i> Kontrol limit harian &amp; sisa limit berjalan</li>
-            <li><i class="fa-solid fa-check ic-ok"></i> Pengajuan setor tunai &amp; portal wali, kasir, admin</li>
-            <li class="muted-item"><i class="fa-solid fa-xmark ic-off"></i> Tanpa fitur pembayaran syahriah / KAS pesantren</li>
-          </ul>
-
-          <div class="price-cta">
-            <a href="https://wa.me/6285111311421?text=Assalamu%27alaikum%2C%20saya%20tertarik%20promo%20paket%20Sangu%20Pecil%20Classic%20Rp999.000%2Ftahun." target="_blank" rel="noopener" class="btn btn-ghost" style="width:100%;">
-              <i class="fa-brands fa-whatsapp"></i> Ambil Promo Classic
-            </a>
-          </div>
-        </article>
-
-        <!-- 2. EXCELLENT -->
-        <article class="price-card recommended">
-          <div class="price-top">
-            <div>
-              <span class="price-tier">Excellent</span>
-              <div class="tier-sublabel">Paling Diminati Lembaga</div>
-            </div>
-            <span class="discount-pill hot">DISKON 38%</span>
-          </div>
-
-          <div class="price-box">
-            <div class="price-strike">Rp3.999.000</div>
-            <div class="price-amount">Rp2.499.000</div>
-            <div class="price-saving-row">
-              <span class="price-period">per tahun</span>
-              <span class="saving-tag gold"><i class="fa-solid fa-gem"></i> Hemat Rp1.500.000</span>
-            </div>
-          </div>
-
-          <p class="price-desc">
-            Solusi finansial menyeluruh dengan fitur penitipan uang saku sekaligus pembayaran syahriah / KAS pesantren.
-          </p>
-
-          <ul class="price-features">
-            <li><i class="fa-solid fa-check ic-ok"></i> Semua fitur paket <strong>Classic</strong></li>
-            <li><i class="fa-solid fa-check ic-ok"></i> Fitur pembayaran syahriah / KAS pesantren</li>
-            <li><i class="fa-solid fa-check ic-ok"></i> Rekap status tagihan &amp; kwitansi digital bulanan</li>
-            <li><i class="fa-solid fa-check ic-ok"></i> Ideal untuk manajemen keuangan pesantren terpadu</li>
-          </ul>
-
-          <div class="price-cta">
-            <a href="https://wa.me/6285111311421?text=Assalamu%27alaikum%2C%20saya%20tertarik%20promo%20paket%20Sangu%20Pecil%20Excellent%20Rp2.499.000%2Ftahun." target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">
-              <i class="fa-brands fa-whatsapp"></i> Ambil Promo Excellent
-            </a>
-          </div>
-        </article>
-
-        <!-- 3. ROYAL (SEGERA TERBIT) -->
-        <article class="price-card royal">
-          <div class="price-top">
-            <div>
-              <span class="price-tier">Royal</span>
-              <div class="tier-sublabel soon-text"><i class="fa-solid fa-hourglass-half"></i> Segera Terbit</div>
-            </div>
-            <span class="discount-pill royal-pill">DISKON 44%</span>
-          </div>
-
-          <div class="price-box">
-            <div class="price-strike">Rp8.999.000</div>
-            <div class="price-amount">Rp4.999.000</div>
-            <div class="price-saving-row">
-              <span class="price-period">per tahun • Segera Terbit</span>
-              <span class="saving-tag gold"><i class="fa-solid fa-crown"></i> Hemat Rp4.000.000</span>
-            </div>
-          </div>
-
-          <p class="price-desc">
-            Edisi terlengkap yang segera terbit untuk pemantauan keseharian santri seperti absen ngaji dan progres santri.
-          </p>
-
-          <ul class="price-features">
-            <li><i class="fa-solid fa-clock ic-soon"></i> Semua keunggulan sistem keuangan santri</li>
-            <li><i class="fa-solid fa-clock ic-soon"></i> Fitur absen ngaji santri (Segera Terbit)</li>
-            <li><i class="fa-solid fa-clock ic-soon"></i> Pencatatan &amp; pantauan progres santri (Segera Terbit)</li>
-            <li><i class="fa-solid fa-clock ic-soon"></i> Prioritas info &amp; akses edisi lanjutan</li>
-          </ul>
-
-          <div class="price-cta">
-            <a href="https://wa.me/6285111311421?text=Assalamu%27alaikum%2C%20saya%20ingin%20booking%20info%20promo%20paket%20Sangu%20Pecil%20Royal%20Rp4.999.000%2Ftahun%20(Segera%20Terbit)." target="_blank" rel="noopener" class="btn btn-dark" style="width:100%;">
-              <i class="fa-regular fa-bell"></i> Info Rilis Paket Royal
-            </a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= SIMULASI INTERAKTIF LOKAL ================= -->
-  <section class="section section-alt" id="simulasi">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-kicker"><i class="fa-solid fa-flask"></i> Simulasi Interaktif</span>
-        <h2 class="section-title">Coba Alur Sangu Pecil Tanpa Menyentuh Database</h2>
-        <p class="section-subtitle">
-          Seluruh simulasi berjalan 100% di browser menggunakan data contoh—aman dicoba berkali-kali dan tidak tersimpan ke database asli.
-        </p>
-      </div>
-
-      <div class="sim-card">
-        <div class="preview-top">
-          <span class="live-badge"><span class="live-dot"></span> Simulasi Lokal (Aman)</span>
-          <button type="button" class="btn btn-ghost" id="simResetBtn" style="padding: 7px 12px; font-size: 12px;">
-            <i class="fa-solid fa-rotate-left"></i> Reset Simulasi
-          </button>
-        </div>
-
-        <div class="card-santri-demo">
-          <div class="demo-row-top">
-            <div>
-              <div class="demo-label">Santri Contoh • NIS 2026014 • Kamar Al-Ghazali / Kelas 2</div>
-              <div class="demo-name">Ahmad Fauzan</div>
-              <div class="demo-balance" id="simSaldo">Rp 425.000</div>
-            </div>
-            <span class="demo-chip-card"><i class="fa-solid fa-shield-halved"></i> Mode Simulasi</span>
-          </div>
-
-          <div class="demo-stats-3">
-            <div class="demo-mini">
-              <small>Limit Harian</small>
-              <strong id="simLimit">Rp 25.000</strong>
-            </div>
-            <div class="demo-mini">
-              <small>Sisa Limit</small>
-              <strong id="simSisaLimit">Rp 25.000</strong>
-            </div>
-            <div class="demo-mini">
-              <small>Syahriah (Excellent)</small>
-              <strong id="simSyahriah">Belum Lunas</strong>
-            </div>
-          </div>
-        </div>
-
-        <div class="sim-controls">
-          <div class="sim-label">1. Simulasi Tarik Tunai Kasir (pilihan nominal menyesuaikan sisa limit):</div>
-          <div id="simQuickWithdraw" class="sim-btn-row"></div>
-
-          <div class="sim-label" style="margin-top: 6px;">2. Simulasi Setor Wali &amp; Pembayaran Syahriah:</div>
-          <div class="sim-btn-row">
-            <button type="button" class="btn btn-ghost" id="simSetorBtn" style="padding: 8px 13px; font-size: 12.5px;">
-              <i class="fa-solid fa-plus"></i> Simulasi Setor +Rp 100.000
-            </button>
-            <button type="button" class="btn btn-primary" id="simBayarSyahriahBtn" style="padding: 8px 13px; font-size: 12.5px;">
-              <i class="fa-solid fa-file-invoice-dollar"></i> Simulasi Bayar Syahriah
-            </button>
-          </div>
-        </div>
-
-        <div class="demo-activity">
-          <div class="demo-activity-head">
-            <span>Riwayat Simulasi</span>
-            <span class="mono" style="color:var(--green-main); font-size:11px;">LOKAL SAJA</span>
-          </div>
-          <div id="simFeed"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= UNDUH APLIKASI ANDROID ================= -->
-  <section class="section" id="unduh">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-kicker"><i class="fa-brands fa-android"></i> Aplikasi Android (APK)</span>
-        <h2 class="section-title">Unduh &amp; Pasang Aplikasi Wali Santri di Android</h2>
-        <p class="section-subtitle">
-          Akses lebih cepat dari layar utama HP orang tua/wali santri tanpa perlu membuka browser berulang kali.
-        </p>
-      </div>
-
-      <div class="download-single-wrap">
-        <article class="download-card featured">
-          <div class="download-head">
-            <div class="download-icon ic-green">
-              <i class="fa-brands fa-android"></i>
-            </div>
-            <span class="pill-green mono">v1.0 • Android 7.0+</span>
-          </div>
-
-          <h3>Sangu Pecil — Wali Santri</h3>
-          <p>
-            Aplikasi khusus orang tua/wali santri untuk memantau saldo, mengatur limit harian, mengajukan setor tunai dengan bukti transfer, dan mengunduh kwitansi syahriah.
-          </p>
-
-          <ul class="download-meta">
-            <li><i class="fa-solid fa-file-zipper"></i> Format: File Installer (.APK)</li>
-            <li><i class="fa-solid fa-shield-halved"></i> Ringan &amp; Sinkron Real-Time</li>
-            <li><i class="fa-solid fa-sliders"></i> Kontrol Limit Harian, PIN &amp; Syahriah</li>
-          </ul>
-
-          <div class="download-actions">
-            <!-- GANTI href DENGAN LINK DOWNLOAD APK WALI SANTRI FINAL -->
-            <a href="https://github.com/sohadstudio/asetsangupecil/releases" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">
-              <i class="fa-solid fa-download"></i> Unduh APK Wali Santri
-            </a>
-          </div>
-        </article>
-      </div>
-
-      <div class="install-guide">
-        <div class="install-guide-title">
-          <i class="fa-solid fa-circle-info"></i> Cara Instalasi File APK di Android:
-        </div>
-        <div class="install-steps">
-          <span><strong>1.</strong> Ketuk tombol <em>Unduh APK Wali Santri</em> di atas dan tunggu hingga selesai.</span>
-          <span><strong>2.</strong> Buka file APK dari notifikasi atau folder <em>Download</em>.</span>
-          <span><strong>3.</strong> Jika muncul peringatan keamanan, pilih <em>Izinkan dari sumber ini</em> lalu tekan <strong>Instal</strong>.</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <style>
-    /* ================= LUXURY PRICELIST ================= */
     .pricing-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1391,143 +1358,146 @@
       background: #27272a;
     }
 
-    /* ================= SIMULATION & DOWNLOAD ================= */
-    .sim-card {
-      max-width: 720px;
-      margin: 0 auto;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
-      padding: 20px;
-      box-shadow: var(--shadow-md);
-    }
-
-    .sim-controls {
-      display: grid;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .sim-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .sim-btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .download-single-wrap {
-      max-width: 560px;
-      margin: 0 auto 20px;
-    }
-
-    .download-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 24px 22px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .download-card.featured {
-      background: linear-gradient(180deg, #f4fbf8 0%, #ffffff 100%);
-      border-color: var(--green-border);
-      box-shadow: var(--shadow-md);
-    }
-
-    .download-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .download-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      font-size: 21px;
-    }
-
-    .download-card h3 {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .download-card p {
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
-    .download-meta {
-      list-style: none;
-      display: grid;
-      gap: 6px;
-      font-size: 13px;
-      color: var(--ink);
-      font-weight: 500;
-      padding-top: 4px;
-    }
-
-    .download-meta i {
-      color: var(--green-main);
-      margin-right: 7px;
-      width: 14px;
-      text-align: center;
-    }
-
-    .download-actions {
-      margin-top: auto;
-      padding-top: 8px;
-    }
-
-    .install-guide {
-      background: var(--surface);
-      border: 1px dashed var(--green-border);
-      border-radius: var(--radius-md);
-      padding: 16px 20px;
-    }
-
-    .install-guide-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--green-dark);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .install-steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
     @media (max-width: 960px) {
+      .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
       .pricing-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    @media (max-width: 768px) {
-      .install-steps {
+    @media (max-width: 640px) {
+      .feature-grid,
+      .module-grid {
         grid-template-columns: 1fr;
       }
     }
   </style>
+  <!-- ================= SIMULASI INTERAKTIF LOKAL ================= -->
+  <section class="section section-alt" id="simulasi">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker"><i class="fa-solid fa-flask"></i> Simulasi Interaktif</span>
+        <h2 class="section-title">Coba Alur Sangu Pecil Tanpa Menyentuh Database</h2>
+        <p class="section-subtitle">
+          Seluruh simulasi berjalan 100% di browser menggunakan data contoh—aman dicoba berkali-kali dan tidak tersimpan ke database asli.
+        </p>
+      </div>
+
+      <div class="sim-card">
+        <div class="preview-top">
+          <span class="live-badge"><span class="live-dot"></span> Simulasi Lokal (Aman)</span>
+          <button type="button" class="btn btn-ghost" id="simResetBtn" style="padding: 7px 12px; font-size: 12px;">
+            <i class="fa-solid fa-rotate-left"></i> Reset Simulasi
+          </button>
+        </div>
+
+        <div class="card-santri-demo">
+          <div class="demo-row-top">
+            <div>
+              <div class="demo-label">Santri Contoh • NIS 2026014 • Kamar Al-Ghazali / Kelas 2</div>
+              <div class="demo-name">Ahmad Fauzan</div>
+              <div class="demo-balance" id="simSaldo">Rp 425.000</div>
+            </div>
+            <span class="demo-chip-card"><i class="fa-solid fa-shield-halved"></i> Mode Simulasi</span>
+          </div>
+
+          <div class="demo-stats-3">
+            <div class="demo-mini">
+              <small>Limit Harian</small>
+              <strong id="simLimit">Rp 25.000</strong>
+            </div>
+            <div class="demo-mini">
+              <small>Sisa Limit</small>
+              <strong id="simSisaLimit">Rp 25.000</strong>
+            </div>
+            <div class="demo-mini">
+              <small>Syahriah (Excellent)</small>
+              <strong id="simSyahriah">Belum Lunas</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-controls">
+          <div class="sim-label">1. Simulasi Tarik Tunai Kasir (pilihan nominal menyesuaikan sisa limit):</div>
+          <div id="simQuickWithdraw" class="sim-btn-row"></div>
+
+          <div class="sim-label" style="margin-top: 6px;">2. Simulasi Setor Wali &amp; Pembayaran Syahriah:</div>
+          <div class="sim-btn-row">
+            <button type="button" class="btn btn-ghost" id="simSetorBtn" style="padding: 8px 13px; font-size: 12.5px;">
+              <i class="fa-solid fa-plus"></i> Simulasi Setor +Rp 100.000
+            </button>
+            <button type="button" class="btn btn-primary" id="simBayarSyahriahBtn" style="padding: 8px 13px; font-size: 12.5px;">
+              <i class="fa-solid fa-file-invoice-dollar"></i> Simulasi Bayar Syahriah
+            </button>
+          </div>
+        </div>
+
+        <div class="demo-activity">
+          <div class="demo-activity-head">
+            <span>Riwayat Simulasi</span>
+            <span class="mono" style="color:var(--green-main); font-size:11px;">LOKAL SAJA</span>
+          </div>
+          <div id="simFeed"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= UNDUH APLIKASI ANDROID ================= -->
+  <section class="section" id="unduh">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker"><i class="fa-brands fa-android"></i> Aplikasi Android (APK)</span>
+        <h2 class="section-title">Unduh &amp; Pasang Aplikasi Wali Santri di Android</h2>
+        <p class="section-subtitle">
+          Akses lebih cepat dari layar utama HP orang tua/wali santri tanpa perlu membuka browser berulang kali.
+        </p>
+      </div>
+
+      <div class="download-single-wrap">
+        <article class="download-card featured">
+          <div class="download-head">
+            <div class="download-icon ic-green">
+              <i class="fa-brands fa-android"></i>
+            </div>
+            <span class="pill-green mono">v1.0 • Android 7.0+</span>
+          </div>
+
+          <h3>Sangu Pecil — Wali Santri</h3>
+          <p>
+            Aplikasi khusus orang tua/wali santri untuk memantau saldo, mengatur limit harian, mengajukan setor tunai dengan bukti transfer, dan mengunduh kwitansi syahriah.
+          </p>
+
+          <ul class="download-meta">
+            <li><i class="fa-solid fa-file-zipper"></i> Format: File Installer (.APK)</li>
+            <li><i class="fa-solid fa-shield-halved"></i> Ringan &amp; Sinkron Real-Time</li>
+            <li><i class="fa-solid fa-sliders"></i> Kontrol Limit Harian, PIN &amp; Syahriah</li>
+          </ul>
+
+          <div class="download-actions">
+            <!-- GANTI href DENGAN LINK DOWNLOAD APK WALI SANTRI FINAL -->
+            <a href="https://github.com/sohadstudio/asetsangupecil/releases" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">
+              <i class="fa-solid fa-download"></i> Unduh APK Wali Santri
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="install-guide">
+        <div class="install-guide-title">
+          <i class="fa-solid fa-circle-info"></i> Cara Instalasi File APK di Android:
+        </div>
+        <div class="install-steps">
+          <span><strong>1.</strong> Ketuk tombol <em>Unduh APK Wali Santri</em> di atas dan tunggu hingga selesai.</span>
+          <span><strong>2.</strong> Buka file APK dari notifikasi atau folder <em>Download</em>.</span>
+          <span><strong>3.</strong> Jika muncul peringatan keamanan, pilih <em>Izinkan dari sumber ini</em> lalu tekan <strong>Instal</strong>.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= ARSITEKTUR SISTEM ================= -->
   <section class="section section-alt" id="arsitektur">
     <div class="container">
@@ -1656,6 +1626,7 @@
       </div>
 
       <div class="footer-links">
+        <a href="#dipercaya">Dipercaya</a>
         <a href="#fitur">Fitur</a>
         <a href="#modul">Modul</a>
         <a href="#harga">Harga</a>
@@ -1681,6 +1652,7 @@
         </button>
       </div>
       <nav class="mobile-drawer-links">
+        <a href="#dipercaya">Lembaga Pengguna</a>
         <a href="#fitur">Fitur Utama</a>
         <a href="#modul">Modul Aplikasi</a>
         <a href="#harga">Paket Harga Promo</a>
@@ -1695,6 +1667,130 @@
   </div>
 
   <style>
+    .sim-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .sim-controls {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sim-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .sim-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .download-single-wrap {
+      max-width: 560px;
+      margin: 0 auto 20px;
+    }
+
+    .download-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .download-card.featured {
+      background: linear-gradient(180deg, #f4fbf8 0%, #ffffff 100%);
+      border-color: var(--green-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .download-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .download-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+    }
+
+    .download-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .download-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .download-meta {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink);
+      font-weight: 500;
+      padding-top: 4px;
+    }
+
+    .download-meta i {
+      color: var(--green-main);
+      margin-right: 7px;
+      width: 14px;
+      text-align: center;
+    }
+
+    .download-actions {
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .install-guide {
+      background: var(--surface);
+      border: 1px dashed var(--green-border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+    }
+
+    .install-guide-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .install-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
     .arch-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -2001,6 +2097,12 @@
         flex-direction: column;
         align-items: flex-start;
         padding: 28px 22px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .install-steps {
+        grid-template-columns: 1fr;
       }
     }
   </style>
