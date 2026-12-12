@@ -1,449 +1,2313 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sangu SiPecil — Solusi Finansial &amp; Cashless Pondok Pesantren</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="theme-color" content="#146c49" />
+  <title>Sangu SiPecil</title>
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/sohadstudio/asetsangupecil/main/favicon.png" />
+  <meta name="description" content="Portofolio resmi aplikasi Sangu SiPecil: manajemen uang saku santri, kartu cashless, kontrol limit harian, setoran wali, pembayaran syahriah, paket harga pesantren, simulasi interaktif, dan aplikasi Android." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <style>
+    :root {
+      --green-header: #18724f;
+      --green-dark: #0b4630;
+      --green-card: #116244;
+      --green-main: #1b7a58;
+      --green-bright: #16a34a;
+      --green-soft: #eaf6f1;
+      --green-border: #bfe5d5;
+      --ink: #111827;
+      --muted: #4b5563;
+      --muted-light: #6b7280;
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --line: #e5e7eb;
+      --charcoal: #141414;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --gold: #b45309;
+      --gold-soft: #fef3c7;
+      --gold-border: #fcd34d;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --shadow-sm: 0 4px 16px rgba(17, 24, 39, 0.04);
+      --shadow-md: 0 14px 34px rgba(11, 70, 48, 0.12);
+      --shadow-luxury: 0 20px 44px rgba(11, 70, 48, 0.16);
+      --shadow-hero: 0 24px 54px rgba(8, 59, 39, 0.24);
+    }
+
     *, *::before, *::after {
-      font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
     }
-    .hero-gradient {
-      background: radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.08) 0%, rgba(248, 250, 252, 1) 60%);
+
+    .mono {
+      font-family: 'Geist Mono', monospace;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      height: 36px;
+      width: auto;
+      border-radius: 9px;
+      object-fit: contain;
+      background: transparent;
+      padding: 0;
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid var(--green-border);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--green-main);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--green-main);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(27, 122, 88, 0.24);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-dark);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--green-border);
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      padding: 44px 0 56px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(27, 122, 88, 0.12), transparent 42%),
+        radial-gradient(circle at 10% 80%, rgba(37, 99, 235, 0.06), transparent 45%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.6vw, 48px);
+      font-weight: 800;
+      line-height: 1.13;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--green-main);
+    }
+
+    .hero-desc {
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 560px;
+    }
+
+    .metric-pill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-pill strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .metric-pill span {
+      font-size: 12px;
+      color: var(--muted-light);
+    }
+
+    /* ================= HERO INTERACTIVE PREVIEW CARD ================= */
+    .preview-shell {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: var(--shadow-hero);
+    }
+
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .role-tabs {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .role-tab {
+      border: none;
+      background: transparent;
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .role-tab.active {
+      background: var(--surface);
+      color: var(--green-dark);
+      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.08);
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green-bright);
+    }
+
+    .card-santri-demo {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(52, 211, 153, 0.22), transparent 45%),
+        linear-gradient(135deg, #167550 0%, #0d5036 60%, #083b27 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .demo-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .demo-label {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .demo-name {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .demo-balance {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+
+    .demo-chip-card {
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .demo-stats-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .demo-mini {
+      background: rgba(6, 48, 32, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 11px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+
+    .demo-mini small {
+      display: block;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .demo-mini strong {
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .demo-activity {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fafafa;
+    }
+
+    .demo-activity-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .demo-tx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-top: 1px solid #eceff3;
+      font-size: 12px;
+    }
+
+    .demo-tx-item:first-of-type {
+      border-top: none;
+    }
+
+    .badge-pos {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .badge-neg {
+      background: var(--red-soft);
+      color: var(--red);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .badge-info {
+      background: var(--blue-soft);
+      color: var(--blue);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    /* ================= TRUST / SOCIAL PROOF SECTION ================= */
+    .trust-section {
+      padding: 36px 0;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .trust-label {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted-light);
+      margin-bottom: 18px;
+    }
+
+    .trust-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .trust-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .trust-card:hover {
+      border-color: var(--green-border);
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .trust-logo-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      padding: 5px;
+      flex-shrink: 0;
+    }
+
+    .trust-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .trust-meta {
+      text-align: left;
+    }
+
+    .trust-meta strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .trust-meta span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    @media (max-width: 1020px) {
+      .nav-links,
+      .nav-actions .btn-ghost {
+        display: none;
+      }
+      .menu-toggle {
+        display: inline-grid;
+        place-items: center;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .hero-metrics {
+        grid-template-columns: 1fr;
+      }
+      .brand-tag {
+        display: none;
+      }
     }
   </style>
 </head>
-<body id="top" class="antialiased selection:bg-emerald-600 selection:text-white">
+<body>
 
-  <!-- NAVBAR -->
-  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <!-- Brand -->
-      <a href="#top" class="flex items-center gap-2.5 group">
-        <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-extrabold text-lg shadow-sm group-hover:bg-emerald-800 transition">
-          S
-        </div>
-        <div class="flex flex-col">
-          <span class="text-xs font-bold tracking-wider text-emerald-700 uppercase leading-none">sangu</span>
-          <span class="text-xl font-extrabold text-slate-900 tracking-tight leading-tight">Sangu SiPecil</span>
-        </div>
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="https://raw.githubusercontent.com/sohadstudio/asetsangupecil/main/Sangu%20SiPecil%20Hijau.png" alt="Logo Sangu SiPecil" />
+        <span>Sangu SiPecil</span>
       </a>
 
-      <!-- Navigation Links -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
-        <a href="#keunggulan" class="hover:text-emerald-700 transition">Keunggulan</a>
-        <a href="#dipercaya" class="hover:text-emerald-700 transition">Dipercaya</a>
-        <a href="#fitur" class="hover:text-emerald-700 transition">Fitur</a>
-        <a href="#modul" class="hover:text-emerald-700 transition">Modul</a>
-        <a href="#harga" class="hover:text-emerald-700 transition">Harga</a>
-        <a href="#unduh" class="hover:text-emerald-700 transition">Unduh APK</a>
-        <a href="#faq" class="hover:text-emerald-700 transition">FAQ</a>
-      </nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#dipercaya">Dipercaya</a></li>
+        <li><a href="#fitur">Fitur</a></li>
+        <li><a href="#modul">Modul</a></li>
+        <li><a href="#harga">Harga</a></li>
+        <li><a href="#simulasi">Simulasi</a></li>
+        <li><a href="#unduh">Unduh APK</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
 
-      <!-- CTA Button -->
-      <div class="flex items-center gap-3">
-        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener"
-           class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-          </svg>
-          Hubungi Kami
-        </a>
+      <div class="nav-actions">
+        <a href="#simulasi" class="btn btn-ghost"><i class="fa-solid fa-flask"></i> Coba Simulasi</a>
+        <a href="#kontak" class="btn btn-primary"><i class="fa-brands fa-whatsapp"></i> Hubungi Kami</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi">
+          <i class="fa-solid fa-bars"></i>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section class="hero-gradient pt-12 pb-20 lg:pt-16 lg:pb-24 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+  <!-- ================= HERO SECTION ================= -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <i class="fa-solid fa-shield-halved"></i> Solusi Finansial &amp; Cashless Pondok Pesantren
+        </div>
+        <h1>Kelola Uang Saku &amp; Syahriah Santri <span>Lebih Transparan</span></h1>
+        <p class="hero-desc">
+          <strong>Sangu SiPecil</strong> menghubungkan wali santri, kasir/petugas pondok, dan pengurus dalam satu ekosistem digital—lengkap dengan limit tarik harian otomatis, setoran bukti transfer, kwitansi instan, simulasi interaktif, dan aplikasi Android wali santri.
+        </p>
+        <div class="hero-cta">
+          <a href="#harga" class="btn btn-primary">
+            <i class="fa-solid fa-tags"></i> Lihat Promo Paket
+          </a>
+          <a href="#simulasi" class="btn btn-ghost">
+            <i class="fa-solid fa-flask"></i> Coba Simulasi Interaktif
+          </a>
+        </div>
 
-        <!-- Kolom Kiri -->
-        <div class="lg:col-span-6 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
-            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-            Solusi Finansial &amp; Cashless Pondok Pesantren
+        <div class="hero-metrics">
+          <div class="metric-pill">
+            <strong>Hemat s.d. 44%</strong>
+            <span>Harga promo tahunan</span>
+          </div>
+          <div class="metric-pill">
+            <strong>Limit Otomatis</strong>
+            <span>Kontrol harian &amp; sisa limit</span>
+          </div>
+          <div class="metric-pill">
+            <strong>3 Tingkatan</strong>
+            <span>Classic, Excellent &amp; Royal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE MOCKUP -->
+      <div class="preview-shell">
+        <div class="preview-top">
+          <div class="role-tabs" role="tablist">
+            <button type="button" class="role-tab active" data-demo-role="wali">Portal Wali</button>
+            <button type="button" class="role-tab" data-demo-role="kasir">Kasir / POS</button>
+          </div>
+          <span class="live-badge"><span class="live-dot"></span> Cuplikan UI</span>
+        </div>
+
+        <div class="card-santri-demo">
+          <div class="demo-row-top">
+            <div>
+              <div class="demo-label" id="demoSubLabel">Santri Terdaftar • NIS 2026014</div>
+              <div class="demo-name" id="demoNama">Ahmad Fauzan</div>
+              <div class="demo-balance" id="demoSaldo">Rp 425.000</div>
+            </div>
+            <span class="demo-chip-card" id="demoBadgeRole"><i class="fa-solid fa-credit-card"></i> Kartu Aktif</span>
           </div>
 
-          <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
-            Kelola Uang Saku &amp; Syahriah Santri <span class="text-emerald-700">Lebih Transparan</span>
-          </h1>
-
-          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
-            <strong>Sangu SiPecil</strong> menghubungkan wali santri, kasir/petugas pondok, dan pengurus dalam satu ekosistem digital—lengkap dengan limit tarik harian otomatis, setoran bukti transfer, kwitansi instan, dan aplikasi Android wali santri.
-          </p>
-
-          <!-- CTA Utama -->
-          <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a href="#harga" class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-6 py-3.5 rounded-xl shadow-md shadow-emerald-700/20 transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
-              </svg>
-              Lihat Promo Paket
-            </a>
-            <a href="#unduh" class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold px-6 py-3.5 rounded-xl transition">
-              <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-              </svg>
-              Unduh Aplikasi
-            </a>
-          </div>
-
-          <!-- 3 Kartu Highlight -->
-          <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-4">
-            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
-              <div class="text-sm sm:text-base font-extrabold text-slate-900">Hemat s.d. 44%</div>
-              <div class="text-xs text-slate-500 mt-0.5">Harga promo tahunan</div>
+          <div class="demo-stats-3">
+            <div class="demo-mini">
+              <small id="demoStat1Label">Limit Harian</small>
+              <strong id="demoStat1Val">Rp 25.000</strong>
             </div>
-            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
-              <div class="text-sm sm:text-base font-extrabold text-slate-900">Limit Otomatis</div>
-              <div class="text-xs text-slate-500 mt-0.5">Kontrol harian &amp; sisa limit</div>
+            <div class="demo-mini">
+              <small id="demoStat2Label">Sisa Limit</small>
+              <strong id="demoStat2Val">Rp 15.000</strong>
             </div>
-            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
-              <div class="text-sm sm:text-base font-extrabold text-slate-900">3 Tingkatan</div>
-              <div class="text-xs text-slate-500 mt-0.5">Classic, Excellent &amp; Royal</div>
+            <div class="demo-mini">
+              <small id="demoStat3Label">Syahriah</small>
+              <strong id="demoStat3Val">Rp 0</strong>
             </div>
           </div>
         </div>
 
-        <!-- Kolom Kanan: Gambar Mockup Aplikasi -->
-        <div class="lg:col-span-6 flex justify-center lg:justify-end">
-          <div class="relative w-full max-w-lg">
-            <div class="absolute -inset-4 bg-gradient-to-tr from-emerald-500/20 to-teal-300/20 rounded-3xl blur-2xl -z-10"></div>
+        <div class="demo-activity">
+          <div class="demo-activity-head">
+            <span id="demoFeedTitle">Aktivitas Terbaru</span>
+            <span class="mono" style="color:var(--green-main); font-size:11px;">SYNC OK</span>
+          </div>
+          <div id="demoFeedList">
+            <div class="demo-tx-item">
+              <span><strong>Tarik Tunai</strong> • Koperasi</span>
+              <span class="badge-neg">-Rp 10.000</span>
+            </div>
+            <div class="demo-tx-item">
+              <span><strong>Setor Tunai</strong> • SeaBank</span>
+              <span class="badge-pos">+Rp 200.000</span>
+            </div>
+            <div class="demo-tx-item">
+              <span><strong>Syahriah</strong> • Desember</span>
+              <span class="badge-info">Lunas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TELAH DIPERCAYAI ================= -->
+  <section class="trust-section" id="dipercaya">
+    <div class="container">
+      <div class="trust-label">
+        Telah Dipercaya &amp; Digunakan oleh Lembaga Pesantren
+      </div>
+
+      <div class="trust-list">
+        <div class="trust-card">
+          <div class="trust-logo-wrap">
             <img
-              src="mockup-app.png"
-              alt="Tampilan Aplikasi Mobile Sangu SiPecil"
-              class="w-full h-auto rounded-3xl shadow-2xl border border-slate-200/60 object-cover"
+              src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Logo%20NU%20Raden%20Keunyeup%20Transparan.png"
+              alt="Logo PPS. NU Raden Keunyeup"
             />
           </div>
+          <div class="trust-meta">
+            <strong>PPS. NU Raden Keunyeup</strong>
+            <span>Kab. Tangerang - Banten</span>
+          </div>
         </div>
-
       </div>
     </div>
   </section>
-
-  <!-- KEUNGGULAN SISTEM -->
-  <section id="keunggulan" class="py-16 lg:py-24 bg-white border-t border-slate-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mx-auto text-center space-y-3 mb-14">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider">
-          Keunggulan Sistem
-        </span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          Dirancang Khusus untuk Kebutuhan Pondok Pesantren
-        </h2>
-        <p class="text-slate-600 text-base">
-          Mengurangi risiko salah catat, mempercepat rekonsiliasi keuangan, dan memberikan ketenangan bagi wali santri maupun pengurus.
+  <!-- ================= FITUR UTAMA ================= -->
+  <section class="section" id="fitur">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker"><i class="fa-solid fa-sparkles"></i> Keunggulan Sistem</span>
+        <h2 class="section-title">Dirancang untuk Keamanan, Transparansi, dan Kemudahan Operasional</h2>
+        <p class="section-subtitle">
+          Mengurangi risiko uang tunai berlebih di pondok sambil memberi ketenangan bagi wali santri serta pencatatan rapi bagi pengurus.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-        <div class="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition">
-          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-            </svg>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-2">Kontrol Limit &amp; Saldo Real-Time</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Atur batas penarikan harian santri dengan pemantauan sisa limit otomatis sehingga penggunaan uang saku lebih terukur dan transparan.
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon ic-green"><i class="fa-solid fa-gauge-high"></i></div>
+          <h3>Kontrol Limit Harian &amp; Sisa Limit</h3>
+          <p>
+            Wali santri dapat mengatur batas penarikan harian dan memantau sisa limit berjalan secara langsung agar pengeluaran santri tetap terukur.
           </p>
-        </div>
+        </article>
 
-        <div class="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition">
-          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/>
-            </svg>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-2">Pencatatan Syahriah &amp; Setoran Terpusat</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Kelola setoran transfer beserta bukti unggahan, status pembayaran syahriah, dan riwayat transaksi kasir dalam satu alur yang rapi.
+        <article class="feature-card">
+          <div class="feature-icon ic-blue"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+          <h3>Setor Tunai &amp; Syahriah Terintegrasi</h3>
+          <p>
+            Mendukung transfer bank, e-wallet, QRIS dinamis dengan nominal otomatis, unggah bukti transfer, hingga cetak kwitansi digital syahriah.
           </p>
-        </div>
+        </article>
 
-        <div class="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition">
-          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-            </svg>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-2">Akses Mudah untuk Wali Santri</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Wali santri dapat memantau mutasi saldo dan status administrasi putra-putrinya secara praktis melalui portal maupun aplikasi Android.
+        <article class="feature-card">
+          <div class="feature-icon ic-amber"><i class="fa-solid fa-cash-register"></i></div>
+          <h3>Transaksi Kasir Cepat &amp; Tervalidasi</h3>
+          <p>
+            Petugas kasir memproses penarikan atau pembayaran santri dengan verifikasi saldo, batas limit harian, dan update saldo otomatis.
           </p>
-        </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon ic-slate"><i class="fa-solid fa-database"></i></div>
+          <h3>Rekap Terpusat &amp; Berbasis Cloud</h3>
+          <p>
+            Data santri, mutasi saldo, status setor tunai, dan rekap bulanan tersimpan terstruktur dan dapat diakses lintas perangkat tanpa instalasi rumit.
+          </p>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- TELAH DIPERCAYA & DIGUNAKAN OLEH LEMBAGA PESANTREN -->
-  <section id="dipercaya" class="py-12 bg-slate-50/90 border-y border-slate-200/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <p class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-6">
-        Telah Dipercaya &amp; Digunakan oleh Lembaga Pesantren
-      </p>
-
-      <div class="flex flex-wrap items-center justify-center gap-4">
-        <div class="inline-flex items-center gap-3.5 bg-white px-6 py-4 rounded-2xl border border-slate-200 shadow-sm text-left">
-          <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 font-extrabold text-sm shrink-0">
-            NU
-          </div>
-          <div>
-            <div class="text-sm sm:text-base font-bold text-slate-900">PPS. NU Raden Keunyeup</div>
-            <div class="text-xs text-slate-500">Kab. Tangerang - Banten</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FITUR UTAMA -->
-  <section id="fitur" class="py-16 lg:py-24 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mx-auto text-center space-y-3 mb-14">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider">
-          Fitur Utama
-        </span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          Kelengkapan Fitur Operasional Harian
-        </h2>
-        <p class="text-slate-600 text-base">
-          Dirancang agar alur setoran, penarikan, serta pembayaran syahriah berjalan tertib dan mudah diaudit.
+  <!-- ================= MODUL APLIKASI ================= -->
+  <section class="section section-alt" id="modul">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker"><i class="fa-solid fa-cubes"></i> Ekosistem 4 Modul</span>
+        <h2 class="section-title">Alur Kerja Terpisah Sesuai Peran Pengguna</h2>
+        <p class="section-subtitle">
+          Setiap peran memiliki antarmuka yang fokus pada tugasnya sehingga navigasi lebih cepat, aman, dan minim kesalahan input.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="p-6 rounded-2xl border border-slate-200/80 bg-white shadow-sm">
-          <h3 class="text-base font-bold text-slate-900 mb-1.5">Limit Harian &amp; Sisa Limit</h3>
-          <p class="text-sm text-slate-600">Pengaturan batas penarikan harian santri beserta kalkulasi sisa limit otomatis.</p>
-        </div>
+      <div class="module-grid">
+        <article class="module-card">
+          <div class="module-top">
+            <span class="module-code mono">01 / LOGIN.HTML</span>
+            <span class="pill-soft">Autentikasi</span>
+          </div>
+          <h3>Portal Masuk Santri &amp; Wali</h3>
+          <p>
+            Halaman gerbang masuk berbasis NIS dan PIN/token sesi dengan opsi penyimpanan sesi aman serta proteksi akses langsung ke dashboard.
+          </p>
+          <ul class="module-points">
+            <li><i class="fa-solid fa-check"></i> Validasi NIS &amp; PIN santri</li>
+            <li><i class="fa-solid fa-check"></i> Redirect otomatis saat sesi aktif</li>
+            <li><i class="fa-solid fa-check"></i> Tampilan responsif mobile-first</li>
+          </ul>
+        </article>
 
-        <div class="p-6 rounded-2xl border border-slate-200/80 bg-white shadow-sm">
-          <h3 class="text-base font-bold text-slate-900 mb-1.5">Setoran &amp; Bukti Transfer</h3>
-          <p class="text-sm text-slate-600">Pencatatan setoran tunai maupun transfer lengkap dengan lampiran bukti pembayaran.</p>
-        </div>
+        <article class="module-card featured">
+          <div class="module-top">
+            <span class="module-code mono">02 / WALISANTRI.HTML</span>
+            <span class="pill-green">Utama Wali</span>
+          </div>
+          <h3>Dashboard Wali Santri</h3>
+          <p>
+            Pusat kendali wali untuk memantau saldo, limit harian, sisa limit, riwayat transaksi, pengajuan setor tunai, dan status syahriah bulanan.
+          </p>
+          <ul class="module-points">
+            <li><i class="fa-solid fa-check"></i> Ubah limit harian &amp; PIN santri</li>
+            <li><i class="fa-solid fa-check"></i> Setor tunai + kompresi bukti transfer</li>
+            <li><i class="fa-solid fa-check"></i> Kwitansi syahriah PNG siap unduh</li>
+          </ul>
+        </article>
 
-        <div class="p-6 rounded-2xl border border-slate-200/80 bg-white shadow-sm">
-          <h3 class="text-base font-bold text-slate-900 mb-1.5">Manajemen Syahriah</h3>
-          <p class="text-sm text-slate-600">Pantau status tagihan dan pelunasan syahriah bulanan santri secara terstruktur.</p>
-        </div>
+        <article class="module-card">
+          <div class="module-top">
+            <span class="module-code mono">03 / TRANSAKSI.HTML</span>
+            <span class="pill-soft">Petugas / Kasir</span>
+          </div>
+          <h3>Loket Transaksi Santri</h3>
+          <p>
+            Antarmuka kasir untuk mencari data santri, mengecek saldo dan sisa limit, serta mencatat transaksi penarikan dengan nominal cepat.
+          </p>
+          <ul class="module-points">
+            <li><i class="fa-solid fa-check"></i> Pencarian santri instan</li>
+            <li><i class="fa-solid fa-check"></i> Nominal cepat menyesuaikan sisa limit</li>
+            <li><i class="fa-solid fa-check"></i> Pencatatan mutasi langsung</li>
+          </ul>
+        </article>
 
-        <div class="p-6 rounded-2xl border border-slate-200/80 bg-white shadow-sm">
-          <h3 class="text-base font-bold text-slate-900 mb-1.5">Kwitansi &amp; Riwayat Aktivitas</h3>
-          <p class="text-sm text-slate-600">Catat setiap transaksi kasir, penarikan koperasi, dan setoran dengan histori jelas.</p>
-        </div>
-
-        <div class="p-6 rounded-2xl border border-slate-200/80 bg-white shadow-sm">
-          <h3 class="text-base font-bold text-slate-900 mb-1.5">Portal Wali &amp; Kasir / POS</h3>
-          <p class="text-sm text-slate-600">Pemisahan akses yang rapi antara pemantauan wali santri dan operasional petugas.</p>
-        </div>
-
-        <div class="p-6 rounded-2xl border border-slate-200/80 bg-white shadow-sm">
-          <h3 class="text-base font-bold text-slate-900 mb-1.5">Sinkronisasi Status Santri</h3>
-          <p class="text-sm text-slate-600">Identitas NIS, status kartu aktif, dan saldo tampil ringkas serta mudah diperiksa.</p>
-        </div>
+        <article class="module-card">
+          <div class="module-top">
+            <span class="module-code mono">04 / ADMIN.HTML</span>
+            <span class="pill-soft">Pengurus &amp; Bendahara</span>
+          </div>
+          <h3>Panel Pengelola &amp; Verifikasi</h3>
+          <p>
+            Panel manajemen untuk verifikasi pengajuan setor tunai, pemantauan data santri (kamar, kelas sekolah, saldo), serta rekap keuangan.
+          </p>
+          <ul class="module-points">
+            <li><i class="fa-solid fa-check"></i> Persetujuan &amp; penolakan setor tunai</li>
+            <li><i class="fa-solid fa-check"></i> Pemisahan data kamar &amp; kelas sekolah</li>
+            <li><i class="fa-solid fa-check"></i> Monitoring tagihan syahriah</li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- MODUL EKOSISTEM -->
-  <section id="modul" class="py-16 lg:py-24 bg-slate-50 border-t border-slate-200/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mx-auto text-center space-y-3 mb-14">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider">
-          Modul Ekosistem
-        </span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          Terhubung dalam Satu Alur Kerja
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <h3 class="text-lg font-bold text-slate-900 mb-2">Portal Wali Santri</h3>
-          <p class="text-sm text-slate-600">Cek saldo, sisa limit harian, status syahriah, dan aktivitas terbaru santri kapan saja.</p>
-        </div>
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <h3 class="text-lg font-bold text-slate-900 mb-2">Kasir / POS Pondok</h3>
-          <p class="text-sm text-slate-600">Proses setoran, penarikan, dan pembayaran syahriah dengan pencatatan cepat dan akurat.</p>
-        </div>
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <h3 class="text-lg font-bold text-slate-900 mb-2">Panel Pengurus / Admin</h3>
-          <p class="text-sm text-slate-600">Kelola data santri, konfigurasi limit, verifikasi setoran, serta rekap laporan pondok.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HARGA / TINGKATAN PAKET -->
-  <section id="harga" class="py-16 lg:py-24 bg-white border-t border-slate-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mx-auto text-center space-y-3 mb-14">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider">
-          Harga &amp; Paket
-        </span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          3 Tingkatan Paket Sesuai Skala Pondok
-        </h2>
-        <p class="text-slate-600 text-base">
-          Tersedia pilihan paket <strong>Classic</strong>, <strong>Excellent</strong>, dan <strong>Royal</strong> dengan penawaran hemat s.d. 44% untuk paket tahunan.
+  <!-- ================= PRICELIST / PAKET LAYANAN ================= -->
+  <section class="section" id="harga">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker"><i class="fa-solid fa-crown"></i> Penawaran Spesial Pesantren</span>
+        <h2 class="section-title">Paket Eksklusif Sangu SiPecil dengan Diskon Tahunan</h2>
+        <p class="section-subtitle">
+          Pilih paket sesuai kebutuhan operasional lembaga Anda—mulai dari penitipan uang saku, pembayaran syahriah / KAS pesantren, hingga edisi lengkap yang segera terbit.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="p-7 rounded-2xl border border-slate-200 bg-slate-50/60 flex flex-col justify-between">
-          <div>
-            <h3 class="text-xl font-bold text-slate-900">Classic</h3>
-            <p class="text-sm text-slate-600 mt-2">Cocok untuk pondok pesantren yang memulai digitalisasi uang saku &amp; syahriah.</p>
-            <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
-              <li>&#10003; Pencatatan saldo &amp; limit harian</li>
-              <li>&#10003; Riwayat aktivitas transaksi</li>
-              <li>&#10003; Akses portal wali santri</li>
-            </ul>
+      <div class="pricing-grid">
+        <!-- 1. CLASSIC -->
+        <article class="price-card">
+          <div class="price-top">
+            <span class="price-tier">Classic</span>
+            <span class="discount-pill">DISKON 33%</span>
           </div>
-          <a href="https://wa.me/6281234567890?text=Halo%20Sangu%20SiPecil,%20saya%20ingin%20tanya%20paket%20Classic"
-             target="_blank" rel="noopener"
-             class="mt-8 block text-center bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-semibold py-3 rounded-xl transition">
-            Konsultasi Classic
+
+          <div class="price-box">
+            <div class="price-strike">Rp1.499.000</div>
+            <div class="price-amount">Rp999.000</div>
+            <div class="price-saving-row">
+              <span class="price-period">per tahun</span>
+              <span class="saving-tag"><i class="fa-solid fa-sparkles"></i> Hemat Rp500.000</span>
+            </div>
+          </div>
+
+          <p class="price-desc">
+            Fokus pada penitipan dan pengelolaan uang saku santri secara praktis dan terkontrol tanpa fitur bayar syahriah.
+          </p>
+
+          <ul class="price-features">
+            <li><i class="fa-solid fa-check ic-ok"></i> Penitipan &amp; mutasi saldo uang saku santri</li>
+            <li><i class="fa-solid fa-check ic-ok"></i> Kontrol limit harian &amp; sisa limit berjalan</li>
+            <li><i class="fa-solid fa-check ic-ok"></i> Pengajuan setor tunai &amp; portal wali, kasir, admin</li>
+            <li class="muted-item"><i class="fa-solid fa-xmark ic-off"></i> Tanpa fitur pembayaran syahriah / KAS pesantren</li>
+          </ul>
+
+          <div class="price-cta">
+            <a href="https://wa.me/6285111311421?text=Assalamu%27alaikum%2C%20saya%20tertarik%20promo%20paket%20Sangu%20Pecil%20Classic%20Rp999.000%2Ftahun." target="_blank" rel="noopener" class="btn btn-ghost" style="width:100%;">
+              <i class="fa-brands fa-whatsapp"></i> Ambil Promo Classic
+            </a>
+          </div>
+        </article>
+
+        <!-- 2. EXCELLENT -->
+        <article class="price-card recommended">
+          <div class="price-top">
+            <div>
+              <span class="price-tier">Excellent</span>
+              <div class="tier-sublabel">Paling Diminati Lembaga</div>
+            </div>
+            <span class="discount-pill hot">DISKON 38%</span>
+          </div>
+
+          <div class="price-box">
+            <div class="price-strike">Rp3.999.000</div>
+            <div class="price-amount">Rp2.499.000</div>
+            <div class="price-saving-row">
+              <span class="price-period">per tahun</span>
+              <span class="saving-tag gold"><i class="fa-solid fa-gem"></i> Hemat Rp1.500.000</span>
+            </div>
+          </div>
+
+          <p class="price-desc">
+            Solusi finansial menyeluruh dengan fitur penitipan uang saku sekaligus pembayaran syahriah / KAS pesantren.
+          </p>
+
+          <ul class="price-features">
+            <li><i class="fa-solid fa-check ic-ok"></i> Semua fitur paket <strong>Classic</strong></li>
+            <li><i class="fa-solid fa-check ic-ok"></i> Fitur pembayaran syahriah / KAS pesantren</li>
+            <li><i class="fa-solid fa-check ic-ok"></i> Rekap status tagihan &amp; kwitansi digital bulanan</li>
+            <li><i class="fa-solid fa-check ic-ok"></i> Ideal untuk manajemen keuangan pesantren terpadu</li>
+          </ul>
+
+          <div class="price-cta">
+            <a href="https://wa.me/6285111311421?text=Assalamu%27alaikum%2C%20saya%20tertarik%20promo%20paket%20Sangu%20Pecil%20Excellent%20Rp2.499.000%2Ftahun." target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">
+              <i class="fa-brands fa-whatsapp"></i> Ambil Promo Excellent
+            </a>
+          </div>
+        </article>
+
+        <!-- 3. ROYAL (SEGERA TERBIT) -->
+        <article class="price-card royal">
+          <div class="price-top">
+            <div>
+              <span class="price-tier">Royal</span>
+              <div class="tier-sublabel soon-text"><i class="fa-solid fa-hourglass-half"></i> Segera Terbit</div>
+            </div>
+            <span class="discount-pill royal-pill">DISKON 44%</span>
+          </div>
+
+          <div class="price-box">
+            <div class="price-strike">Rp8.999.000</div>
+            <div class="price-amount">Rp4.999.000</div>
+            <div class="price-saving-row">
+              <span class="price-period">per tahun • Segera Terbit</span>
+              <span class="saving-tag gold"><i class="fa-solid fa-crown"></i> Hemat Rp4.000.000</span>
+            </div>
+          </div>
+
+          <p class="price-desc">
+            Edisi terlengkap yang segera terbit untuk pemantauan keseharian santri seperti absen ngaji dan progres santri.
+          </p>
+
+          <ul class="price-features">
+            <li><i class="fa-solid fa-clock ic-soon"></i> Semua keunggulan sistem keuangan santri</li>
+            <li><i class="fa-solid fa-clock ic-soon"></i> Fitur absen ngaji santri (Segera Terbit)</li>
+            <li><i class="fa-solid fa-clock ic-soon"></i> Pencatatan &amp; pantauan progres santri (Segera Terbit)</li>
+            <li><i class="fa-solid fa-clock ic-soon"></i> Prioritas info &amp; akses edisi lanjutan</li>
+          </ul>
+
+          <div class="price-cta">
+            <a href="https://wa.me/6285111311421?text=Assalamu%27alaikum%2C%20saya%20ingin%20booking%20info%20promo%20paket%20Sangu%20Pecil%20Royal%20Rp4.999.000%2Ftahun%20(Segera%20Terbit)." target="_blank" rel="noopener" class="btn btn-dark" style="width:100%;">
+              <i class="fa-regular fa-bell"></i> Info Rilis Paket Royal
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-alt {
+      background: #ffffff;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 40px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(24px, 3.4vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    .ic-green { background: var(--green-soft); color: var(--green-dark); }
+    .ic-blue  { background: var(--blue-soft); color: var(--blue); }
+    .ic-amber { background: var(--amber-soft); color: var(--amber); }
+    .ic-slate { background: #f1f5f9; color: var(--charcoal); }
+
+    .feature-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .feature-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .module-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .module-card.featured {
+      background: linear-gradient(180deg, #f4fbf8 0%, #ffffff 100%);
+      border-color: var(--green-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .module-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .module-code {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted-light);
+    }
+
+    .pill-soft {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      color: var(--ink);
+    }
+
+    .pill-green {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .module-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .module-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .module-points {
+      list-style: none;
+      margin-top: auto;
+      padding-top: 6px;
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .module-points i {
+      color: var(--green-bright);
+      margin-right: 6px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .price-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .price-card.recommended {
+      background:
+        radial-gradient(circle at 90% 8%, rgba(22, 163, 74, 0.1), transparent 42%),
+        linear-gradient(180deg, #f3fbf7 0%, #ffffff 100%);
+      border: 1.5px solid var(--green-main);
+      box-shadow: var(--shadow-luxury);
+    }
+
+    .price-card.royal {
+      background:
+        radial-gradient(circle at 90% 8%, rgba(217, 119, 6, 0.12), transparent 45%),
+        linear-gradient(180deg, #fffdf7 0%, #ffffff 100%);
+      border: 1.5px solid var(--gold-border);
+      box-shadow: 0 14px 32px rgba(180, 83, 9, 0.09);
+    }
+
+    .price-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price-tier {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .tier-sublabel {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--green-main);
+      margin-top: 2px;
+    }
+
+    .tier-sublabel.soon-text {
+      color: var(--gold);
+    }
+
+    .discount-pill {
+      font-family: 'Geist Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid var(--green-border);
+      white-space: nowrap;
+    }
+
+    .discount-pill.hot {
+      background: var(--charcoal);
+      color: #ffffff;
+      border-color: var(--charcoal);
+    }
+
+    .discount-pill.royal-pill {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--gold-border);
+    }
+
+    .price-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+    .price-card.recommended .price-box {
+      background: rgba(234, 246, 241, 0.55);
+      border-color: var(--green-border);
+    }
+
+    .price-card.royal .price-box {
+      background: rgba(254, 243, 199, 0.35);
+      border-color: var(--gold-border);
+    }
+
+    .price-strike {
+      font-family: 'Geist Mono', monospace;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #9ca3af;
+      text-decoration: line-through;
+      margin-bottom: 2px;
+    }
+
+    .price-amount {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--green-dark);
+      line-height: 1.15;
+    }
+
+    .price-card.royal .price-amount {
+      color: #78350f;
+    }
+
+    .price-saving-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .price-period {
+      font-size: 12px;
+      color: var(--muted-light);
+      font-weight: 600;
+    }
+
+    .saving-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .saving-tag.gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .price-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .price-features {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .price-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .price-features .ic-ok {
+      color: var(--green-bright);
+      margin-top: 3px;
+    }
+
+    .price-features .ic-off {
+      color: #9ca3af;
+      margin-top: 3px;
+    }
+
+    .price-features .ic-soon {
+      color: var(--gold);
+      margin-top: 3px;
+    }
+
+    .price-features li.muted-item {
+      color: var(--muted-light);
+    }
+
+    .price-cta {
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .btn-dark {
+      background: var(--charcoal);
+      color: #ffffff;
+    }
+
+    .btn-dark:hover {
+      background: #27272a;
+    }
+
+    @media (max-width: 960px) {
+      .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .feature-grid,
+      .module-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <!-- ================= SIMULASI INTERAKTIF LOKAL ================= -->
+  <section class="section section-alt" id="simulasi">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker"><i class="fa-solid fa-flask"></i> Simulasi Interaktif</span>
+        <h2 class="section-title">Coba Alur Sangu SiPecil Tanpa Menyentuh Database</h2>
+        <p class="section-subtitle">
+          Seluruh simulasi berjalan 100% di browser menggunakan data contoh—aman dicoba berkali-kali dan tidak tersimpan ke database asli.
+        </p>
+      </div>
+
+      <div class="sim-card">
+        <div class="preview-top">
+          <span class="live-badge"><span class="live-dot"></span> Simulasi Lokal (Aman)</span>
+          <button type="button" class="btn btn-ghost" id="simResetBtn" style="padding: 7px 12px; font-size: 12px;">
+            <i class="fa-solid fa-rotate-left"></i> Reset Simulasi
+          </button>
+        </div>
+
+        <div class="card-santri-demo">
+          <div class="demo-row-top">
+            <div>
+              <div class="demo-label">Santri Contoh • NIS 2026014 • Kamar Al-Ghazali / Kelas 2</div>
+              <div class="demo-name">Ahmad Fauzan</div>
+              <div class="demo-balance" id="simSaldo">Rp 425.000</div>
+            </div>
+            <span class="demo-chip-card"><i class="fa-solid fa-shield-halved"></i> Mode Simulasi</span>
+          </div>
+
+          <div class="demo-stats-3">
+            <div class="demo-mini">
+              <small>Limit Harian</small>
+              <strong id="simLimit">Rp 25.000</strong>
+            </div>
+            <div class="demo-mini">
+              <small>Sisa Limit</small>
+              <strong id="simSisaLimit">Rp 25.000</strong>
+            </div>
+            <div class="demo-mini">
+              <small>Syahriah (Excellent)</small>
+              <strong id="simSyahriah">Belum Lunas</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-controls">
+          <div class="sim-label">1. Simulasi Tarik Tunai Kasir (pilihan nominal menyesuaikan sisa limit):</div>
+          <div id="simQuickWithdraw" class="sim-btn-row"></div>
+
+          <div class="sim-label" style="margin-top: 6px;">2. Simulasi Setor Wali &amp; Pembayaran Syahriah:</div>
+          <div class="sim-btn-row">
+            <button type="button" class="btn btn-ghost" id="simSetorBtn" style="padding: 8px 13px; font-size: 12.5px;">
+              <i class="fa-solid fa-plus"></i> Simulasi Setor +Rp 100.000
+            </button>
+            <button type="button" class="btn btn-primary" id="simBayarSyahriahBtn" style="padding: 8px 13px; font-size: 12.5px;">
+              <i class="fa-solid fa-file-invoice-dollar"></i> Simulasi Bayar Syahriah
+            </button>
+          </div>
+        </div>
+
+        <div class="demo-activity">
+          <div class="demo-activity-head">
+            <span>Riwayat Simulasi</span>
+            <span class="mono" style="color:var(--green-main); font-size:11px;">LOKAL SAJA</span>
+          </div>
+          <div id="simFeed"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= UNDUH APLIKASI ANDROID ================= -->
+  <section class="section" id="unduh">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker"><i class="fa-brands fa-android"></i> Aplikasi Android (APK)</span>
+        <h2 class="section-title">Unduh &amp; Pasang Aplikasi Wali Santri di Android</h2>
+        <p class="section-subtitle">
+          Akses lebih cepat dari layar utama HP orang tua/wali santri tanpa perlu membuka browser berulang kali.
+        </p>
+      </div>
+
+      <div class="download-single-wrap">
+        <article class="download-card featured">
+          <div class="download-head">
+            <div class="download-icon ic-green">
+              <i class="fa-brands fa-android"></i>
+            </div>
+            <span class="pill-green mono">v1.0 • Android 7.0+</span>
+          </div>
+
+          <h3>Sangu SiPecil — Wali Santri</h3>
+          <p>
+            Aplikasi khusus orang tua/wali santri untuk memantau saldo, mengatur limit harian, mengajukan setor tunai dengan bukti transfer, dan mengunduh kwitansi syahriah.
+          </p>
+
+          <ul class="download-meta">
+            <li><i class="fa-solid fa-file-zipper"></i> Format: File Installer (.APK)</li>
+            <li><i class="fa-solid fa-shield-halved"></i> Ringan &amp; Sinkron Real-Time</li>
+            <li><i class="fa-solid fa-sliders"></i> Kontrol Limit Harian, PIN &amp; Syahriah</li>
+          </ul>
+
+          <div class="download-actions">
+            <!-- GANTI href DENGAN LINK DOWNLOAD APK WALI SANTRI FINAL -->
+            <a href="https://github.com/sohadstudio/asetsangupecil/releases" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">
+              <i class="fa-solid fa-download"></i> Unduh APK Wali Santri
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="install-guide">
+        <div class="install-guide-title">
+          <i class="fa-solid fa-circle-info"></i> Cara Instalasi File APK di Android:
+        </div>
+        <div class="install-steps">
+          <span><strong>1.</strong> Ketuk tombol <em>Unduh APK Wali Santri</em> di atas dan tunggu hingga selesai.</span>
+          <span><strong>2.</strong> Buka file APK dari notifikasi atau folder <em>Download</em>.</span>
+          <span><strong>3.</strong> Jika muncul peringatan keamanan, pilih <em>Izinkan dari sumber ini</em> lalu tekan <strong>Instal</strong>.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ARSITEKTUR SISTEM ================= -->
+  <section class="section section-alt" id="arsitektur">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker"><i class="fa-solid fa-diagram-project"></i> Arsitektur &amp; Alur Data</span>
+        <h2 class="section-title">Ringan, Terukur, dan Mudah Dikembangkan</h2>
+        <p class="section-subtitle">
+          Dibangun menggunakan teknologi web standar agar bisa diakses langsung lewat browser HP maupun desktop tanpa instalasi aplikasi berat.
+        </p>
+      </div>
+
+      <div class="arch-grid">
+        <div class="arch-box">
+          <div class="arch-step mono">LAYER 01</div>
+          <h3>Antarmuka Web Responsif</h3>
+          <p>
+            HTML5, CSS3, dan Vanilla JavaScript dengan tata letak adaptif untuk layar ponsel wali santri maupun tablet/komputer kasir.
+          </p>
+          <div class="arch-tags">
+            <span>HTML / CSS / JS</span>
+            <span>Mobile-First</span>
+          </div>
+        </div>
+
+        <div class="arch-box">
+          <div class="arch-step mono">LAYER 02</div>
+          <h3>API &amp; Logika Bisnis</h3>
+          <p>
+            Google Apps Script sebagai penghubung aman untuk validasi sesi/PIN, perhitungan limit harian, setoran, dan pembayaran syahriah.
+          </p>
+          <div class="arch-tags">
+            <span>Apps Script API</span>
+            <span>Aturan Limit</span>
+          </div>
+        </div>
+
+        <div class="arch-box">
+          <div class="arch-step mono">LAYER 03</div>
+          <h3>Basis Data &amp; Arsip Bukti</h3>
+          <p>
+            Google Sheets untuk rekap santri, kamar, kelas sekolah, dan mutasi, dipadukan dengan penyimpanan arsip bukti transfer yang tertata.
+          </p>
+          <div class="arch-tags">
+            <span>Google Sheets</span>
+            <span>Arsip Bukti</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ INTERAKTIF ================= -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker"><i class="fa-solid fa-circle-question"></i> Pertanyaan Umum</span>
+        <h2 class="section-title">Hal yang Paling Sering Ditanyakan Lembaga &amp; Wali</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-q">
+            <span>Apa perbedaan paket Classic, Excellent, dan Royal?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-a">
+            <strong>Classic</strong> (Rp999.000/tahun dari Rp1.499.000, hemat Rp500.000) fokus pada penitipan uang saku tanpa fitur bayar syahriah. <strong>Excellent</strong> (Rp2.499.000/tahun dari Rp3.999.000, hemat Rp1.500.000) sudah mencakup fitur pembayaran syahriah / KAS pesantren. Sedangkan <strong>Royal</strong> (Rp4.999.000/tahun dari Rp8.999.000, hemat Rp4.000.000 • segera terbit) disiapkan untuk fitur lengkap seperti absen ngaji dan progres santri.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Apakah simulasi interaktif di halaman ini masuk ke database?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-a">
+            Tidak. Seluruh simulasi dijalankan secara lokal di browser menggunakan data contoh sehingga aman dicoba tanpa memengaruhi database maupun catatan transaksi asli.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Apakah aplikasi perlu diinstal di HP wali santri?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-a">
+            Wali santri dapat mengunduh dan memasang file APK Wali Santri langsung di Android, atau tetap mengaksesnya lewat browser.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA & KONTAK ================= -->
+  <section class="section section-alt" id="kontak">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <span class="cta-badge"><i class="fa-solid fa-rocket"></i> Implementasi &amp; Kustomisasi</span>
+          <h2>Siap Menerapkan Sangu SiPecil di Pesantren atau Lembaga Anda?</h2>
+          <p>
+            Amankan harga promo tahunan untuk paket Classic atau Excellent, atau hubungi kami untuk informasi rilis paket Royal.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a href="https://wa.me/6285111311421?text=Assalamu%27alaikum%2C%20saya%20tertarik%20mengetahui%20detail%20promo%20aplikasi%20Sangu%20Pecil." target="_blank" rel="noopener" class="btn btn-cta-light">
+            <i class="fa-brands fa-whatsapp"></i> Konsultasi via WhatsApp
+          </a>
+          <a href="#harga" class="btn btn-cta-outline">
+            <i class="fa-solid fa-tags"></i> Lihat Paket Harga
           </a>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="p-7 rounded-2xl border-2 border-emerald-600 bg-white shadow-lg flex flex-col justify-between">
-          <div>
-            <span class="inline-block px-3 py-1 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800 mb-3">
-              Paling Diminati
-            </span>
-            <h3 class="text-xl font-bold text-slate-900">Excellent</h3>
-            <p class="text-sm text-slate-600 mt-2">Ideal untuk pengelolaan rutin kasir, bukti setoran, dan pelaporan syahriah lebih lengkap.</p>
-            <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
-              <li>&#10003; Semua fitur paket Classic</li>
-              <li>&#10003; Manajemen setoran &amp; bukti transfer</li>
-              <li>&#10003; Rekap syahriah &amp; kwitansi lebih rapi</li>
-            </ul>
-          </div>
-          <a href="https://wa.me/6281234567890?text=Halo%20Sangu%20SiPecil,%20saya%20ingin%20tanya%20paket%20Excellent"
-             target="_blank" rel="noopener"
-             class="mt-8 block text-center bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-3 rounded-xl transition">
-            Pilih Paket Excellent
-          </a>
-        </div>
-
-        <div class="p-7 rounded-2xl border border-slate-200 bg-slate-50/60 flex flex-col justify-between">
-          <div>
-            <h3 class="text-xl font-bold text-slate-900">Royal</h3>
-            <p class="text-sm text-slate-600 mt-2">Dirancang untuk pesantren berskala lebih besar dengan kebutuhan pendampingan intensif.</p>
-            <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
-              <li>&#10003; Semua fitur paket Excellent</li>
-              <li>&#10003; Prioritas dukungan &amp; penyesuaian</li>
-              <li>&#10003; Skalabilitas untuk banyak santri</li>
-            </ul>
-          </div>
-          <a href="https://wa.me/6281234567890?text=Halo%20Sangu%20SiPecil,%20saya%20ingin%20tanya%20paket%20Royal"
-             target="_blank" rel="noopener"
-             class="mt-8 block text-center bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-semibold py-3 rounded-xl transition">
-            Konsultasi Royal
-          </a>
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="https://raw.githubusercontent.com/sohadstudio/asetsangupecil/main/Sangu%20SiPecil%20Putih.png" alt="Logo Sangu SiPecil" />
+        <div>
+          <strong>Sangu SiPecil</strong>
+          <p>Sistem Manajemen Keuangan &amp; Kartu Cashless Santri Modern</p>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- UNDUH APK -->
-  <section id="unduh" class="py-16 lg:py-20 bg-emerald-900 text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-8">
-      <div class="max-w-2xl space-y-3">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-800 text-emerald-200 text-xs font-bold uppercase tracking-wider">
-          Aplikasi Android
-        </span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
-          Unduh APK Sangu SiPecil untuk Wali Santri
-        </h2>
-        <p class="text-emerald-100/90 text-base">
-          Pantau saldo, limit harian, dan status pembayaran santri langsung dari ponsel Android dengan lebih praktis.
-        </p>
-      </div>
-      <div class="shrink-0">
-        <a href="#unduh"
-           class="inline-flex items-center gap-2.5 bg-white hover:bg-emerald-50 text-emerald-900 font-bold px-7 py-4 rounded-xl shadow-lg transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-          </svg>
-          Unduh File APK
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq" class="py-16 lg:py-24 bg-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center space-y-3 mb-12">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider">
-          FAQ
-        </span>
-        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">
-          Pertanyaan yang Sering Diajukan
-        </h2>
+      <div class="footer-links">
+        <a href="#dipercaya">Dipercaya</a>
+        <a href="#fitur">Fitur</a>
+        <a href="#modul">Modul</a>
+        <a href="#harga">Harga</a>
+        <a href="#simulasi">Simulasi</a>
+        <a href="#unduh">Unduh APK</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontak">Kontak</a>
       </div>
 
-      <div class="space-y-4">
-        <details class="group p-5 rounded-2xl border border-slate-200 bg-slate-50/70">
-          <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between">
-            <span>Bagaimana cara wali santri mengecek saldo dan limit harian?</span>
-            <span class="text-emerald-700 font-extrabold group-open:rotate-45 transition-transform">+</span>
-          </summary>
-          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-            Wali santri dapat membuka aplikasi atau portal Sangu SiPecil menggunakan data santri terdaftar untuk melihat saldo terkini, sisa limit harian, dan riwayat aktivitas.
-          </p>
-        </details>
-
-        <details class="group p-5 rounded-2xl border border-slate-200 bg-slate-50/70">
-          <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between">
-            <span>Apakah bisa digunakan untuk mengelola syahriah sekaligus uang saku?</span>
-            <span class="text-emerald-700 font-extrabold group-open:rotate-45 transition-transform">+</span>
-          </summary>
-          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-            Ya, sistem mendukung pencatatan uang saku (setoran &amp; penarikan/limit) sekaligus pencatatan status pembayaran syahriah santri.
-          </p>
-        </details>
-
-        <details class="group p-5 rounded-2xl border border-slate-200 bg-slate-50/70">
-          <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between">
-            <span>Bagaimana cara memulai pendaftaran untuk pondok pesantren?</span>
-            <span class="text-emerald-700 font-extrabold group-open:rotate-45 transition-transform">+</span>
-          </summary>
-          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-            Silakan klik tombol <strong>Hubungi Kami</strong> atau pilih salah satu paket di bagian Harga untuk berdiskusi mengenai kebutuhan jumlah santri dan implementasi di pondok Anda.
-          </p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="bg-slate-900 text-slate-300 py-10 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
-      <div>
-        <span class="font-bold text-white">Sangu SiPecil</span> — Solusi Finansial &amp; Cashless Pondok Pesantren.
-      </div>
-      <div class="text-slate-400">
-        &copy; <span id="year"></span> Sangu SiPecil. Seluruh hak cipta dilindungi.
+      <div class="footer-copy">
+        Dikembangkan oleh <strong>Sohad Studio</strong> &bull; &copy; 2026 Sangu SiPecil
       </div>
     </div>
   </footer>
 
+  <!-- ================= MOBILE MENU DRAWER ================= -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-head">
+        <strong>Menu Navigasi</strong>
+        <button type="button" class="drawer-close" id="drawerClose" aria-label="Tutup menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <nav class="mobile-drawer-links">
+        <a href="#dipercaya">Lembaga Pengguna</a>
+        <a href="#fitur">Fitur Utama</a>
+        <a href="#modul">Modul Aplikasi</a>
+        <a href="#harga">Paket Harga Promo</a>
+        <a href="#simulasi">Simulasi Interaktif</a>
+        <a href="#unduh">Unduh APK Wali Santri</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontak" class="btn btn-primary" style="margin-top:8px;">
+          <i class="fa-brands fa-whatsapp"></i> Konsultasi Demo
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <style>
+    .sim-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .sim-controls {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sim-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .sim-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .download-single-wrap {
+      max-width: 560px;
+      margin: 0 auto 20px;
+    }
+
+    .download-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .download-card.featured {
+      background: linear-gradient(180deg, #f4fbf8 0%, #ffffff 100%);
+      border-color: var(--green-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .download-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .download-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+    }
+
+    .download-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .download-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .download-meta {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink);
+      font-weight: 500;
+      padding-top: 4px;
+    }
+
+    .download-meta i {
+      color: var(--green-main);
+      margin-right: 7px;
+      width: 14px;
+      text-align: center;
+    }
+
+    .download-actions {
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .install-guide {
+      background: var(--surface);
+      border: 1px dashed var(--green-border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+    }
+
+    .install-guide-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .install-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .arch-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .arch-step {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green-main);
+      background: var(--green-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .arch-box h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .arch-box p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .arch-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .arch-tags span {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 16px 18px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .faq-q i {
+      color: var(--muted-light);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item.open .faq-q i {
+      transform: rotate(180deg);
+      color: var(--green-main);
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    .cta-banner {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(52, 211, 153, 0.22), transparent 45%),
+        linear-gradient(135deg, #167550 0%, #0d5036 60%, #083b27 100%);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 36px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow-hero);
+    }
+
+    .cta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      margin-bottom: 10px;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      max-width: 580px;
+    }
+
+    .cta-banner p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 540px;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-cta-light {
+      background: #ffffff;
+      color: var(--green-dark);
+    }
+
+    .btn-cta-light:hover {
+      background: var(--green-soft);
+    }
+
+    .btn-cta-outline {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-cta-outline:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .footer {
+      background: var(--charcoal);
+      color: #e5e7eb;
+      padding: 36px 0 28px;
+      border-top: 1px solid #27272a;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-brand img {
+      height: 36px;
+      width: auto;
+      border-radius: 9px;
+      object-fit: contain;
+      background: transparent;
+      padding: 0;
+    }
+
+    .footer-brand strong {
+      display: block;
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .footer-brand p {
+      font-size: 12.5px;
+      color: #9ca3af;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: #d1d5db;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    .footer-copy {
+      width: 100%;
+      padding-top: 18px;
+      border-top: 1px solid #27272a;
+      font-size: 12.5px;
+      color: #9ca3af;
+      text-align: center;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(17, 24, 39, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer-panel {
+      width: 280px;
+      max-width: 85vw;
+      height: 100%;
+      background: #ffffff;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.16);
+    }
+
+    .mobile-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .drawer-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      cursor: pointer;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mobile-drawer-links a:not(.btn) {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 6px 4px;
+    }
+
+    @media (max-width: 900px) {
+      .arch-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px 22px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .install-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    (function () {
+      /* ===== 1. HERO PREVIEW SWITCHER ===== */
+      const demoPresets = {
+        wali: {
+          subLabel: 'Santri Terdaftar • NIS 2026014',
+          nama: 'Ahmad Fauzan',
+          saldo: 'Rp 425.000',
+          badge: '<i class="fa-solid fa-credit-card"></i> Kartu Aktif',
+          s1Label: 'Limit Harian',
+          s1Val: 'Rp 25.000',
+          s2Label: 'Sisa Limit',
+          s2Val: 'Rp 15.000',
+          s3Label: 'Syahriah',
+          s3Val: 'Rp 0',
+          feedTitle: 'Aktivitas Terbaru',
+          feed: [
+            { title: '<strong>Tarik Tunai</strong> • Koperasi', badgeClass: 'badge-neg', badgeText: '-Rp 10.000' },
+            { title: '<strong>Setor Tunai</strong> • SeaBank', badgeClass: 'badge-pos', badgeText: '+Rp 200.000' },
+            { title: '<strong>Syahriah</strong> • Desember', badgeClass: 'badge-info', badgeText: 'Lunas' }
+          ]
+        },
+        kasir: {
+          subLabel: 'Loket POS • Kamar Al-Ghazali / Kelas 2',
+          nama: 'Ahmad Fauzan',
+          saldo: 'Rp 425.000',
+          badge: '<i class="fa-solid fa-cash-register"></i> Mode Kasir',
+          s1Label: 'Maks. Tarik',
+          s1Val: 'Rp 15.000',
+          s2Label: 'Pilihan Cepat',
+          s2Val: '5rb • 10rb • 15rb',
+          s3Label: 'Status PIN',
+          s3Val: 'Terverifikasi',
+          feedTitle: 'Log Loket Hari Ini',
+          feed: [
+            { title: '<strong>Jajan Kantin</strong> • NIS 2026014', badgeClass: 'badge-neg', badgeText: '-Rp 10.000' },
+            { title: '<strong>Beli Kitab</strong> • NIS 2026021', badgeClass: 'badge-neg', badgeText: '-Rp 20.000' },
+            { title: '<strong>Cek Saldo</strong> • NIS 2026008', badgeClass: 'badge-info', badgeText: 'Valid' }
+          ]
+        }
+      };
+
+      const roleTabs = document.querySelectorAll('.role-tab');
+      roleTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const role = tab.dataset.demoRole;
+          const data = demoPresets[role];
+          if (!data) return;
+
+          roleTabs.forEach((t) => t.classList.toggle('active', t === tab));
+          document.getElementById('demoSubLabel').textContent = data.subLabel;
+          document.getElementById('demoNama').textContent = data.nama;
+          document.getElementById('demoSaldo').textContent = data.saldo;
+          document.getElementById('demoBadgeRole').innerHTML = data.badge;
+          document.getElementById('demoStat1Label').textContent = data.s1Label;
+          document.getElementById('demoStat1Val').textContent = data.s1Val;
+          document.getElementById('demoStat2Label').textContent = data.s2Label;
+          document.getElementById('demoStat2Val').textContent = data.s2Val;
+          document.getElementById('demoStat3Label').textContent = data.s3Label;
+          document.getElementById('demoStat3Val').textContent = data.s3Val;
+          document.getElementById('demoFeedTitle').textContent = data.feedTitle;
+
+          document.getElementById('demoFeedList').innerHTML = data.feed
+            .map((item) => `
+              <div class="demo-tx-item">
+                <span>${item.title}</span>
+                <span class="${item.badgeClass}">${item.badgeText}</span>
+              </div>
+            `)
+            .join('');
+        });
+      });
+
+      /* ===== 2. SIMULASI INTERAKTIF LOKAL (TANPA DATABASE) ===== */
+      const initialSimState = {
+        saldo: 425000,
+        limitHarian: 25000,
+        sisaLimit: 25000,
+        syahriahLunas: false,
+        feed: [
+          { label: '<strong>Saldo Awal</strong> • Simulasi Lokal', badgeClass: 'badge-info', text: 'Siap Dicoba' }
+        ]
+      };
+
+      let simState = JSON.parse(JSON.stringify(initialSimState));
+      const fmtRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+
+      function renderSimulasi() {
+        document.getElementById('simSaldo').textContent = fmtRp(simState.saldo);
+        document.getElementById('simLimit').textContent = fmtRp(simState.limitHarian);
+        document.getElementById('simSisaLimit').textContent = fmtRp(simState.sisaLimit);
+        document.getElementById('simSyahriah').textContent = simState.syahriahLunas ? 'Lunas' : 'Belum Lunas';
+
+        const maxTarik = Math.min(simState.saldo, simState.sisaLimit);
+        const quickNominals = [5000, 10000, 15000, 20000, 25000].filter((nom) => nom <= maxTarik);
+        const quickWrap = document.getElementById('simQuickWithdraw');
+
+        if (quickNominals.length === 0) {
+          quickWrap.innerHTML = '<span style="font-size:12px; color:var(--muted-light);">Sisa limit atau saldo tidak mencukupi. Klik Reset Simulasi untuk mencoba ulang.</span>';
+        } else {
+          quickWrap.innerHTML = quickNominals
+            .map((nom) => `
+              <button type="button" class="btn btn-ghost sim-tarik-btn" data-nom="${nom}" style="padding: 8px 12px; font-size: 12.5px;">
+                Tarik ${fmtRp(nom)}
+              </button>
+            `)
+            .join('');
+
+          quickWrap.querySelectorAll('.sim-tarik-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const nom = Number(btn.dataset.nom);
+              if (nom > simState.saldo || nom > simState.sisaLimit) return;
+              simState.saldo -= nom;
+              simState.sisaLimit -= nom;
+              simState.feed.unshift({
+                label: '<strong>Tarik Tunai</strong> • Simulasi Kasir',
+                badgeClass: 'badge-neg',
+                text: '-' + fmtRp(nom)
+              });
+              renderSimulasi();
+            });
+          });
+        }
+
+        const bayarSyahriahBtn = document.getElementById('simBayarSyahriahBtn');
+        bayarSyahriahBtn.disabled = simState.syahriahLunas;
+        bayarSyahriahBtn.style.opacity = simState.syahriahLunas ? '0.6' : '1';
+
+        document.getElementById('simFeed').innerHTML = simState.feed
+          .slice(0, 4)
+          .map((item) => `
+            <div class="demo-tx-item">
+              <span>${item.label}</span>
+              <span class="${item.badgeClass}">${item.text}</span>
+            </div>
+          `)
+          .join('');
+      }
+
+      document.getElementById('simSetorBtn').addEventListener('click', () => {
+        const setor = 100000;
+        simState.saldo += setor;
+        simState.feed.unshift({
+          label: '<strong>Setor Tunai</strong> • Simulasi Wali',
+          badgeClass: 'badge-pos',
+          text: '+' + fmtRp(setor)
+        });
+        renderSimulasi();
+      });
+
+      document.getElementById('simBayarSyahriahBtn').addEventListener('click', () => {
+        if (simState.syahriahLunas) return;
+        simState.syahriahLunas = true;
+        simState.feed.unshift({
+          label: '<strong>Syahriah / KAS</strong> • Simulasi Paket Excellent',
+          badgeClass: 'badge-info',
+          text: 'Lunas'
+        });
+        renderSimulasi();
+      });
+
+      document.getElementById('simResetBtn').addEventListener('click', () => {
+        simState = JSON.parse(JSON.stringify(initialSimState));
+        renderSimulasi();
+      });
+
+      renderSimulasi();
+
+      /* ===== 3. FAQ ACCORDION ===== */
+      document.querySelectorAll('.faq-q').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const wasOpen = item.classList.contains('open');
+          document.querySelectorAll('.faq-item').forEach((el) => el.classList.remove('open'));
+          if (!wasOpen) item.classList.add('open');
+        });
+      });
+
+      /* ===== 4. MOBILE DRAWER ===== */
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const menuToggle = document.getElementById('menuToggle');
+      const drawerClose = document.getElementById('drawerClose');
+
+      function closeDrawer() {
+        mobileDrawer.classList.remove('open');
+        mobileDrawer.setAttribute('aria-hidden', 'true');
+      }
+
+      menuToggle.addEventListener('click', () => {
+        mobileDrawer.classList.add('open');
+        mobileDrawer.setAttribute('aria-hidden', 'false');
+      });
+
+      drawerClose.addEventListener('click', closeDrawer);
+      mobileDrawer.addEventListener('click', (e) => {
+        if (e.target === mobileDrawer) closeDrawer();
+      });
+      mobileDrawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', closeDrawer);
+      });
+    })();
   </script>
 </body>
 </html>
