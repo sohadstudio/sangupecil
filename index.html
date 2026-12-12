@@ -4,13 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sangu SiPecil — Solusi Finansial & Cashless Pondok Pesantren</title>
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/sohadstudio/asetsangupecil/main/favicon.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
   <style>
+    *, *::before, *::after {
+      font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: #f8fafc;
       color: #0f172a;
     }
@@ -50,7 +55,7 @@
       <div class="flex items-center gap-3">
         <a href="https://wa.me/6281234567890" target="_blank" rel="noopener"
            class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          <i class="fa-brands fa-whatsapp text-base"></i>
           Hubungi Kami
         </a>
       </div>
@@ -65,7 +70,7 @@
         <!-- Kolom Kiri: Copywriting & Highlights -->
         <div class="lg:col-span-6 space-y-6">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
-            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            <i class="fa-solid fa-mosque text-emerald-600"></i>
             Solusi Finansial &amp; Cashless Pondok Pesantren
           </div>
 
@@ -80,11 +85,11 @@
           <!-- CTA Utama (Tanpa Tombol Coba Simulasi) -->
           <div class="flex flex-wrap items-center gap-4 pt-2">
             <a href="#harga" class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-6 py-3.5 rounded-xl shadow-md shadow-emerald-700/20 transition">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+              <i class="fa-solid fa-tags"></i>
               Lihat Promo Paket
             </a>
             <a href="#unduh" class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold px-6 py-3.5 rounded-xl transition">
-              <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <i class="fa-brands fa-android text-emerald-700 text-lg"></i>
               Unduh Aplikasi
             </a>
           </div>
@@ -126,7 +131,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mx-auto text-center space-y-3 mb-14">
         <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider">
-          Keunggulan Sistem
+          <i class="fa-solid fa-star mr-1"></i> Keunggulan Sistem
         </span>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
           Dirancang Khusus untuk Kebutuhan Pondok Pesantren
@@ -139,8 +144,8 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
         <!-- Keunggulan 1 -->
         <div class="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition">
-          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg mb-5">
-            01
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg mb-5">
+            <i class="fa-solid fa-shield-halved"></i>
           </div>
           <h3 class="text-lg font-bold text-slate-900 mb-2">Kontrol Limit &amp; Saldo Real-Time</h3>
           <p class="text-sm text-slate-600 leading-relaxed">
@@ -150,8 +155,8 @@
 
         <!-- Keunggulan 2 -->
         <div class="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition">
-          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg mb-5">
-            02
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg mb-5">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
           </div>
           <h3 class="text-lg font-bold text-slate-900 mb-2">Pencatatan Syahriah &amp; Setoran Terpusat</h3>
           <p class="text-sm text-slate-600 leading-relaxed">
@@ -161,8 +166,8 @@
 
         <!-- Keunggulan 3 -->
         <div class="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition">
-          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg mb-5">
-            03
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg mb-5">
+            <i class="fa-solid fa-mobile-screen-button"></i>
           </div>
           <h3 class="text-lg font-bold text-slate-900 mb-2">Akses Mudah untuk Wali Santri</h3>
           <p class="text-sm text-slate-600 leading-relaxed">
@@ -182,12 +187,14 @@
 
       <div class="flex flex-wrap items-center justify-center gap-4">
         <div class="inline-flex items-center gap-3.5 bg-white px-6 py-4 rounded-2xl border border-slate-200 shadow-sm text-left">
-          <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 font-extrabold text-sm shrink-0">
-            NU
+          <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 text-lg shrink-0">
+            <i class="fa-solid fa-school-flag"></i>
           </div>
           <div>
             <div class="text-sm sm:text-base font-bold text-slate-900">PPS. NU Raden Keunyeup</div>
-            <div class="text-xs text-slate-500">Kab. Tangerang - Banten</div>
+            <div class="text-xs text-slate-500">
+              <i class="fa-solid fa-location-dot mr-1 text-emerald-600"></i>Kab. Tangerang - Banten
+            </div>
           </div>
         </div>
       </div>
@@ -198,7 +205,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mx-auto text-center space-y-3 mb-14">
         <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider">
-          Fitur Utama
+          <i class="fa-solid fa-layer-group mr-1"></i> Fitur Utama
         </span>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
           Kelengkapan Fitur Operasional Harian
@@ -210,31 +217,49 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="p-6 rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+            <i class="fa-solid fa-gauge-high"></i>
+          </div>
           <h3 class="text-base font-bold text-slate-900 mb-1.5">Limit Harian &amp; Sisa Limit</h3>
           <p class="text-sm text-slate-600">Pengaturan batas penarikan harian santri beserta kalkulasi sisa limit otomatis.</p>
         </div>
 
         <div class="p-6 rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+            <i class="fa-solid fa-money-bill-transfer"></i>
+          </div>
           <h3 class="text-base font-bold text-slate-900 mb-1.5">Setoran &amp; Bukti Transfer</h3>
           <p class="text-sm text-slate-600">Pencatatan setoran tunai maupun transfer lengkap dengan lampiran bukti pembayaran.</p>
         </div>
 
         <div class="p-6 rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
           <h3 class="text-base font-bold text-slate-900 mb-1.5">Manajemen Syahriah</h3>
           <p class="text-sm text-slate-600">Pantau status tagihan dan pelunasan syahriah bulanan santri secara terstruktur.</p>
         </div>
 
         <div class="p-6 rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+            <i class="fa-solid fa-receipt"></i>
+          </div>
           <h3 class="text-base font-bold text-slate-900 mb-1.5">Kwitansi &amp; Riwayat Aktivitas</h3>
           <p class="text-sm text-slate-600">Catat setiap transaksi kasir, penarikan koperasi, dan setoran dengan histori jelas.</p>
         </div>
 
         <div class="p-6 rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+            <i class="fa-solid fa-users-gear"></i>
+          </div>
           <h3 class="text-base font-bold text-slate-900 mb-1.5">Portal Wali &amp; Kasir / POS</h3>
           <p class="text-sm text-slate-600">Pemisahan akses yang rapi antara pemantauan wali santri dan operasional petugas.</p>
         </div>
 
         <div class="p-6 rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+            <i class="fa-solid fa-id-card"></i>
+          </div>
           <h3 class="text-base font-bold text-slate-900 mb-1.5">Sinkronisasi Status Santri</h3>
           <p class="text-sm text-slate-600">Identitas NIS, status kartu aktif, dan saldo tampil ringkas serta mudah diperiksa.</p>
         </div>
@@ -247,7 +272,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mx-auto text-center space-y-3 mb-14">
         <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider">
-          Modul Ekosistem
+          <i class="fa-solid fa-cubes mr-1"></i> Modul Ekosistem
         </span>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
           Terhubung dalam Satu Alur Kerja
@@ -256,14 +281,23 @@
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg mb-4">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
           <h3 class="text-lg font-bold text-slate-900 mb-2">Portal Wali Santri</h3>
           <p class="text-sm text-slate-600">Cek saldo, sisa limit harian, status syahriah, dan aktivitas terbaru santri kapan saja.</p>
         </div>
         <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg mb-4">
+            <i class="fa-solid fa-cash-register"></i>
+          </div>
           <h3 class="text-lg font-bold text-slate-900 mb-2">Kasir / POS Pondok</h3>
           <p class="text-sm text-slate-600">Proses setoran, penarikan, dan pembayaran syahriah dengan pencatatan cepat dan akurat.</p>
         </div>
         <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg mb-4">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
           <h3 class="text-lg font-bold text-slate-900 mb-2">Panel Pengurus / Admin</h3>
           <p class="text-sm text-slate-600">Kelola data santri, konfigurasi limit, verifikasi setoran, serta rekap laporan pondok.</p>
         </div>
@@ -276,7 +310,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mx-auto text-center space-y-3 mb-14">
         <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider">
-          Harga &amp; Paket
+          <i class="fa-solid fa-tag mr-1"></i> Harga &amp; Paket
         </span>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
           3 Tingkatan Paket Sesuai Skala Pondok
@@ -292,35 +326,35 @@
             <h3 class="text-xl font-bold text-slate-900">Classic</h3>
             <p class="text-sm text-slate-600 mt-2">Cocok untuk pondok pesantren yang memulai digitalisasi uang saku &amp; syahriah.</p>
             <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
-              <li>• Pencatatan saldo &amp; limit harian</li>
-              <li>• Riwayat aktivitas transaksi</li>
-              <li>• Akses portal wali santri</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> Pencatatan saldo &amp; limit harian</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> Riwayat aktivitas transaksi</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> Akses portal wali santri</li>
             </ul>
           </div>
           <a href="https://wa.me/6281234567890?text=Halo%20Sangu%20SiPecil,%20saya%20ingin%20tanya%20paket%20Classic"
              target="_blank" rel="noopener"
              class="mt-8 block text-center bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-semibold py-3 rounded-xl transition">
-            Konsultasi Classic
+            <i class="fa-brands fa-whatsapp mr-1.5 text-emerald-600"></i> Konsultasi Classic
           </a>
         </div>
 
         <div class="p-7 rounded-2xl border-2 border-emerald-600 bg-white shadow-lg flex flex-col justify-between">
           <div>
             <span class="inline-block px-3 py-1 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800 mb-3">
-              Paling Diminati
+              <i class="fa-solid fa-crown mr-1"></i> Paling Diminati
             </span>
             <h3 class="text-xl font-bold text-slate-900">Excellent</h3>
             <p class="text-sm text-slate-600 mt-2">Ideal untuk pengelolaan rutin kasir, bukti setoran, dan pelaporan syahriah lebih lengkap.</p>
             <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
-              <li>• Semua fitur paket Classic</li>
-              <li>• Manajemen setoran &amp; bukti transfer</li>
-              <li>• Rekap syahriah &amp; kwitansi lebih rapi</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> Semua fitur paket Classic</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> Manajemen setoran &amp; bukti transfer</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> Rekap syahriah &amp; kwitansi lebih rapi</li>
             </ul>
           </div>
           <a href="https://wa.me/6281234567890?text=Halo%20Sangu%20SiPecil,%20saya%20ingin%20tanya%20paket%20Excellent"
              target="_blank" rel="noopener"
              class="mt-8 block text-center bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-3 rounded-xl transition">
-            Pilih Paket Excellent
+            <i class="fa-brands fa-whatsapp mr-1.5"></i> Pilih Paket Excellent
           </a>
         </div>
 
@@ -329,15 +363,15 @@
             <h3 class="text-xl font-bold text-slate-900">Royal</h3>
             <p class="text-sm text-slate-600 mt-2">Dirancang untuk pesantren berskala lebih besar dengan kebutuhan pendampingan intensif.</p>
             <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
-              <li>• Semua fitur paket Excellent</li>
-              <li>• Prioritas dukungan &amp; penyesuaian</li>
-              <li>• Skalabilitas untuk banyak santri</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> Semua fitur paket Excellent</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> Prioritas dukungan &amp; penyesuaian</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> Skalabilitas untuk banyak santri</li>
             </ul>
           </div>
           <a href="https://wa.me/6281234567890?text=Halo%20Sangu%20SiPecil,%20saya%20ingin%20tanya%20paket%20Royal"
              target="_blank" rel="noopener"
              class="mt-8 block text-center bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-semibold py-3 rounded-xl transition">
-            Konsultasi Royal
+            <i class="fa-brands fa-whatsapp mr-1.5 text-emerald-600"></i> Konsultasi Royal
           </a>
         </div>
       </div>
@@ -349,7 +383,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-8">
       <div class="max-w-2xl space-y-3">
         <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-800 text-emerald-200 text-xs font-bold uppercase tracking-wider">
-          Aplikasi Android
+          <i class="fa-brands fa-android mr-1"></i> Aplikasi Android
         </span>
         <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
           Unduh APK Sangu SiPecil untuk Wali Santri
@@ -361,7 +395,7 @@
       <div class="shrink-0">
         <a href="#unduh"
            class="inline-flex items-center gap-2.5 bg-white hover:bg-emerald-50 text-emerald-900 font-bold px-7 py-4 rounded-xl shadow-lg transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <i class="fa-solid fa-download"></i>
           Unduh File APK
         </a>
       </div>
@@ -373,7 +407,7 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center space-y-3 mb-12">
         <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider">
-          FAQ
+          <i class="fa-solid fa-circle-question mr-1"></i> FAQ
         </span>
         <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">
           Pertanyaan yang Sering Diajukan
@@ -384,7 +418,7 @@
         <details class="group p-5 rounded-2xl border border-slate-200 bg-slate-50/70">
           <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between">
             <span>Bagaimana cara wali santri mengecek saldo dan limit harian?</span>
-            <span class="text-emerald-700 font-extrabold group-open:rotate-45 transition-transform">+</span>
+            <i class="fa-solid fa-plus text-emerald-700 group-open:rotate-45 transition-transform"></i>
           </summary>
           <p class="mt-3 text-sm text-slate-600 leading-relaxed">
             Wali santri dapat membuka aplikasi atau portal Sangu SiPecil menggunakan data santri terdaftar untuk melihat saldo terkini, sisa limit harian, dan riwayat aktivitas.
@@ -394,7 +428,7 @@
         <details class="group p-5 rounded-2xl border border-slate-200 bg-slate-50/70">
           <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between">
             <span>Apakah bisa digunakan untuk mengelola syahriah sekaligus uang saku?</span>
-            <span class="text-emerald-700 font-extrabold group-open:rotate-45 transition-transform">+</span>
+            <i class="fa-solid fa-plus text-emerald-700 group-open:rotate-45 transition-transform"></i>
           </summary>
           <p class="mt-3 text-sm text-slate-600 leading-relaxed">
             Ya, sistem mendukung pencatatan uang saku (setoran &amp; penarikan/limit) sekaligus pencatatan status pembayaran syahriah santri.
@@ -404,7 +438,7 @@
         <details class="group p-5 rounded-2xl border border-slate-200 bg-slate-50/70">
           <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between">
             <span>Bagaimana cara memulai pendaftaran untuk pondok pesantren?</span>
-            <span class="text-emerald-700 font-extrabold group-open:rotate-45 transition-transform">+</span>
+            <i class="fa-solid fa-plus text-emerald-700 group-open:rotate-45 transition-transform"></i>
           </summary>
           <p class="mt-3 text-sm text-slate-600 leading-relaxed">
             Silakan klik tombol <strong>Hubungi Kami</strong> atau pilih salah satu paket di bagian Harga untuk berdiskusi mengenai kebutuhan jumlah santri dan implementasi di pondok Anda.
